@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// Drives one opened archive: reading it, asking for a password, extracting.
+/// Drives one opened archive: reading it, passwords, extracting, previews.
 @MainActor
 @Observable
 final class ArchiveViewModel {
@@ -21,6 +21,8 @@ final class ArchiveViewModel {
     private enum PendingAction {
         case open
         case extract(Set<String>?, into: URL?)
+        case preview(ArchiveItem)
+        case comic
     }
 
     // State the UI reads
@@ -29,37 +31,70 @@ final class ArchiveViewModel {
     var phase: Phase = .idle
     var progress: Double = 0
     var currentFile = ""
+    var partCount = 1
 
     // Password prompt
     var showPasswordPrompt = false
     var passwordInput = ""
     var passwordError: String?
 
+    // Preview / comic / misc
+    var previewURL: URL?
+    var isPreparingPreview = false
+    var showComicReader = false
+    var errorMessage: String?
+    var originalDeleted = false
+    var lastFolder: URL? = FolderBookmark.load()
+
     var isExtracting: Bool {
         if case .extracting = phase { return true }
         return false
     }
 
-    @ObservationIgnored private var password: String?
-    @ObservationIgnored private var localCopy: URL?
+    var canDeleteOriginals: Bool {
+        !(source?.originals.isEmpty ?? true) && !originalDeleted
+    }
+
+    @ObservationIgnored private(set) var source: ArchiveSource?
+    @ObservationIgnored private(set) var password: String?
     @ObservationIgnored private var pendingAction: PendingAction?
     @ObservationIgnored private var cancelFlag = CancelFlag()
     @ObservationIgnored private var hasLoaded = false
 
     // MARK: - Opening
 
-    func load(from url: URL) {
-        guard !hasLoaded else { return }
+    func load(_ urls: [URL]) {
+        guard !hasLoaded, !urls.isEmpty else { return }
         hasLoaded = true
-        archiveName = url.deletingPathExtension().lastPathComponent
+        archiveName = ArchiveFormat.baseName(of: urls[0].lastPathComponent)
         phase = .loading
 
         Task {
             do {
-                let copy = try await Task.detached(priority: .userInitiated) {
-                    try ExtractionStore.makeLocalCopy(of: url)
+                let imported = try await Task.detached(priority: .userInitiated) {
+                    try ArchiveImporter.makeSource(from: urls)
                 }.value
-                localCopy = copy
+                source = imported
+                archiveName = imported.displayName
+                partCount = imported.partCount
+                await openArchive()
+            } catch {
+                phase = .failed(error.localizedDescription)
+            }
+        }
+    }
+
+    /// Adds more parts (part2, part3…) to a multi-part RAR that's already open.
+    func addParts(_ urls: [URL]) {
+        guard let current = source, !urls.isEmpty else { return }
+        phase = .loading
+        Task {
+            do {
+                let updated = try await Task.detached(priority: .userInitiated) {
+                    try ArchiveImporter.makeSource(from: urls, adding: current)
+                }.value
+                source = updated
+                partCount = updated.partCount
                 await openArchive()
             } catch {
                 phase = .failed(error.localizedDescription)
@@ -68,17 +103,17 @@ final class ArchiveViewModel {
     }
 
     private func openArchive() async {
-        guard let localCopy else { return }
+        guard let source else { return }
         phase = .loading
         let pwd = password
 
         do {
             let result = try await Task.detached(priority: .userInitiated) {
-                try RarService.open(fileURL: localCopy, password: pwd)
+                try ArchiveEngine.open(source, password: pwd)
             }.value
             summary = result
             phase = .ready
-        } catch let error as RarError where error == .passwordRequired || error == .wrongPassword {
+        } catch let error as ArchiveError where error == .passwordRequired || error == .wrongPassword {
             phase = .locked
             askForPassword(then: .open, error: error == .wrongPassword ? error.localizedDescription : nil)
         } catch {
@@ -100,6 +135,8 @@ final class ArchiveViewModel {
         showPasswordPrompt = true
     }
 
+    private var hasPassword: Bool { !(password ?? "").isEmpty }
+
     func submitPassword() {
         password = passwordInput
         passwordInput = ""
@@ -109,6 +146,8 @@ final class ArchiveViewModel {
         switch action {
         case .open: Task { await openArchive() }
         case .extract(let ids, let parent): extract(ids, into: parent)
+        case .preview(let item): preview(item)
+        case .comic: showComicReader = true
         case nil: break
         }
     }
@@ -127,9 +166,9 @@ final class ArchiveViewModel {
     ///     Downloads…), or `nil` for the app's own folder. A new subfolder named
     ///     after the archive is created inside it.
     func extract(_ ids: Set<String>? = nil, into parent: URL? = nil) {
-        guard let localCopy, let summary else { return }
+        guard let source, let summary else { return }
 
-        if summary.needsPassword && (password ?? "").isEmpty {
+        if summary.needsPassword && !hasPassword {
             askForPassword(then: .extract(ids, into: parent), error: nil)
             return
         }
@@ -138,6 +177,10 @@ final class ArchiveViewModel {
         // access and keep it until extraction is over.
         let hasScopedAccess = parent?.startAccessingSecurityScopedResource() ?? false
         let isExternal = parent != nil
+        if let parent {
+            FolderBookmark.save(parent)
+            lastFolder = parent
+        }
 
         let expanded = ids.map { expand($0, in: summary.items) }
         let destination = ExtractionStore.newFolder(named: archiveName, in: parent)
@@ -148,6 +191,9 @@ final class ArchiveViewModel {
         phase = .extracting
         progress = 0
         currentFile = ""
+        BackgroundActivity.shared.begin(title: "Extracting \(archiveName)") { [weak self] in
+            self?.cancelExtraction()
+        }
 
         let model = self
         Task {
@@ -156,10 +202,11 @@ final class ArchiveViewModel {
             }
             do {
                 try await Task.detached(priority: .userInitiated) {
-                    try RarService.extract(
-                        archiveURL: localCopy,
+                    try ArchiveEngine.extract(
+                        source,
                         password: pwd,
-                        onlyIDs: expanded,
+                        ids: expanded,
+                        summary: summary,
                         to: destination,
                         progress: { value, file in
                             Task { @MainActor in model.updateProgress(value, file: file) }
@@ -167,39 +214,113 @@ final class ArchiveViewModel {
                         isCancelled: { flag.isCancelled }
                     )
                 }.value
+                BackgroundActivity.shared.end(success: true)
                 phase = .done(folder: destination, external: isExternal)
-            } catch let error as RarError where error == .passwordRequired || error == .wrongPassword {
+            } catch let error as ArchiveError where error == .passwordRequired || error == .wrongPassword {
+                BackgroundActivity.shared.end(success: false)
                 try? FileManager.default.removeItem(at: destination)
                 phase = .ready
                 askForPassword(then: .extract(ids, into: parent),
                                error: error == .wrongPassword ? error.localizedDescription : nil)
-            } catch RarError.cancelled {
+            } catch ArchiveError.cancelled {
+                BackgroundActivity.shared.end(success: false)
                 try? FileManager.default.removeItem(at: destination)
                 phase = .ready
             } catch {
+                BackgroundActivity.shared.end(success: false)
                 try? FileManager.default.removeItem(at: destination)
                 phase = .failed(error.localizedDescription)
             }
         }
     }
 
+    /// One tap: extract into the folder picked last time.
+    func extractToLastFolder(_ ids: Set<String>? = nil) {
+        guard let lastFolder else { return }
+        extract(ids, into: lastFolder)
+    }
+
+    func forgetLastFolder() {
+        FolderBookmark.clear()
+        lastFolder = nil
+    }
+
     private func updateProgress(_ value: Double, file: String) {
         guard isExtracting else { return }
         progress = value
         if !file.isEmpty { currentFile = file }
+        BackgroundActivity.shared.update(progress: value, file: file)
     }
 
     func cancelExtraction() {
         cancelFlag.cancel()
     }
 
-    /// Deletes the scratch copy. Call when the screen goes away.
+    func backToList() {
+        phase = .ready
+    }
+
+    // MARK: - Preview, comic, delete
+
+    /// Pulls one file out into a temporary folder and shows it with Quick Look.
+    func preview(_ item: ArchiveItem) {
+        guard let source, let summary, !item.isDirectory, !isPreparingPreview else { return }
+        if item.isEncrypted && !hasPassword {
+            askForPassword(then: .preview(item), error: nil)
+            return
+        }
+        isPreparingPreview = true
+        let pwd = password
+        let flag = CancelFlag()
+        cancelFlag = flag
+        Task {
+            defer { isPreparingPreview = false }
+            do {
+                previewURL = try await Task.detached(priority: .userInitiated) {
+                    try ArchiveEngine.previewFile(source, password: pwd, item: item, summary: summary,
+                                                  isCancelled: { flag.isCancelled })
+                }.value
+            } catch let error as ArchiveError where error == .passwordRequired || error == .wrongPassword {
+                askForPassword(then: .preview(item), error: error == .wrongPassword ? error.localizedDescription : nil)
+            } catch ArchiveError.cancelled {
+                // user closed the screen
+            } catch {
+                errorMessage = error.localizedDescription
+            }
+        }
+    }
+
+    func openComicReader() {
+        guard let summary else { return }
+        if summary.needsPassword && !hasPassword {
+            askForPassword(then: .comic, error: nil)
+        } else {
+            showComicReader = true
+        }
+    }
+
+    /// Deletes the original archive file(s) the user opened (e.g. in Downloads).
+    func deleteOriginals() {
+        guard let originals = source?.originals, !originals.isEmpty else { return }
+        Task {
+            do {
+                try await Task.detached(priority: .userInitiated) {
+                    try ExtractionStore.deleteOriginals(originals)
+                }.value
+                originalDeleted = true
+            } catch {
+                errorMessage = "Couldn't delete the original: \(error.localizedDescription)"
+            }
+        }
+    }
+
+    /// Deletes our private copies. Call when the screen goes away.
     func cleanUp() {
         cancelFlag.cancel()
-        if let localCopy {
-            ExtractionStore.discardLocalCopy(localCopy)
-            self.localCopy = nil
-        }
+        source?.discard()
+        source = nil
+        CompressedEngine.clearCache()
+        try? FileManager.default.removeItem(at: ExtractionStore.previews)
     }
 
     private func expand(_ ids: Set<String>, in items: [ArchiveItem]) -> Set<String> {
@@ -210,20 +331,5 @@ final class ArchiveViewModel {
             result.insert(item.id)
         }
         return result
-    }
-}
-
-/// A thread-safe "stop" switch shared with the background extraction.
-final class CancelFlag: @unchecked Sendable {
-    private let lock = NSLock()
-    private var cancelled = false
-
-    var isCancelled: Bool {
-        lock.lock(); defer { lock.unlock() }
-        return cancelled
-    }
-
-    func cancel() {
-        lock.lock(); cancelled = true; lock.unlock()
     }
 }

@@ -8,9 +8,25 @@ options:
   createIntermediateGroups: true
 
 packages:
-  Unrar:
-    url: https://github.com/mtgto/Unrar.swift
-    from: 0.5.4
+  RarKit:
+    path: Packages/RarKit           # unrar + Swift wrapper, patched for multi-part RAR
+  ZIPFoundation:
+    url: https://github.com/weichsel/ZIPFoundation
+    from: 0.9.19
+  SWCompression:
+    url: https://github.com/tsolomko/SWCompression
+    from: 4.8.0
+
+settingGroups:
+  common:
+    MARKETING_VERSION: "2.0"
+    CURRENT_PROJECT_VERSION: "2"
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    CODE_SIGN_STYLE: Automatic
+    # Put your Apple Team ID here, or choose it in Xcode > Signing & Capabilities
+    DEVELOPMENT_TEAM: ""
+    GENERATE_INFOPLIST_FILE: NO
 
 targets:
   RarExtractor:
@@ -22,19 +38,35 @@ targets:
         excludes:
           - Info.plist
     dependencies:
-      - package: Unrar
-        product: Unrar
+      - package: RarKit
+      - package: ZIPFoundation
+      - package: SWCompression
+      - target: ExtractAction
+      - sdk: BackgroundTasks.framework
     settings:
+      groups: [common]
       base:
         INFOPLIST_FILE: RarExtractor/Info.plist
-        GENERATE_INFOPLIST_FILE: NO
         PRODUCT_BUNDLE_IDENTIFIER: com.example.RarExtractor
-        MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "1"
-        SWIFT_VERSION: "5.0"
-        TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
-        CODE_SIGN_STYLE: Automatic
-        # Put your Apple Team ID here, or choose it in Xcode > Signing & Capabilities
-        DEVELOPMENT_TEAM: ""
+
+  # Share sheet › "Extract"
+  ExtractAction:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ExtractAction
+        excludes:
+          - Info.plist
+      - path: RarExtractor/Shared
+    dependencies:
+      - package: RarKit
+      - package: ZIPFoundation
+      - package: SWCompression
+    settings:
+      groups: [common]
+      base:
+        INFOPLIST_FILE: ExtractAction/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.RarExtractor.ExtractAction
+        APPLICATION_EXTENSION_API_ONLY: YES

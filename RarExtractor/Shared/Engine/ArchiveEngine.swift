@@ -1,0 +1,64 @@
+import Foundation
+
+/// One entry point for every format. All of this is slow, blocking work:
+/// call it off the main thread.
+enum ArchiveEngine {
+
+    static func open(_ source: ArchiveSource, password: String?) throws -> ArchiveSummary {
+        switch source.format {
+        case .rar: return try RarEngine.open(source, password: password)
+        case .zip: return try ZipEngine.open(source)
+        default: return try CompressedEngine.open(source)
+        }
+    }
+
+    /// Extracts `ids` (raw entry names, or nil for everything) into `destination`.
+    static func extract(
+        _ source: ArchiveSource,
+        password: String?,
+        ids: Set<String>?,
+        summary: ArchiveSummary,
+        to destination: URL,
+        progress: @escaping @Sendable (Double, String) -> Void,
+        isCancelled: @escaping @Sendable () -> Bool
+    ) throws {
+        let selected = summary.files.filter { ids?.contains($0.id) ?? true }
+        let total = selected.reduce(UInt64(0)) { $0 + ($1.size ?? 0) }
+        let writer = try ExtractionWriter(
+            destination: destination,
+            totalBytes: total,
+            progress: progress,
+            isCancelled: isCancelled
+        )
+        switch source.format {
+        case .rar: try RarEngine.extract(source, password: password, ids: ids, writer: writer)
+        case .zip: try ZipEngine.extract(source, ids: ids, writer: writer)
+        default: try CompressedEngine.extract(source, ids: ids, writer: writer)
+        }
+        writer.finish()
+    }
+
+    /// Reads a single file into memory (previews and comic pages).
+    static func data(_ source: ArchiveSource, password: String?, id: String) throws -> Data {
+        switch source.format {
+        case .rar: return try RarEngine.data(source, password: password, id: id)
+        case .zip: return try ZipEngine.data(source, id: id)
+        default: return try CompressedEngine.data(source, id: id)
+        }
+    }
+
+    /// Extracts one file into a temporary folder and returns its URL (for Quick Look).
+    /// Streams to disk, so even a big video doesn't have to fit in memory.
+    static func previewFile(
+        _ source: ArchiveSource,
+        password: String?,
+        item: ArchiveItem,
+        summary: ArchiveSummary,
+        isCancelled: @escaping @Sendable () -> Bool = { false }
+    ) throws -> URL {
+        let folder = try ExtractionStore.newPreviewFolder()
+        try extract(source, password: password, ids: [item.id], summary: summary, to: folder,
+                    progress: { _, _ in }, isCancelled: isCancelled)
+        return folder.appendingPathComponent(item.path)
+    }
+}

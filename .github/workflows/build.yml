@@ -5,12 +5,23 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write   # to publish the .ipa as a GitHub Release
+
 jobs:
   build:
     runs-on: macos-15
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+
+      - name: Use the newest stable Xcode on the runner
+        run: |
+          ls -d /Applications/Xcode*.app
+          LATEST=$(ls -d /Applications/Xcode_*.app | grep -viE "beta|rc|release_candidate" | sort -V | tail -1)
+          echo "Selecting $LATEST"
+          sudo xcode-select -s "$LATEST"
+          xcodebuild -version
 
       - name: Install XcodeGen
         run: brew install xcodegen
@@ -18,33 +29,12 @@ jobs:
       - name: Generate Xcode project
         run: xcodegen generate
 
-      - name: Show Xcode version
-        run: xcodebuild -version
-
-      # Step 1: compile for the iOS Simulator. No Apple account needed.
+      # Builds a real-iPhone version without signing (no Apple account needed).
       # If the code has errors, this step fails and the log shows them.
-      - name: Build for iOS Simulator (checks the code compiles)
-        run: |
-          set -o pipefail
-          xcodebuild \
-            -project RarExtractor.xcodeproj \
-            -scheme RarExtractor \
-            -configuration Debug \
-            -destination 'generic/platform=iOS Simulator' \
-            -skipPackagePluginValidation \
-            CODE_SIGNING_ALLOWED=NO \
-            build > simulator-build.log 2>&1 || {
-              echo "::group::Errors"; grep -E -B2 -A8 "error" simulator-build.log | head -300; echo "::endgroup::"
-              tail -60 simulator-build.log; exit 1; }
-          grep -E "warning:" simulator-build.log | sort -u | head -50 || true
-          echo "Simulator build succeeded"
-
-      # Step 2: build a real-iPhone version without signing, packed as an .ipa.
-      # It can't be installed as-is; a tool like Sideloadly or AltStore signs it
-      # with your (free) Apple ID while installing.
+      # The .ipa can't be installed as-is; Sideloadly / AltStore sign it with
+      # your (free) Apple ID while installing.
       - name: Build unsigned IPA for iPhone
         run: |
-          set -o pipefail
           xcodebuild \
             -project RarExtractor.xcodeproj \
             -scheme RarExtractor \
@@ -52,11 +42,17 @@ jobs:
             -destination 'generic/platform=iOS' \
             -derivedDataPath build \
             -skipPackagePluginValidation \
+            -skipMacroValidation \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            build > device-build.log 2>&1 || {
-              grep -E -B2 -A8 "error" device-build.log | head -300; tail -60 device-build.log; exit 1; }
+            build > build.log 2>&1 || {
+              echo "::group::Errors"; grep -E -B2 -A8 "error:" build.log | head -400; echo "::endgroup::"
+              tail -80 build.log; exit 1; }
+          echo "::group::Warnings in app code"
+          grep -E "warning:" build.log | grep -E "/RarExtractor/|/ExtractAction/|/RarKit/RarKit" | sort -u | head -80 || true
+          echo "::endgroup::"
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/RarExtractor.app Payload/
+          ls Payload/RarExtractor.app/PlugIns || echo "(no extensions)"
           zip -qry RarExtractor-unsigned.ipa Payload
 
       - name: Upload IPA
@@ -65,9 +61,22 @@ jobs:
           name: RarExtractor-unsigned-ipa
           path: RarExtractor-unsigned.ipa
 
-      - name: Upload build logs
+      - name: Upload build log
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: build-logs
-          path: "*.log"
+          name: build-log
+          path: build.log
+
+      # Every successful build on main becomes a downloadable Release.
+      - name: Publish release
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: RAR Extractor (build ${{ github.run_number }})
+          body: |
+            Unsigned iPhone app. Download **RarExtractor-unsigned.ipa** below and install it with
+            Sideloadly (Windows/Mac) using your Apple ID. See the README for step-by-step instructions.
+          files: RarExtractor-unsigned.ipa
+          make_latest: true

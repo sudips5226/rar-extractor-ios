@@ -1,100 +1,77 @@
 # RAR Extractor for iPhone
 
-A small native SwiftUI app that opens `.rar` files, shows what's inside, and extracts them
-into the Files app (On My iPhone › RAR Extractor).
+A free, ad-free archive extractor for iPhone and iPad that saves straight into the **Files** app.
 
 ## Features
 
-- Open a `.rar` from Files, iCloud Drive, or Downloads — or tap a `.rar` anywhere (Files, Mail,
-  Safari) and choose **Share › RAR Extractor**
-- See every file with its size, folder, and a lock icon if it's encrypted
-- **Extract All**, or tap **Select** to pick particular files or folders, or swipe a row to extract just that file
-- **Extract to…**: pick any folder in the Files app (iCloud Drive, Downloads, On My iPhone, even a USB drive)
-  and the files go straight in there, in a new folder named after the archive
-- Password-protected archives, including ones where the file list itself is encrypted
-- Progress bar with cancel. Files are streamed to disk in chunks, so large files don't run the phone out of memory
-- Built-in preview (photos, video, PDF, Office docs…) via Quick Look, plus Share and Delete
-- "Open in Files" jumps straight to the extracted folder in Apple's Files app
-- Blocks "zip-slip" paths (`../../…`), so an archive can't write files outside its folder
+- **Formats:** RAR (RAR4 + RAR5), ZIP, 7z, TAR, TAR.GZ / .BZ2 / .XZ, GZ, BZ2, XZ, plus CBR / CBZ comics
+- **Multi-part RAR** (`.part1.rar`, `.part2.rar`… or `.rar` + `.r00`…). Select all the parts together, or add missing ones later.
+- **Passwords**, including RAR archives whose file list is encrypted
+- **Extract anywhere:** the app's own folder (Files › On My iPhone › RAR Extractor), or any folder via **Extract to…**
+  (iCloud Drive, Downloads, a USB drive). The last folder is remembered for one-tap extraction.
+- **Share sheet › Extract:** unpack from the Files app (or Mail, Safari…) without opening the app
+- **Shortcuts:** an "Extract Archive" action that returns the extracted files to your shortcut
+- **Preview** any file inside an archive without extracting everything (Quick Look)
+- **Comic reader** for CBR / CBZ and image-heavy archives, with pinch-to-zoom
+- **Search and sort** inside big archives and extracted folders
+- **Keeps extracting in the background** when you switch apps (iOS 26+ shows a system progress banner)
+- **Delete the original archive** after extracting, to free space
+- **Compress** any file or folder to ZIP
+- Fast on big "solid" RAR archives: everything is extracted in a single pass, streamed to disk
 
-RAR decoding comes from [Unrar.swift](https://github.com/mtgto/Unrar.swift), which wraps
-RARLAB's official unrar source code. It handles RAR4 and RAR5.
+## Install on your iPhone (no Mac needed)
 
-## What you need
+1. Open the latest [Release](../../releases) and download **RarExtractor-unsigned.ipa**.
+2. On a Windows PC or Mac, install it with **Sideloadly** using your Apple ID.
+3. On the iPhone, turn on **Settings › Privacy & Security › Developer Mode**, then trust your Apple ID under
+   **Settings › General › VPN & Device Management**.
 
-- A Mac with **Xcode 15 or later**
-- An iPhone running **iOS 17 or later**
-- An Apple ID. A free one is enough to put the app on your own phone, but the app expires
-  after 7 days and you'd re-run it from Xcode. A paid developer account ($99/yr) lasts a year
-  and lets you use TestFlight or the App Store.
+With a free Apple ID the app has to be reinstalled every 7 days (your files are kept).
 
-## No Mac? Build on GitHub
+## How the build works
 
-Every push runs `.github/workflows/build.yml` on a GitHub-hosted Mac. It:
+Every push runs `.github/workflows/build.yml` on a GitHub-hosted Mac. It generates the Xcode project with
+XcodeGen, builds an unsigned `.ipa`, and publishes it as a GitHub Release.
 
-1. Compiles the app for the iOS Simulator. If there are code errors, the run fails and the log shows them.
-2. Builds an **unsigned .ipa** for a real iPhone and attaches it to the run (Actions tab › the run › Artifacts).
-
-To install that .ipa on your iPhone without a paid account, use **Sideloadly** (Windows or Mac)
-with your free Apple ID. It signs the app as it installs, and the app needs re-installing every 7 days.
-With a paid developer account, the workflow can be extended to upload to TestFlight instead.
-
-## Setup: option A (XcodeGen, quickest)
+### Building on a Mac
 
 ```bash
 brew install xcodegen
-cd RarExtractor
 xcodegen generate
 open RarExtractor.xcodeproj
 ```
 
-Then in Xcode: select the **RarExtractor** target › **Signing & Capabilities** › choose your Team
-(change the bundle ID if Xcode says it's taken), plug in your iPhone, pick it as the run
-destination, and press **⌘R**.
-
-## Setup: option B (plain Xcode, no extra tools)
-
-1. Xcode › File › New › Project › iOS **App**. Name it `RarExtractor`, Interface **SwiftUI**.
-2. Delete the template's `ContentView.swift` and `RarExtractorApp.swift`.
-3. Drag the `App`, `Models`, `Services`, `ViewModels`, `Views` folders and `Info.plist` from this
-   folder into the project (tick "Copy items if needed"). Replace `Assets.xcassets` with this one.
-   Select `Info.plist` and **untick** its Target Membership. Otherwise you'll get a "Multiple commands produce Info.plist" error.
-4. File › Add Package Dependencies… › paste `https://github.com/mtgto/Unrar.swift`, choose version 0.5.4 or later, and add the **Unrar** library.
-5. Target › Build Settings:
-   - **Info.plist File** = `RarExtractor/Info.plist`, and **Generate Info.plist File** = No
-   - **Swift Language Version** = Swift 5
-   - **Default Actor Isolation** = nonisolated (if you see this setting; newer Xcode templates set it to MainActor)
-   - **iOS Deployment Target** = 17.0
-6. Pick your Team under Signing & Capabilities and run on your phone.
+Choose your Team under **Signing & Capabilities** for both targets (RarExtractor and ExtractAction), then run.
 
 ## Project layout
 
 ```
 RarExtractor/
-├─ App/RarExtractorApp.swift        entry point, "Open in…" handling, RAR file type
-├─ Models/ArchiveItem.swift         entry model, archive summary, errors
-├─ Services/RarService.swift        list + extract (wraps Unrar.swift)
-├─ Services/ExtractionStore.swift   Documents folder, copies of picked files, file helpers
-├─ Services/PathSanitizer.swift     safe paths inside the archive
-├─ ViewModels/ArchiveViewModel.swift  loading / password / extraction state
-├─ Views/HomeView.swift             home screen + list of extracted folders
-├─ Views/ArchiveView.swift          archive contents, select, extract, progress
-├─ Views/FolderBrowserView.swift    browse, preview, share, delete extracted files
-└─ Info.plist                       Files-app visibility + .rar document type
+├─ App/              app entry, background extraction, remembered folder, ZIP creation
+├─ Shared/           used by the app AND the Share-sheet extension
+│  ├─ Engine/        RarEngine, ZipEngine, CompressedEngine (7z/TAR/GZ…), streaming file writer
+│  ├─ Models/        archive items, formats, errors
+│  └─ Services/      importing files, storage locations, safe paths
+├─ Intents/          Shortcuts action
+├─ ViewModels/       archive screen logic
+├─ Views/            home, archive, folder browser, comic reader, about
+└─ Resources/        open-source licenses shown in the app
+ExtractAction/       Share sheet › Extract
+Packages/RarKit/     RARLAB unrar (C++) + Swift wrapper, patched for multi-part archives
 ```
 
-## Known limitations
+## Limitations
 
-- **Multi-part archives** (`.part1.rar`, `.r00`…) aren't supported by Unrar.swift yet. The app
-  warns you, and only files stored entirely inside the opened part will extract.
-- Extraction only. Creating RAR files isn't possible: RARLAB's unrar license forbids using it
-  to build a RAR compressor.
-- The project hasn't been compiled yet. If Xcode shows an error on the first build, paste it
-  into Claude Code and ask for a fix.
+- Password-protected **ZIP** and **7z** files aren't supported yet (password-protected RAR is).
+- 7z and TAR.GZ/BZ2/XZ are decompressed in memory, so files over 1.5 GB are refused
+  (80 MB from the Share sheet). RAR and ZIP of any size work.
+- Extraction only for RAR: RARLAB's unrar license forbids using it to create RAR files.
 
-## Ideas for v2
+## Licenses
 
-- Also open ZIP / 7z (add ZIPFoundation or SWCompression)
-- A Share Extension, so you can extract without opening the app
-- Remember the last "Extract to…" folder (security-scoped bookmark) so it's one tap next time
-- Sorting/search in big archives, plus a thumbnail grid for image folders
+RAR decompression uses the unRAR source code by Alexander Roshal (freeware license, see
+`Packages/RarKit/Sources/Cunrar/license.txt`). RarKit is based on
+[Unrar.swift](https://github.com/mtgto/Unrar.swift) (MIT). Also uses
+[ZIPFoundation](https://github.com/weichsel/ZIPFoundation) (MIT) and
+[SWCompression](https://github.com/tsolomko/SWCompression) (MIT). All license texts are in
+`RarExtractor/Resources/Licenses.txt` and viewable in the app under About.

@@ -1,39 +1,35 @@
 import SwiftUI
+import QuickLook
 import UniformTypeIdentifiers
 
-/// Shows what's inside an archive and lets the user extract all or some of it.
+/// Shows what's inside an archive and lets the user extract, preview or read it.
 struct ArchiveView: View {
-    let url: URL
+    let urls: [URL]
 
     @State private var model = ArchiveViewModel()
     @State private var selection = Set<String>()
     @State private var editMode: EditMode = .inactive
-    @State private var showFolderPicker = false
+    @State private var query = ""
+    @State private var sort: SortOrder = .path
+    @State private var importer: ImporterMode?
     @State private var idsForFolderPicker: Set<String>?
+    @State private var confirmDelete = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
+
+    enum SortOrder: String, CaseIterable, Identifiable {
+        case path = "Folder Order", name = "Name", size = "Size", kind = "Kind"
+        var id: String { rawValue }
+    }
+
+    enum ImporterMode { case folder, parts }
 
     var body: some View {
         NavigationStack {
             content
                 .navigationTitle(model.archiveName)
                 .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button("Close") { dismiss() }
-                            .disabled(model.isExtracting)
-                    }
-                    ToolbarItem(placement: .primaryAction) {
-                        if case .ready = model.phase, model.summary != nil {
-                            Button(editMode.isEditing ? "Done" : "Select") {
-                                withAnimation {
-                                    editMode = editMode.isEditing ? .inactive : .active
-                                    if !editMode.isEditing { selection.removeAll() }
-                                }
-                            }
-                        }
-                    }
-                }
+                .toolbar { toolbar }
                 .safeAreaInset(edge: .bottom) { bottomBar }
                 .environment(\.editMode, $editMode)
                 .alert("Password Required", isPresented: $model.showPasswordPrompt) {
@@ -43,21 +39,72 @@ struct ArchiveView: View {
                 } message: {
                     Text(model.passwordError ?? "Enter the password for “\(model.archiveName)”.")
                 }
-                // "Extract to…": pick any folder in the Files app (iCloud Drive, Downloads, On My iPhone…)
                 .fileImporter(
-                    isPresented: $showFolderPicker,
-                    allowedContentTypes: [.folder],
-                    allowsMultipleSelection: false
+                    isPresented: Binding(get: { importer != nil }, set: { if !$0 { importer = nil } }),
+                    allowedContentTypes: importer == .folder ? [.folder] : [.data],
+                    allowsMultipleSelection: importer == .parts
                 ) { result in
-                    if case .success(let urls) = result, let folder = urls.first {
-                        model.extract(idsForFolderPicker, into: folder)
+                    let mode = importer
+                    importer = nil
+                    guard case .success(let picked) = result, !picked.isEmpty else { return }
+                    switch mode {
+                    case .folder: model.extract(idsForFolderPicker, into: picked[0])
+                    case .parts: model.addParts(picked)
+                    case nil: break
                     }
                     idsForFolderPicker = nil
                 }
+                .quickLookPreview($model.previewURL)
+                .overlay {
+                    if model.isPreparingPreview {
+                        ProgressView("Opening…")
+                            .padding(24)
+                            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+                    }
+                }
+                .fullScreenCover(isPresented: $model.showComicReader) {
+                    if let source = model.source, let summary = model.summary {
+                        ComicReaderView(source: source, password: model.password,
+                                        title: model.archiveName, pages: summary.imagePages)
+                    }
+                }
+        }
+        .alert("Something Went Wrong",
+               isPresented: Binding(get: { model.errorMessage != nil }, set: { if !$0 { model.errorMessage = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(model.errorMessage ?? "")
         }
         .interactiveDismissDisabled(model.isExtracting)
-        .task { model.load(from: url) }
+        .task { model.load(urls) }
         .onDisappear { model.cleanUp() }
+    }
+
+    // MARK: - Toolbar
+
+    @ToolbarContentBuilder
+    private var toolbar: some ToolbarContent {
+        ToolbarItem(placement: .cancellationAction) {
+            Button("Close") { dismiss() }
+                .disabled(model.isExtracting)
+        }
+        if case .ready = model.phase, model.summary != nil {
+            ToolbarItemGroup(placement: .primaryAction) {
+                Menu {
+                    Picker("Sort By", selection: $sort) {
+                        ForEach(SortOrder.allCases) { Text($0.rawValue).tag($0) }
+                    }
+                } label: {
+                    Label("Sort", systemImage: "arrow.up.arrow.down")
+                }
+                Button(editMode.isEditing ? "Done" : "Select") {
+                    withAnimation {
+                        editMode = editMode.isEditing ? .inactive : .active
+                        if !editMode.isEditing { selection.removeAll() }
+                    }
+                }
+            }
+        }
     }
 
     // MARK: - Main content
@@ -80,11 +127,19 @@ struct ArchiveView: View {
             }
 
         case .failed(let message):
-            ContentUnavailableView(
-                "Couldn't Open Archive",
-                systemImage: "exclamationmark.triangle",
-                description: Text(message)
-            )
+            ContentUnavailableView {
+                Label("Couldn't Open Archive", systemImage: "exclamationmark.triangle")
+            } description: {
+                Text(message)
+            } actions: {
+                if model.summary?.missingParts == true || model.summary?.isMultiVolume == true {
+                    Button("Add Missing Parts…") { importer = .parts }
+                        .buttonStyle(.borderedProminent)
+                }
+                if model.summary != nil {
+                    Button("Back to Files") { model.backToList() }
+                }
+            }
 
         case .ready, .extracting, .done:
             if let summary = model.summary {
@@ -93,20 +148,60 @@ struct ArchiveView: View {
         }
     }
 
+    private func displayedItems(_ summary: ArchiveSummary) -> [ArchiveItem] {
+        var items = summary.items
+        let trimmed = query.trimmingCharacters(in: .whitespaces)
+        if !trimmed.isEmpty {
+            items = items.filter { $0.path.localizedCaseInsensitiveContains(trimmed) }
+        }
+        switch sort {
+        case .path:
+            items.sort { $0.path.localizedStandardCompare($1.path) == .orderedAscending }
+        case .name:
+            items.sort { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        case .size:
+            items.sort { ($0.size ?? 0) > ($1.size ?? 0) }
+        case .kind:
+            items.sort {
+                if $0.isDirectory != $1.isDirectory { return $0.isDirectory }
+                if $0.fileExtension != $1.fileExtension { return $0.fileExtension < $1.fileExtension }
+                return $0.name.localizedStandardCompare($1.name) == .orderedAscending
+            }
+        }
+        return items
+    }
+
     private func entryList(_ summary: ArchiveSummary) -> some View {
         List(selection: $selection) {
             Section {
+                LabeledContent("Format", value: summary.format.displayName)
                 LabeledContent("Files", value: "\(summary.fileCount)")
                 LabeledContent("Total size", value: summary.formattedTotalSize)
+                if summary.isMultiVolume {
+                    LabeledContent("Parts added", value: "\(model.partCount)")
+                }
                 if summary.needsPassword {
                     Label("Files are password protected", systemImage: "lock.fill")
                         .foregroundStyle(.orange)
                 }
-                if summary.isMultiVolume {
-                    Label("This is one part of a multi-part archive. Files split across parts can't be extracted.",
-                          systemImage: "exclamationmark.triangle.fill")
-                        .font(.footnote)
-                        .foregroundStyle(.orange)
+                if summary.missingParts {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Label("Some parts of this multi-part archive are missing.", systemImage: "exclamationmark.triangle.fill")
+                            .foregroundStyle(.orange)
+                        Text("Add the other parts (e.g. part1, part2…) to extract everything.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                        Button("Add Parts…", systemImage: "plus.circle.fill") { importer = .parts }
+                            .buttonStyle(.bordered)
+                    }
+                    .padding(.vertical, 4)
+                }
+                if summary.looksLikeComic {
+                    Button {
+                        model.openComicReader()
+                    } label: {
+                        Label("Read as Comic (\(summary.imagePages.count) pages)", systemImage: "book.fill")
+                    }
                 }
                 if let comment = summary.comment, !comment.isEmpty {
                     Text(comment)
@@ -116,18 +211,41 @@ struct ArchiveView: View {
             }
             .selectionDisabled()
 
-            Section("Contents") {
-                ForEach(summary.items) { item in
+            Section {
+                ForEach(displayedItems(summary)) { item in
                     ArchiveItemRow(item: item)
+                        .contentShape(Rectangle())
+                        .simultaneousGesture(
+                            TapGesture().onEnded { model.preview(item) },
+                            including: editMode.isEditing || item.isDirectory ? .subviews : .all
+                        )
                         .swipeActions(edge: .trailing) {
                             if case .ready = model.phase {
                                 Button("Extract") { model.extract([item.id]) }
                                     .tint(.accentColor)
                             }
                         }
+                        .contextMenu {
+                            if !item.isDirectory {
+                                Button("Preview", systemImage: "eye") { model.preview(item) }
+                            }
+                            Button("Extract", systemImage: "arrow.down.doc") { model.extract([item.id]) }
+                            if model.lastFolder != nil {
+                                Button("Extract to “\(model.lastFolder?.lastPathComponent ?? "")”", systemImage: "folder") {
+                                    model.extractToLastFolder([item.id])
+                                }
+                            }
+                        }
+                }
+            } header: {
+                Text(query.isEmpty ? "Contents" : "Results")
+            } footer: {
+                if !editMode.isEditing {
+                    Text("Tap a file to preview it. Swipe left to extract just that file.")
                 }
             }
         }
+        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "Search files")
     }
 
     // MARK: - Bottom bar
@@ -137,12 +255,12 @@ struct ArchiveView: View {
         switch model.phase {
         case .ready where model.summary != nil:
             let picked = editMode.isEditing && !selection.isEmpty
+            let ids: Set<String>? = picked ? selection : nil
             barContainer {
                 VStack(spacing: 8) {
                     Button {
-                        model.extract(picked ? selection : nil)
-                        editMode = .inactive
-                        selection.removeAll()
+                        model.extract(ids)
+                        resetSelection()
                     } label: {
                         Label(picked ? "Extract \(selection.count) Selected" : "Extract All",
                               systemImage: "arrow.down.doc.fill")
@@ -150,16 +268,34 @@ struct ArchiveView: View {
                     }
                     .buttonStyle(.borderedProminent)
 
-                    Button {
-                        idsForFolderPicker = picked ? selection : nil
-                        editMode = .inactive
-                        selection.removeAll()
-                        showFolderPicker = true
-                    } label: {
-                        Label("Extract to…", systemImage: "folder.badge.plus")
-                            .frame(maxWidth: .infinity)
+                    HStack(spacing: 8) {
+                        if let last = model.lastFolder {
+                            Button {
+                                model.extractToLastFolder(ids)
+                                resetSelection()
+                            } label: {
+                                Label("To “\(last.lastPathComponent)”", systemImage: "folder.fill")
+                                    .lineLimit(1)
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.bordered)
+                            .contextMenu {
+                                Button("Forget This Folder", systemImage: "xmark.circle", role: .destructive) {
+                                    model.forgetLastFolder()
+                                }
+                            }
+                        }
+                        Button {
+                            idsForFolderPicker = ids
+                            resetSelection()
+                            importer = .folder
+                        } label: {
+                            Label(model.lastFolder == nil ? "Extract to…" : "Other Folder…", systemImage: "folder.badge.plus")
+                                .lineLimit(1)
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered)
                     }
-                    .buttonStyle(.bordered)
                 }
                 .controlSize(.large)
             }
@@ -180,6 +316,9 @@ struct ArchiveView: View {
                             .lineLimit(1)
                             .truncationMode(.middle)
                     }
+                    Text("You can switch apps. Extraction keeps going.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                     Button("Cancel", role: .destructive) { model.cancelExtraction() }
                         .frame(maxWidth: .infinity)
                 }
@@ -222,12 +361,36 @@ struct ArchiveView: View {
                         .buttonStyle(.bordered)
                     }
                     .controlSize(.large)
+
+                    if model.canDeleteOriginals {
+                        Button("Delete Original Archive", systemImage: "trash", role: .destructive) {
+                            confirmDelete = true
+                        }
+                        .font(.footnote)
+                        .confirmationDialog("Delete the original archive?", isPresented: $confirmDelete, titleVisibility: .visible) {
+                            Button("Delete", role: .destructive) { model.deleteOriginals() }
+                        } message: {
+                            Text("Your extracted files are kept. This frees up space by deleting the .\(model.summary?.format.localExtension ?? "rar") file\(model.partCount > 1 ? "s" : "") you opened.")
+                        }
+                    } else if model.originalDeleted {
+                        Label("Original deleted", systemImage: "checkmark")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+
+                    Button("Back to Archive") { model.backToList() }
+                        .font(.footnote)
                 }
             }
 
         default:
             EmptyView()
         }
+    }
+
+    private func resetSelection() {
+        editMode = .inactive
+        selection.removeAll()
     }
 
     private func barContainer<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
