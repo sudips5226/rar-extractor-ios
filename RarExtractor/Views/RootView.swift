@@ -38,6 +38,7 @@ struct RootView: View {
             ArchiveView(urls: opened.urls)
                 .environment(router)
                 .environment(vault)
+                .modifier(PageSizedSheet())
         }
         .sheet(isPresented: $router.showBatch, onDismiss: { router.refresh() }) {
             BatchView(initialURLs: router.batchURLs)
@@ -201,6 +202,17 @@ struct SidebarView: View {
             .filter { $0.isDirectory && $0.lastPathComponent != "Comics" }
             .sorted { ($0.modificationDate ?? .distantPast) > ($1.modificationDate ?? .distantPast) }
         recent = Array(items.prefix(6))
+    }
+}
+
+/// On iPad, show archives in a big page-sized sheet instead of a small centered one.
+struct PageSizedSheet: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 18.0, *) {
+            content.presentationSizing(.page)
+        } else {
+            content
+        }
     }
 }
 
