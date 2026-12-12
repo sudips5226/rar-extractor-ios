@@ -22,6 +22,9 @@ do {
         let out = URL(fileURLWithPath: args[4])
         let entries = try ZipReader.entries(of: zip)
         guard !entries.isEmpty else { fail("no entries") }
+        for entry in entries where entry.isDirectory {
+            try FileManager.default.createDirectory(at: out.appendingPathComponent(entry.name), withIntermediateDirectories: true)
+        }
         for entry in entries where !entry.isDirectory {
             var data = Data()
             try ZipReader.read(entry, from: zip, password: args[3]) { data.append($0); return true }
