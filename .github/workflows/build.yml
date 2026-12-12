@@ -1,0 +1,70 @@
+name: Build iOS app
+
+# Runs on every push, or by hand from the Actions tab ("Run workflow").
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      # Step 1: compile for the iOS Simulator. No Apple account needed.
+      # If the code has errors, this step fails and the log shows them.
+      - name: Build for iOS Simulator (checks the code compiles)
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project RarExtractor.xcodeproj \
+            -scheme RarExtractor \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -skipPackagePluginValidation \
+            CODE_SIGNING_ALLOWED=NO \
+            build 2>&1 | tee simulator-build.log | grep -E "error:|warning:|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" simulator-build.log
+
+      # Step 2: build a real-iPhone version without signing, packed as an .ipa.
+      # It can't be installed as-is; a tool like Sideloadly or AltStore signs it
+      # with your (free) Apple ID while installing.
+      - name: Build unsigned IPA for iPhone
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project RarExtractor.xcodeproj \
+            -scheme RarExtractor \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            -skipPackagePluginValidation \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee device-build.log | grep -E "error:|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" device-build.log
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/RarExtractor.app Payload/
+          zip -qry RarExtractor-unsigned.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: RarExtractor-unsigned-ipa
+          path: RarExtractor-unsigned.ipa
+
+      - name: Upload build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: "*.log"
