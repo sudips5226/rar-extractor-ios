@@ -102,8 +102,12 @@ enum RarService {
             progress(Double(writtenBytes) / Double(totalBytes), relativePath)
 
             do {
-                try archive.extract(entry) { chunk, _ in
-                    guard writeError == nil else { return }
+                try archive.extract(entry) { chunk, entryProgress in
+                    // Stops unrar mid-file when the user taps Cancel or a write fails.
+                    if isCancelled() || writeError != nil {
+                        entryProgress.cancel()
+                        return
+                    }
                     do {
                         try handle.write(contentsOf: chunk)
                     } catch {
@@ -119,6 +123,8 @@ enum RarService {
             } catch {
                 try? handle.close()
                 try? fm.removeItem(at: target)
+                if isCancelled() { throw RarError.cancelled }
+                if let writeError { throw writeError }
                 if entry.encrypted {
                     throw hasPassword ? RarError.wrongPassword : RarError.passwordRequired
                 }

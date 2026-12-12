@@ -33,8 +33,11 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             -skipPackagePluginValidation \
             CODE_SIGNING_ALLOWED=NO \
-            build 2>&1 | tee simulator-build.log | grep -E "error:|warning:|BUILD (SUCCEEDED|FAILED)" || true
-          grep -q "BUILD SUCCEEDED" simulator-build.log
+            build > simulator-build.log 2>&1 || {
+              echo "::group::Errors"; grep -E -B2 -A8 "error" simulator-build.log | head -300; echo "::endgroup::"
+              tail -60 simulator-build.log; exit 1; }
+          grep -E "warning:" simulator-build.log | sort -u | head -50 || true
+          echo "Simulator build succeeded"
 
       # Step 2: build a real-iPhone version without signing, packed as an .ipa.
       # It can't be installed as-is; a tool like Sideloadly or AltStore signs it
@@ -50,8 +53,8 @@ jobs:
             -derivedDataPath build \
             -skipPackagePluginValidation \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            build 2>&1 | tee device-build.log | grep -E "error:|BUILD (SUCCEEDED|FAILED)" || true
-          grep -q "BUILD SUCCEEDED" device-build.log
+            build > device-build.log 2>&1 || {
+              grep -E -B2 -A8 "error" device-build.log | head -300; tail -60 device-build.log; exit 1; }
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/RarExtractor.app Payload/
           zip -qry RarExtractor-unsigned.ipa Payload

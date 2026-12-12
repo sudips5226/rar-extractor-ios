@@ -59,7 +59,7 @@ destination, and press **⌘R**.
 3. Drag the `App`, `Models`, `Services`, `ViewModels`, `Views` folders and `Info.plist` from this
    folder into the project (tick "Copy items if needed"). Replace `Assets.xcassets` with this one.
    Select `Info.plist` and **untick** its Target Membership. Otherwise you'll get a "Multiple commands produce Info.plist" error.
-4. File › Add Package Dependencies… › paste `https://github.com/mtgto/Unrar.swift` › add the **Unrar** library.
+4. File › Add Package Dependencies… › paste `https://github.com/mtgto/Unrar.swift`, choose version 0.5.4 or later, and add the **Unrar** library.
 5. Target › Build Settings:
    - **Info.plist File** = `RarExtractor/Info.plist`, and **Generate Info.plist File** = No
    - **Swift Language Version** = Swift 5

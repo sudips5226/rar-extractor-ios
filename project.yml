@@ -10,7 +10,7 @@ options:
 packages:
   Unrar:
     url: https://github.com/mtgto/Unrar.swift
-    branch: master
+    from: 0.5.4
 
 targets:
   RarExtractor:
