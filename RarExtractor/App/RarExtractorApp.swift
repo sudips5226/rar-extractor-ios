@@ -3,8 +3,6 @@ import UniformTypeIdentifiers
 
 @main
 struct RarExtractorApp: App {
-    @State private var router = AppRouter()
-
     init() {
         // Clear scratch copies left behind if the app was closed mid-session.
         ExtractionStore.clearScratch()
@@ -12,26 +10,55 @@ struct RarExtractorApp: App {
     }
 
     var body: some Scene {
+        // Each window (iPad / Stage Manager) gets its own root and router.
         WindowGroup {
-            HomeView()
-                .environment(router)
-                // Fires when the user taps an archive in Files/Mail/Safari and picks "RAR Extractor".
-                .onOpenURL { url in
-                    router.open([url])
-                }
+            RootView()
+        }
+
+        // "Open in New Window" for an archive (iPad).
+        WindowGroup(id: "archive", for: URL.self) { $url in
+            if let url {
+                ArchiveWindow(url: url)
+            }
         }
     }
 }
 
-/// Which archive (if any) is open right now.
+/// An archive shown in its own window.
+private struct ArchiveWindow: View {
+    let url: URL
+    @State private var router = AppRouter()
+    @State private var vault = VaultLock()
+
+    var body: some View {
+        ArchiveView(urls: [url])
+            .environment(router)
+            .environment(vault)
+    }
+}
+
+/// What's open in this window.
 @MainActor
 @Observable
 final class AppRouter {
     var openedArchive: OpenedArchive?
+    var showBatch = false
+    var batchURLs: [URL] = []
+    /// Bumped when something on disk changed and lists should reload.
+    var refreshToken = 0
 
     func open(_ urls: [URL]) {
         guard !urls.isEmpty else { return }
         openedArchive = OpenedArchive(urls: urls)
+    }
+
+    func startBatch(_ urls: [URL]) {
+        batchURLs = urls
+        showBatch = true
+    }
+
+    func refresh() {
+        refreshToken += 1
     }
 }
 

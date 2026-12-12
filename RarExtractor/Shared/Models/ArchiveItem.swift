@@ -24,6 +24,9 @@ struct ArchiveItem: Identifiable, Hashable, Sendable {
     }
 
     var isImage: Bool { FileKinds.imageExtensions.contains(fileExtension) }
+
+    /// Audio or video the built-in player can play.
+    var isMedia: Bool { FileKinds.mediaExtensions.contains(fileExtension) }
 }
 
 /// Everything we learned from opening an archive.
@@ -82,4 +85,6 @@ enum ArchiveError: LocalizedError, Equatable {
 
 enum FileKinds {
     static let imageExtensions: Set<String> = ["jpg", "jpeg", "png", "gif", "webp", "heic", "heif", "bmp", "tif", "tiff", "avif"]
+    static let mediaExtensions: Set<String> = ["mp4", "m4v", "mov", "mp3", "m4a", "aac", "wav", "aiff", "aif", "caf", "flac"]
+    static let comicExtensions: Set<String> = ["cbr", "cbz", "cb7", "cbt"]
 }

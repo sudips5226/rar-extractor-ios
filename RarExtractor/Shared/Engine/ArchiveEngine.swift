@@ -7,7 +7,7 @@ enum ArchiveEngine {
     static func open(_ source: ArchiveSource, password: String?) throws -> ArchiveSummary {
         switch source.format {
         case .rar: return try RarEngine.open(source, password: password)
-        case .zip: return try ZipEngine.open(source)
+        case .zip: return try ZipEngine.open(source, password: password)
         default: return try CompressedEngine.open(source)
         }
     }
@@ -32,7 +32,7 @@ enum ArchiveEngine {
         )
         switch source.format {
         case .rar: try RarEngine.extract(source, password: password, ids: ids, writer: writer)
-        case .zip: try ZipEngine.extract(source, ids: ids, writer: writer)
+        case .zip: try ZipEngine.extract(source, password: password, ids: ids, writer: writer)
         default: try CompressedEngine.extract(source, ids: ids, writer: writer)
         }
         writer.finish()
@@ -42,7 +42,7 @@ enum ArchiveEngine {
     static func data(_ source: ArchiveSource, password: String?, id: String) throws -> Data {
         switch source.format {
         case .rar: return try RarEngine.data(source, password: password, id: id)
-        case .zip: return try ZipEngine.data(source, id: id)
+        case .zip: return try ZipEngine.data(source, password: password, id: id)
         default: return try CompressedEngine.data(source, id: id)
         }
     }

@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import UniformTypeIdentifiers
 
 /// Drives one opened archive: reading it, passwords, extracting, previews.
 @MainActor
@@ -40,7 +41,10 @@ final class ArchiveViewModel {
 
     // Preview / comic / misc
     var previewURL: URL?
+    var mediaURL: URL?
     var isPreparingPreview = false
+    /// Short confirmation shown after Add to Comics / Show in Files App.
+    var infoMessage: String?
     var showComicReader = false
     var errorMessage: String?
     var originalDeleted = false
@@ -176,8 +180,9 @@ final class ArchiveViewModel {
         // Folders picked in the Files app are outside our sandbox: ask iOS for
         // access and keep it until extraction is over.
         let hasScopedAccess = parent?.startAccessingSecurityScopedResource() ?? false
-        let isExternal = parent != nil
-        if let parent {
+        let isVault = parent.map { VaultStore.contains($0) } ?? false
+        let isExternal = parent != nil && !isVault
+        if let parent, !isVault {
             FolderBookmark.save(parent)
             lastFolder = parent
         }
@@ -276,10 +281,15 @@ final class ArchiveViewModel {
         Task {
             defer { isPreparingPreview = false }
             do {
-                previewURL = try await Task.detached(priority: .userInitiated) {
+                let url = try await Task.detached(priority: .userInitiated) {
                     try ArchiveEngine.previewFile(source, password: pwd, item: item, summary: summary,
                                                   isCancelled: { flag.isCancelled })
                 }.value
+                if item.isMedia {
+                    mediaURL = url
+                } else {
+                    previewURL = url
+                }
             } catch let error as ArchiveError where error == .passwordRequired || error == .wrongPassword {
                 askForPassword(then: .preview(item), error: error == .wrongPassword ? error.localizedDescription : nil)
             } catch ArchiveError.cancelled {
@@ -296,6 +306,59 @@ final class ArchiveViewModel {
             askForPassword(then: .comic, error: nil)
         } else {
             showComicReader = true
+        }
+    }
+
+    /// For dragging a file out of the archive into another app (iPad Split View, etc.).
+    /// The file is only extracted if the drop actually happens.
+    func itemProvider(for item: ArchiveItem) -> NSItemProvider {
+        let provider = NSItemProvider()
+        provider.suggestedName = item.name
+        guard let source, let summary, !item.isDirectory else { return provider }
+        let pwd = password
+        let type = UTType(filenameExtension: item.fileExtension) ?? .data
+        provider.registerFileRepresentation(forTypeIdentifier: type.identifier, fileOptions: [], visibility: .all) { completion in
+            Task.detached(priority: .userInitiated) {
+                do {
+                    let url = try ArchiveEngine.previewFile(source, password: pwd, item: item, summary: summary)
+                    completion(url, false, nil)
+                } catch {
+                    completion(nil, false, error)
+                }
+            }
+            return nil
+        }
+        return provider
+    }
+
+    /// Extracts into the private Vault folder.
+    func extractToVault(_ ids: Set<String>? = nil) {
+        extract(ids, into: VaultStore.folder)
+    }
+
+    /// Copies this comic into the Comics library.
+    func addToComics() {
+        guard let source else { return }
+        Task {
+            do {
+                let url = try await Task.detached(priority: .userInitiated) { try ComicLibrary.add(source) }.value
+                infoMessage = "Added “\(url.deletingPathExtension().lastPathComponent)” to Comics."
+            } catch {
+                errorMessage = error.localizedDescription
+            }
+        }
+    }
+
+    /// Makes this archive browsable in the Files app without extracting it.
+    func showInFilesApp() {
+        guard let source else { return }
+        Task {
+            do {
+                let name = try await Task.detached(priority: .userInitiated) { try FileProviderBridge.add(source) }.value
+                infoMessage = "“\(name)” is now in Files › Browse › RAR Extractor."
+            } catch {
+                errorMessage = error.localizedDescription
+            }
         }
     }
 

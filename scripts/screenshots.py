@@ -1,0 +1,76 @@
+"""Boots iPad and iPhone simulators, installs the app with sample files, and takes screenshots."""
+import json, os, subprocess, sys, time, shutil, urllib.parse
+
+APP = sys.argv[1]           # path to RarExtractor.app (simulator build)
+SAMPLES = sys.argv[2]       # folder with sample files
+OUT = sys.argv[3]           # where to save PNGs
+BUNDLE = "com.example.RarExtractor"
+os.makedirs(OUT, exist_ok=True)
+
+def run(*args, check=True):
+    print("+", " ".join(args), flush=True)
+    return subprocess.run(args, check=check, capture_output=True, text=True).stdout
+
+runtimes = [r for r in json.loads(run("xcrun", "simctl", "list", "runtimes", "-j"))["runtimes"]
+            if r.get("isAvailable") and r["identifier"].startswith("com.apple.CoreSimulator.SimRuntime.iOS")]
+if not runtimes:
+    sys.exit("No iOS simulator runtime installed")
+runtime = sorted(runtimes, key=lambda r: [int(x) for x in r["version"].split(".")])[-1]
+print("Runtime:", runtime["name"])
+supported = {d["identifier"]: d["name"] for d in runtime.get("supportedDeviceTypes", [])}
+if not supported:
+    supported = {d["identifier"]: d["name"] for d in json.loads(run("xcrun", "simctl", "list", "devicetypes", "-j"))["devicetypes"]}
+
+def pick(preferences, fallback_word):
+    for pref in preferences:
+        for ident, name in supported.items():
+            if pref in name:
+                return ident, name
+    for ident, name in supported.items():
+        if fallback_word in name:
+            return ident, name
+    return None
+
+devices = [("ipad", pick(["iPad Pro 13-inch", "iPad Pro (12.9-inch)", "iPad Air 13-inch"], "iPad")),
+           ("iphone", pick(["iPhone 17 Pro", "iPhone 16 Pro", "iPhone 15 Pro"], "iPhone"))]
+
+for tag, choice in devices:
+    if not choice:
+        print("No device type for", tag); continue
+    ident, name = choice
+    print("Device:", name)
+    udid = run("xcrun", "simctl", "create", f"Shots-{tag}", ident, runtime["identifier"]).strip()
+    run("xcrun", "simctl", "boot", udid)
+    run("xcrun", "simctl", "bootstatus", udid, "-b")
+    run("xcrun", "simctl", "status_bar", udid, "override", "--time", "9:41", "--batteryState", "charged",
+        "--batteryLevel", "100", "--wifiBars", "3", check=False)
+    run("xcrun", "simctl", "install", udid, APP)
+    container = run("xcrun", "simctl", "get_app_container", udid, BUNDLE, "data").strip()
+    docs = os.path.join(container, "Documents")
+    os.makedirs(docs, exist_ok=True)
+    for item in os.listdir(SAMPLES):
+        src = os.path.join(SAMPLES, item)
+        dst = os.path.join(docs, item)
+        if os.path.isdir(src):
+            shutil.copytree(src, dst, dirs_exist_ok=True)
+        else:
+            shutil.copy2(src, dst)
+    comics = os.path.join(docs, "Comics")
+    os.makedirs(comics, exist_ok=True)
+    shutil.copy2(os.path.join(SAMPLES, "Space Cats Issue 1.cbz"), comics)
+
+    def shot(name, wait=6):
+        time.sleep(wait)
+        run("xcrun", "simctl", "io", udid, "screenshot", os.path.join(OUT, f"{tag}-{name}.png"))
+
+    run("xcrun", "simctl", "launch", udid, BUNDLE)
+    shot("1-home", 10)
+    run("xcrun", "simctl", "openurl", udid, "rarextractor://open?file=" + urllib.parse.quote("Project Files.zip"))
+    shot("2-archive")
+    run("xcrun", "simctl", "terminate", udid, BUNDLE, check=False)
+    run("xcrun", "simctl", "launch", udid, BUNDLE)
+    run("xcrun", "simctl", "openurl", udid, "rarextractor://open?file=" + urllib.parse.quote("Space Cats Issue 1.cbz"))
+    shot("3-comic-archive")
+    run("xcrun", "simctl", "shutdown", udid, check=False)
+
+print("Screenshots:", sorted(os.listdir(OUT)))

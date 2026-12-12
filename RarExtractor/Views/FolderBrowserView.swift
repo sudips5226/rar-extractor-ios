@@ -1,18 +1,28 @@
 import SwiftUI
 import QuickLook
+import UniformTypeIdentifiers
 
-/// Browses extracted files. Tap a file to preview it (or open it, if it's
-/// another archive), long-press for Share / Compress, swipe to delete.
+/// Browses a folder of extracted files. Tap to preview (or open, if it's an
+/// archive), long-press for more, swipe to delete, drag files in and out.
 struct FolderBrowserView: View {
     let folder: URL
+    var title: String?
 
     @Environment(AppRouter.self) private var router
     @Environment(\.openURL) private var openURL
+    @Environment(\.openWindow) private var openWindow
+    @Environment(\.supportsMultipleWindows) private var supportsMultipleWindows
     @State private var contents: [URL] = []
     @State private var previewURL: URL?
+    @State private var mediaURL: URL?
     @State private var query = ""
-    @State private var compressing = false
+    @State private var busyMessage: String?
     @State private var errorMessage: String?
+    @State private var dropTargeted = false
+    @State private var passwordTarget: URL?
+    @State private var zipPassword = ""
+
+    private var isVault: Bool { VaultStore.contains(folder) }
 
     private var filtered: [URL] {
         let trimmed = query.trimmingCharacters(in: .whitespaces)
@@ -27,56 +37,78 @@ struct FolderBrowserView: View {
     var body: some View {
         List {
             ForEach(filtered, id: \.self) { url in
-                if url.isDirectory {
-                    NavigationLink {
-                        FolderBrowserView(folder: url)
-                    } label: {
-                        FileRow(url: url)
+                row(for: url)
+                    .onDrag {
+                        let provider = NSItemProvider(contentsOf: url) ?? NSItemProvider()
+                        provider.suggestedName = url.lastPathComponent
+                        return provider
                     }
-                    .contextMenu { menu(for: url) }
-                } else {
-                    Button {
-                        if ArchiveExtensions.isArchive(url) {
-                            router.open([url])
-                        } else {
-                            previewURL = url
-                        }
-                    } label: {
-                        FileRow(url: url)
-                    }
-                    .tint(.primary)
-                    .contextMenu { menu(for: url) }
-                }
             }
             .onDelete(perform: delete)
         }
         .overlay {
             if contents.isEmpty {
-                ContentUnavailableView("Empty Folder", systemImage: "folder")
+                ContentUnavailableView {
+                    Label(isVault ? "Vault Is Empty" : "Empty Folder", systemImage: isVault ? "lock.shield" : "folder")
+                } description: {
+                    Text(isVault
+                         ? "Long-press files or folders elsewhere and choose Move to Vault."
+                         : "Drop files here to add them.")
+                }
             } else if filtered.isEmpty {
                 ContentUnavailableView.search(text: query)
             }
-            if compressing {
-                ProgressView("Compressing…")
+            if let busyMessage {
+                ProgressView(busyMessage)
                     .padding(24)
                     .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
             }
         }
+        .overlay {
+            if dropTargeted {
+                RoundedRectangle(cornerRadius: 16)
+                    .stroke(Color.accentColor, style: StrokeStyle(lineWidth: 3, dash: [8]))
+                    .padding(8)
+                    .allowsHitTesting(false)
+            }
+        }
+        .onDrop(of: [.item], isTargeted: $dropTargeted) { providers in
+            DropHelper.loadFiles(from: providers, into: folder) { _ in reload() }
+            return true
+        }
         .searchable(text: $query, prompt: "Search this folder")
-        .navigationTitle(folder.lastPathComponent)
+        .navigationTitle(title ?? folder.lastPathComponent)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Menu {
-                    Button("Open in Files", systemImage: "folder") { openInFilesApp() }
+                    if !isVault {
+                        Button("Open in Files", systemImage: "folder") { openInFilesApp() }
+                    }
                     ShareLink(item: folder) { Label("Share Folder", systemImage: "square.and.arrow.up") }
                     Button("Compress Folder to ZIP", systemImage: "doc.zipper") { compress(folder) }
+                    Button("Compress with Password…", systemImage: "lock.doc") { askPassword(for: folder) }
                 } label: {
                     Label("More", systemImage: "ellipsis.circle")
                 }
             }
         }
         .quickLookPreview($previewURL, in: previewableFiles)
+        .sheet(item: Binding(get: { mediaURL.map(MediaItem.init) }, set: { mediaURL = $0?.url })) { item in
+            MediaPlayerView(url: item.url)
+                .ignoresSafeArea()
+        }
+        .alert("Password for the ZIP",
+               isPresented: Binding(get: { passwordTarget != nil }, set: { if !$0 { passwordTarget = nil } })) {
+            SecureField("Password", text: $zipPassword)
+            Button("Cancel", role: .cancel) { zipPassword = "" }
+            Button("Create") {
+                if let target = passwordTarget { compressWithPassword(target, password: zipPassword) }
+                zipPassword = ""
+            }
+        } message: {
+            Text("Creates an AES-256 encrypted ZIP. Anyone opening it will need this password.")
+        }
         .alert("Something Went Wrong",
                isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
             Button("OK", role: .cancel) {}
@@ -84,6 +116,27 @@ struct FolderBrowserView: View {
             Text(errorMessage ?? "")
         }
         .onAppear(perform: reload)
+        .onChange(of: router.refreshToken) { _, _ in reload() }
+    }
+
+    @ViewBuilder
+    private func row(for url: URL) -> some View {
+        if url.isDirectory {
+            NavigationLink {
+                FolderBrowserView(folder: url)
+            } label: {
+                FileRow(url: url)
+            }
+            .contextMenu { menu(for: url) }
+        } else {
+            Button {
+                open(url)
+            } label: {
+                FileRow(url: url)
+            }
+            .tint(.primary)
+            .contextMenu { menu(for: url) }
+        }
     }
 
     @ViewBuilder
@@ -94,8 +147,30 @@ struct FolderBrowserView: View {
         }
         if ArchiveExtensions.isArchive(url) {
             Button("Open Archive", systemImage: "archivebox") { router.open([url]) }
+            if supportsMultipleWindows {
+                Button("Open in New Window", systemImage: "macwindow.badge.plus") {
+                    openWindow(id: "archive", value: url)
+                }
+            }
         }
         Button("Compress to ZIP", systemImage: "doc.zipper") { compress(url) }
+        Button("Compress with Password…", systemImage: "lock.doc") { askPassword(for: url) }
+        if isVault {
+            Button("Move Out of Vault", systemImage: "lock.open") { moveOutOfVault(url) }
+        } else {
+            Button("Move to Vault", systemImage: "lock.shield") { moveToVault(url) }
+        }
+    }
+
+    private func open(_ url: URL) {
+        let ext = url.pathExtension.lowercased()
+        if ArchiveExtensions.isArchive(url) {
+            router.open([url])
+        } else if FileKinds.mediaExtensions.contains(ext) {
+            mediaURL = url
+        } else {
+            previewURL = url
+        }
     }
 
     private func reload() {
@@ -108,17 +183,53 @@ struct FolderBrowserView: View {
             try? FileManager.default.removeItem(at: items[index])
         }
         reload()
+        router.refresh()
+    }
+
+    private func moveToVault(_ url: URL) {
+        do { try VaultStore.moveIn(url) } catch { errorMessage = error.localizedDescription }
+        reload()
+        router.refresh()
+    }
+
+    private func moveOutOfVault(_ url: URL) {
+        do { try VaultStore.moveOut(url) } catch { errorMessage = error.localizedDescription }
+        reload()
+        router.refresh()
+    }
+
+    private func askPassword(for url: URL) {
+        zipPassword = ""
+        passwordTarget = url
     }
 
     private func compress(_ url: URL) {
-        compressing = true
+        busyMessage = "Compressing…"
         Task {
             do {
                 _ = try await Task.detached(priority: .userInitiated) { try ZipCreator.zip(url) }.value
             } catch {
                 errorMessage = "Couldn't create the ZIP: \(error.localizedDescription)"
             }
-            compressing = false
+            busyMessage = nil
+            reload()
+        }
+    }
+
+    private func compressWithPassword(_ url: URL, password: String) {
+        guard !password.isEmpty else { return }
+        busyMessage = "Encrypting…"
+        let base = url.isDirectory ? url.lastPathComponent : url.deletingPathExtension().lastPathComponent
+        let target = ExtractionStore.uniqueURL(for: base + ".zip", in: url.deletingLastPathComponent())
+        Task {
+            do {
+                try await Task.detached(priority: .userInitiated) {
+                    try SecureZipWriter.create(from: url, to: target, password: password)
+                }.value
+            } catch {
+                errorMessage = "Couldn't create the ZIP: \(error.localizedDescription)"
+            }
+            busyMessage = nil
             reload()
         }
     }
@@ -129,6 +240,11 @@ struct FolderBrowserView: View {
             openURL(url)
         }
     }
+}
+
+struct MediaItem: Identifiable {
+    let url: URL
+    var id: URL { url }
 }
 
 /// A row for a file or folder on disk.
@@ -172,7 +288,7 @@ enum FileIcon {
         switch (fileName as NSString).pathExtension.lowercased() {
         case "jpg", "jpeg", "png", "heic", "heif", "gif", "webp", "bmp", "tif", "tiff", "avif": return "photo"
         case "mp4", "mov", "m4v", "mkv", "avi", "webm": return "film"
-        case "mp3", "m4a", "wav", "flac", "aac", "ogg": return "music.note"
+        case "mp3", "m4a", "wav", "flac", "aac", "ogg", "aiff", "caf": return "music.note"
         case "pdf": return "doc.richtext"
         case "txt", "md", "rtf", "log", "csv", "json", "xml": return "doc.text"
         case "doc", "docx", "pages": return "doc.fill"

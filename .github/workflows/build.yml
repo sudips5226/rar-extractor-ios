@@ -3,10 +3,11 @@ name: Build iOS app
 # Runs on every push, or by hand from the Actions tab ("Run workflow").
 on:
   push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: write   # to publish the .ipa as a GitHub Release
+  contents: write   # to publish the .ipa as a GitHub Release and save screenshots
 
 jobs:
   build:
@@ -17,7 +18,6 @@ jobs:
 
       - name: Use the newest stable Xcode on the runner
         run: |
-          ls -d /Applications/Xcode*.app
           LATEST=$(ls -d /Applications/Xcode_*.app | grep -viE "beta|rc|release_candidate" | sort -V | tail -1)
           echo "Selecting $LATEST"
           sudo xcode-select -s "$LATEST"
@@ -31,8 +31,6 @@ jobs:
 
       # Builds a real-iPhone version without signing (no Apple account needed).
       # If the code has errors, this step fails and the log shows them.
-      # The .ipa can't be installed as-is; Sideloadly / AltStore sign it with
-      # your (free) Apple ID while installing.
       - name: Build unsigned IPA for iPhone
         run: |
           xcodebuild \
@@ -48,11 +46,30 @@ jobs:
               echo "::group::Errors"; grep -E -B2 -A8 "error:" build.log | head -400; echo "::endgroup::"
               tail -80 build.log; exit 1; }
           echo "::group::Warnings in app code"
-          grep -E "warning:" build.log | grep -E "/RarExtractor/|/ExtractAction/|/RarKit/RarKit" | sort -u | head -80 || true
+          grep -E "warning:" build.log | grep -E "/RarExtractor/|/ExtractAction/|/Archive(FileProvider|Preview|Thumbnail)/|/RarKit/RarKit" | sort -u | head -80 || true
           echo "::endgroup::"
+
+      # Sideloading tools copy the entitlements already in the app, so put the
+      # App Group (needed by the Files-app extension) in with an ad-hoc signature.
+      - name: Add entitlements (ad-hoc signature)
+        run: |
+          APP=build/Build/Products/Release-iphoneos/RarExtractor.app
+          ls "$APP/PlugIns"
+          for EXT in "$APP"/PlugIns/*.appex; do
+            NAME=$(basename "$EXT" .appex)
+            if [ "$NAME" = "ArchiveFileProvider" ]; then
+              codesign --force --sign - --entitlements ArchiveFileProvider/ArchiveFileProvider.entitlements "$EXT"
+            else
+              codesign --force --sign - "$EXT"
+            fi
+          done
+          codesign --force --sign - --entitlements RarExtractor/RarExtractor.entitlements "$APP"
+          codesign -d --entitlements - "$APP" 2>/dev/null | head -20 || true
+
+      - name: Package IPA
+        run: |
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/RarExtractor.app Payload/
-          ls Payload/RarExtractor.app/PlugIns || echo "(no extensions)"
           zip -qry RarExtractor-unsigned.ipa Payload
 
       - name: Upload IPA
@@ -76,7 +93,119 @@ jobs:
           tag_name: build-${{ github.run_number }}
           name: RAR Extractor (build ${{ github.run_number }})
           body: |
-            Unsigned iPhone app. Download **RarExtractor-unsigned.ipa** below and install it with
+            Unsigned iPhone/iPad app. Download **RarExtractor-unsigned.ipa** below and install it with
             Sideloadly (Windows/Mac) using your Apple ID. See the README for step-by-step instructions.
           files: RarExtractor-unsigned.ipa
           make_latest: true
+
+  # Automated checks of the archive code on a Mac:
+  #  - RarKit against sample RARs (multi-part, missing parts, passwords, Unicode names)
+  #  - password ZIPs: our AES ZIPs open in 7-Zip, and 7-Zip / Info-ZIP encrypted ZIPs open in our reader
+  tests:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use the newest stable Xcode on the runner
+        run: |
+          LATEST=$(ls -d /Applications/Xcode_*.app | grep -viE "beta|rc|release_candidate" | sort -V | tail -1)
+          sudo xcode-select -s "$LATEST"
+
+      - name: RarKit tests
+        run: swift test --package-path Packages/RarKit 2>&1 | tail -40
+
+      - name: Password ZIP round-trips with 7-Zip
+        run: |
+          set -e
+          command -v 7zz >/dev/null || command -v 7z >/dev/null || brew install sevenzip
+          SEVEN=$(command -v 7zz || command -v 7z)
+          xcrun swiftc -O -o ziptool \
+            RarExtractor/Shared/Engine/ZipCrypto.swift RarExtractor/Shared/Engine/ZipReader.swift \
+            RarExtractor/Shared/Models/ArchiveItem.swift RarExtractor/Shared/Models/ArchiveFormat.swift \
+            RarExtractor/Shared/Services/ExtractionStore.swift RarExtractor/Shared/Services/PathSanitizer.swift \
+            RarExtractor/App/SecureZipWriter.swift Tests/ZipTool/main.swift
+
+          mkdir -p t/src/sub t/src/empty
+          head -c 3000000 /dev/urandom > t/src/random.bin
+          for i in $(seq 1 2000); do echo "line $i of some very compressible text"; done > t/src/sub/text.txt
+          : > t/src/zero.txt
+
+          # 1. Our AES-256 ZIP → 7-Zip
+          ./ziptool create t/src ours.zip "s3cret pw"
+          "$SEVEN" t -p"s3cret pw" ours.zip
+          "$SEVEN" x -y -p"s3cret pw" -oout7 ours.zip > /dev/null
+          diff -r t/src out7/src
+          ./ziptool wrongpw ours.zip "nope"
+
+          # 2. 7-Zip AES-256 ZIP → our reader
+          (cd t && "$SEVEN" a -tzip -mem=AES256 -p"s3cret pw" ../seven-aes.zip src > /dev/null)
+          ./ziptool extract seven-aes.zip "s3cret pw" outA
+          diff -r t/src outA/src
+          ./ziptool wrongpw seven-aes.zip "nope"
+
+          # 3. Old-style ZipCrypto (Info-ZIP) → our reader
+          (cd t && zip -qr -P "s3cret pw" ../zipcrypto.zip src)
+          ./ziptool extract zipcrypto.zip "s3cret pw" outZ
+          diff -r t/src outZ/src
+          ./ziptool wrongpw zipcrypto.zip "nope"
+
+          # 4. Our own AES ZIP → our reader
+          ./ziptool extract ours.zip "s3cret pw" outO
+          diff -r t/src outO/src
+          echo "All password-ZIP checks passed"
+
+  # Runs the app in iPad and iPhone simulators and saves screenshots to the
+  # "screenshots" branch, so the layout can be checked without the devices.
+  screenshots:
+    runs-on: macos-15
+    timeout-minutes: 60
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use the newest stable Xcode on the runner
+        run: |
+          LATEST=$(ls -d /Applications/Xcode_*.app | grep -viE "beta|rc|release_candidate" | sort -V | tail -1)
+          sudo xcode-select -s "$LATEST"
+          xcodebuild -version
+          xcrun simctl list runtimes
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build for the simulator
+        run: |
+          build() {
+            xcodebuild -project RarExtractor.xcodeproj -scheme RarExtractor -configuration Debug \
+              -destination 'generic/platform=iOS Simulator' -derivedDataPath build-sim \
+              -skipPackagePluginValidation -skipMacroValidation \
+              CODE_SIGNING_ALLOWED=NO build > sim.log 2>&1
+          }
+          if ! build; then
+            if grep -q "is not installed" sim.log; then
+              echo "Downloading the iOS simulator runtime…"
+              xcodebuild -downloadPlatform iOS
+              build || { tail -60 sim.log; exit 1; }
+            else
+              grep -E -B2 -A8 "error:" sim.log | head -200; tail -40 sim.log; exit 1
+            fi
+          fi
+
+      - name: Take screenshots
+        run: |
+          python3 scripts/make_samples.py samples
+          python3 scripts/screenshots.py build-sim/Build/Products/Debug-iphonesimulator/RarExtractor.app samples shots
+
+      - name: Save screenshots to the "screenshots" branch
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan screenshots-tmp
+          git rm -rf --cached . -q
+          git add shots
+          git commit -qm "Simulator screenshots for ${GITHUB_SHA::7}"
+          git push -f origin HEAD:refs/heads/screenshots

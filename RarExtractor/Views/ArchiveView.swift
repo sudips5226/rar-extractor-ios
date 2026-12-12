@@ -14,6 +14,7 @@ struct ArchiveView: View {
     @State private var importer: ImporterMode?
     @State private var idsForFolderPicker: Set<String>?
     @State private var confirmDelete = false
+    @State private var searchPresented = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
 
@@ -55,6 +56,26 @@ struct ArchiveView: View {
                     idsForFolderPicker = nil
                 }
                 .quickLookPreview($model.previewURL)
+                .sheet(item: Binding(get: { model.mediaURL.map(MediaItem.init) }, set: { model.mediaURL = $0?.url })) { item in
+                    MediaPlayerView(url: item.url)
+                        .ignoresSafeArea()
+                }
+                .overlay(alignment: .top) {
+                    if let info = model.infoMessage {
+                        Label(info, systemImage: "checkmark.circle.fill")
+                            .font(.subheadline)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 10)
+                            .background(.regularMaterial, in: Capsule())
+                            .padding(.top, 8)
+                            .transition(.move(edge: .top).combined(with: .opacity))
+                            .task {
+                                try? await Task.sleep(for: .seconds(3))
+                                withAnimation { model.infoMessage = nil }
+                            }
+                    }
+                }
+                .animation(.default, value: model.infoMessage)
                 .overlay {
                     if model.isPreparingPreview {
                         ProgressView("Opening…")
@@ -65,7 +86,9 @@ struct ArchiveView: View {
                 .fullScreenCover(isPresented: $model.showComicReader) {
                     if let source = model.source, let summary = model.summary {
                         ComicReaderView(source: source, password: model.password,
-                                        title: model.archiveName, pages: summary.imagePages)
+                                        title: model.archiveName, pages: summary.imagePages,
+                                        progressKey: ComicLibrary.progressKey(name: model.archiveName,
+                                                                              size: source.mainURL.fileSize))
                     }
                 }
         }
@@ -87,6 +110,7 @@ struct ArchiveView: View {
         ToolbarItem(placement: .cancellationAction) {
             Button("Close") { dismiss() }
                 .disabled(model.isExtracting)
+                .keyboardShortcut("w", modifiers: .command)
         }
         if case .ready = model.phase, model.summary != nil {
             ToolbarItemGroup(placement: .primaryAction) {
@@ -202,6 +226,18 @@ struct ArchiveView: View {
                     } label: {
                         Label("Read as Comic (\(summary.imagePages.count) pages)", systemImage: "book.fill")
                     }
+                    Button {
+                        model.addToComics()
+                    } label: {
+                        Label("Add to Comics Library", systemImage: "books.vertical")
+                    }
+                }
+                if FileProviderBridge.isAvailable && !summary.needsPassword && !summary.missingParts {
+                    Button {
+                        model.showInFilesApp()
+                    } label: {
+                        Label("Show in Files App (browse without extracting)", systemImage: "externaldrive.connected.to.line.below")
+                    }
                 }
                 if let comment = summary.comment, !comment.isEmpty {
                     Text(comment)
@@ -215,6 +251,7 @@ struct ArchiveView: View {
                 ForEach(displayedItems(summary)) { item in
                     ArchiveItemRow(item: item)
                         .contentShape(Rectangle())
+                        .onDrag { model.itemProvider(for: item) }
                         .simultaneousGesture(
                             TapGesture().onEnded { model.preview(item) },
                             including: editMode.isEditing || item.isDirectory ? .subviews : .all
@@ -235,6 +272,7 @@ struct ArchiveView: View {
                                     model.extractToLastFolder([item.id])
                                 }
                             }
+                            Button("Extract to Vault", systemImage: "lock.shield") { model.extractToVault([item.id]) }
                         }
                 }
             } header: {
@@ -245,7 +283,14 @@ struct ArchiveView: View {
                 }
             }
         }
-        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "Search files")
+        .searchable(text: $query, isPresented: $searchPresented,
+                    placement: .navigationBarDrawer(displayMode: .automatic), prompt: "Search files")
+        .background {
+            Button("Search") { searchPresented = true }
+                .keyboardShortcut("f", modifiers: .command)
+                .opacity(0)
+                .accessibilityHidden(true)
+        }
     }
 
     // MARK: - Bottom bar
@@ -267,6 +312,7 @@ struct ArchiveView: View {
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
+                    .keyboardShortcut("e", modifiers: .command)
 
                     HStack(spacing: 8) {
                         if let last = model.lastFolder {
@@ -293,6 +339,16 @@ struct ArchiveView: View {
                             Label(model.lastFolder == nil ? "Extract to…" : "Other Folder…", systemImage: "folder.badge.plus")
                                 .lineLimit(1)
                                 .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered)
+                        .keyboardShortcut("e", modifiers: [.command, .shift])
+
+                        Button {
+                            model.extractToVault(ids)
+                            resetSelection()
+                        } label: {
+                            Image(systemName: "lock.shield")
+                                .accessibilityLabel("Extract to Vault")
                         }
                         .buttonStyle(.bordered)
                     }
@@ -329,7 +385,9 @@ struct ArchiveView: View {
                 VStack(spacing: 10) {
                     Label(external
                           ? "Saved to “\(folder.lastPathComponent)” in the folder you picked"
-                          : "Saved to Files › On My iPhone › RAR Extractor › \(folder.lastPathComponent)",
+                          : VaultStore.contains(folder)
+                            ? "Saved to your Vault › \(folder.lastPathComponent)"
+                            : "Saved to Files › On My iPhone › RAR Extractor › \(folder.lastPathComponent)",
                           systemImage: "checkmark.circle.fill")
                         .font(.footnote)
                         .foregroundStyle(.green)

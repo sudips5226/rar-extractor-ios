@@ -19,14 +19,16 @@ packages:
 
 settingGroups:
   common:
-    MARKETING_VERSION: "2.0"
-    CURRENT_PROJECT_VERSION: "2"
+    MARKETING_VERSION: "3.0"
+    CURRENT_PROJECT_VERSION: "3"
     SWIFT_VERSION: "5.0"
     TARGETED_DEVICE_FAMILY: "1,2"
     CODE_SIGN_STYLE: Automatic
     # Put your Apple Team ID here, or choose it in Xcode > Signing & Capabilities
     DEVELOPMENT_TEAM: ""
     GENERATE_INFOPLIST_FILE: NO
+  extension:
+    APPLICATION_EXTENSION_API_ONLY: YES
 
 targets:
   RarExtractor:
@@ -37,16 +39,20 @@ targets:
       - path: RarExtractor
         excludes:
           - Info.plist
+          - "*.entitlements"
     dependencies:
       - package: RarKit
       - package: ZIPFoundation
       - package: SWCompression
       - target: ExtractAction
-      - sdk: BackgroundTasks.framework
+      - target: ArchiveFileProvider
+      - target: ArchivePreview
+      - target: ArchiveThumbnail
     settings:
       groups: [common]
       base:
         INFOPLIST_FILE: RarExtractor/Info.plist
+        CODE_SIGN_ENTITLEMENTS: RarExtractor/RarExtractor.entitlements
         PRODUCT_BUNDLE_IDENTIFIER: com.example.RarExtractor
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
@@ -57,16 +63,69 @@ targets:
     platform: iOS
     sources:
       - path: ExtractAction
-        excludes:
-          - Info.plist
+        excludes: [Info.plist]
       - path: RarExtractor/Shared
     dependencies:
       - package: RarKit
       - package: ZIPFoundation
       - package: SWCompression
     settings:
-      groups: [common]
+      groups: [common, extension]
       base:
         INFOPLIST_FILE: ExtractAction/Info.plist
         PRODUCT_BUNDLE_IDENTIFIER: com.example.RarExtractor.ExtractAction
-        APPLICATION_EXTENSION_API_ONLY: YES
+
+  # Files app › Browse › RAR Extractor (archives as folders)
+  ArchiveFileProvider:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ArchiveFileProvider
+        excludes: [Info.plist, "*.entitlements"]
+      - path: RarExtractor/Shared
+    dependencies:
+      - package: RarKit
+      - package: ZIPFoundation
+      - package: SWCompression
+    settings:
+      groups: [common, extension]
+      base:
+        INFOPLIST_FILE: ArchiveFileProvider/Info.plist
+        CODE_SIGN_ENTITLEMENTS: ArchiveFileProvider/ArchiveFileProvider.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.RarExtractor.FileProvider
+
+  # Quick Look: see what's inside an archive in the Files app
+  ArchivePreview:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ArchivePreview
+        excludes: [Info.plist]
+      - path: RarExtractor/Shared
+    dependencies:
+      - package: RarKit
+      - package: ZIPFoundation
+      - package: SWCompression
+    settings:
+      groups: [common, extension]
+      base:
+        INFOPLIST_FILE: ArchivePreview/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.RarExtractor.Preview
+
+  # Comic covers as file icons in the Files app
+  ArchiveThumbnail:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ArchiveThumbnail
+        excludes: [Info.plist]
+      - path: RarExtractor/Shared
+    dependencies:
+      - package: RarKit
+      - package: ZIPFoundation
+      - package: SWCompression
+    settings:
+      groups: [common, extension]
+      base:
+        INFOPLIST_FILE: ArchiveThumbnail/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.RarExtractor.Thumbnail

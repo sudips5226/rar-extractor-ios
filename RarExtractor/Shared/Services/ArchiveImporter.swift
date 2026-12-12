@@ -114,6 +114,17 @@ enum ArchiveImporter {
         )
     }
 
+    /// Rebuilds a source from a folder that already holds our "archive.*" copies
+    /// (used for archives kept for browsing in the Files app).
+    static func preparedSource(in folder: URL, displayName: String) -> ArchiveSource? {
+        let names = ((try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? [])
+            .filter { $0.hasPrefix("archive.") }
+        guard let main = firstVolume(among: names) else { return nil }
+        let mainURL = folder.appendingPathComponent(main)
+        guard let format = ArchiveFormat.detect(fileAt: mainURL, originalName: main) else { return nil }
+        return ArchiveSource(folder: folder, mainURL: mainURL, format: format, displayName: displayName, originals: [])
+    }
+
     /// part1 of "archive.partN.rar", else "archive.rar" (old .r00 style), else the first by name.
     private static func firstVolume(among names: [String]) -> String? {
         let numbered = names.compactMap { name -> (Int, String)? in

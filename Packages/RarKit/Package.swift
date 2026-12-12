@@ -49,7 +49,11 @@ let package = Package(
                 .define("_FILE_OFFSET_BITS", to: "64"),
                 .define("_LARGEFILE_SOURCE"),
             ]
-        )
+        ),
+        .testTarget(
+            name: "RarKitTests",
+            dependencies: ["RarKit"],
+            resources: [.copy("fixture")]),
     ],
     cxxLanguageStandard: .cxx11
 )

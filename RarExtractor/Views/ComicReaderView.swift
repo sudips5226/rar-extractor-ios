@@ -1,50 +1,98 @@
 import SwiftUI
-import ImageIO
 
 /// Pages through the images in an archive, like a comic book reader.
-/// Pages are pulled out of the archive one at a time, as you reach them.
+/// Two-page spreads in landscape, right-to-left mode for manga, remembers your page.
 struct ComicReaderView: View {
     let source: ArchiveSource
     let password: String?
     let title: String
     let pages: [ArchiveItem]
+    var progressKey: String?
 
-    @State private var index = 0
+    @State private var page = 0
     @State private var showControls = true
     @State private var loader = PageLoader()
+    @AppStorage("comic.rightToLeft") private var rightToLeft = false
+    @AppStorage("comic.twoPage") private var twoPagePreference = true
+    @FocusState private var focused: Bool
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        ZStack {
-            Color.black.ignoresSafeArea()
+        GeometryReader { geometry in
+            let twoUp = twoPagePreference && geometry.size.width > geometry.size.height && pages.count > 2
+            let spreads = makeSpreads(twoUp: twoUp)
+            let spreadIndex = Binding<Int>(
+                get: { spreads.firstIndex { $0.contains(page) } ?? 0 },
+                set: { page = spreads[max(0, min($0, spreads.count - 1))].first ?? 0 }
+            )
 
-            TabView(selection: $index) {
-                ForEach(pages.indices, id: \.self) { i in
-                    ComicPage(image: loader.images[pages[i].id], failed: loader.failed.contains(pages[i].id))
+            ZStack {
+                Color.black.ignoresSafeArea()
+
+                TabView(selection: spreadIndex) {
+                    ForEach(spreads.indices, id: \.self) { i in
+                        HStack(spacing: 0) {
+                            ForEach(spreads[i], id: \.self) { p in
+                                ComicPage(image: loader.images[pages[p].id], failed: loader.failed.contains(pages[p].id))
+                            }
+                        }
                         .tag(i)
                         .task(id: i) {
-                            loader.load(pages, around: i, source: source, password: password)
+                            loader.load(pages, around: spreads[i].first ?? 0, source: source, password: password)
                         }
+                    }
                 }
-            }
-            .tabViewStyle(.page(indexDisplayMode: .never))
-            .ignoresSafeArea()
-            .onTapGesture {
-                withAnimation(.easeInOut(duration: 0.2)) { showControls.toggle() }
-            }
+                .tabViewStyle(.page(indexDisplayMode: .never))
+                .environment(\.layoutDirection, rightToLeft ? .rightToLeft : .leftToRight)
+                .ignoresSafeArea()
+                .onTapGesture {
+                    withAnimation(.easeInOut(duration: 0.2)) { showControls.toggle() }
+                }
 
-            if showControls {
-                controls
-                    .transition(.opacity)
+                if showControls {
+                    controls(spreadCount: spreads.count, spreadIndex: spreadIndex, twoUp: twoUp)
+                        .transition(.opacity)
+                }
             }
         }
         .statusBarHidden(!showControls)
         .preferredColorScheme(.dark)
+        .focusable()
+        .focused($focused)
+        .onKeyPress(.leftArrow) { turn(rightToLeft ? 1 : -1); return .handled }
+        .onKeyPress(.rightArrow) { turn(rightToLeft ? -1 : 1); return .handled }
+        .onKeyPress(.space) { turn(1); return .handled }
+        .onKeyPress(.escape) { dismiss(); return .handled }
+        .onAppear {
+            focused = true
+            if let progressKey {
+                page = min(ComicLibrary.savedPage(for: progressKey), max(pages.count - 1, 0))
+            }
+        }
+        .onChange(of: page) { _, newPage in
+            if let progressKey { ComicLibrary.save(page: newPage, for: progressKey) }
+        }
     }
 
-    private var controls: some View {
+    /// Groups pages: cover alone, then pairs (in landscape), or one per screen.
+    private func makeSpreads(twoUp: Bool) -> [[Int]] {
+        guard twoUp else { return pages.indices.map { [$0] } }
+        var result: [[Int]] = [[0]]
+        var i = 1
+        while i < pages.count {
+            result.append(i + 1 < pages.count ? [i, i + 1] : [i])
+            i += 2
+        }
+        return result
+    }
+
+    private func turn(_ delta: Int) {
+        withAnimation { page = max(0, min(pages.count - 1, page + delta)) }
+    }
+
+    private func controls(spreadCount: Int, spreadIndex: Binding<Int>, twoUp: Bool) -> some View {
         VStack {
-            HStack {
+            HStack(spacing: 10) {
                 Button {
                     dismiss()
                 } label: {
@@ -53,12 +101,25 @@ struct ComicReaderView: View {
                         .padding(10)
                         .background(.ultraThinMaterial, in: Circle())
                 }
+                .keyboardShortcut(.cancelAction)
+
                 Spacer()
                 Text(title)
                     .font(.subheadline.weight(.semibold))
                     .lineLimit(1)
                 Spacer()
-                Text("\(index + 1) / \(pages.count)")
+
+                Menu {
+                    Toggle("Right to Left (Manga)", systemImage: "arrow.left", isOn: $rightToLeft)
+                    Toggle("Two Pages in Landscape", systemImage: "book.pages", isOn: $twoPagePreference)
+                } label: {
+                    Image(systemName: "textformat.size")
+                        .font(.headline)
+                        .padding(10)
+                        .background(.ultraThinMaterial, in: Circle())
+                }
+
+                Text("\(page + 1) / \(pages.count)")
                     .font(.subheadline.monospacedDigit())
                     .padding(.horizontal, 10)
                     .padding(.vertical, 6)
@@ -68,15 +129,16 @@ struct ComicReaderView: View {
 
             Spacer()
 
-            if pages.count > 1 {
+            if spreadCount > 1 {
                 Slider(
                     value: Binding(
-                        get: { Double(index) },
-                        set: { index = Int($0.rounded()) }
+                        get: { Double(spreadIndex.wrappedValue) },
+                        set: { spreadIndex.wrappedValue = Int($0.rounded()) }
                     ),
-                    in: 0...Double(pages.count - 1),
+                    in: 0...Double(spreadCount - 1),
                     step: 1
                 )
+                .environment(\.layoutDirection, rightToLeft ? .rightToLeft : .leftToRight)
                 .padding()
                 .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16))
                 .padding(.horizontal)
@@ -160,13 +222,13 @@ final class PageLoader {
     @ObservationIgnored private var inFlight: Set<String> = []
 
     func load(_ pages: [ArchiveItem], around index: Int, source: ArchiveSource, password: String?) {
-        // This page first, then the next two, then the previous one.
-        let wanted = [index, index + 1, index + 2, index - 1].filter { pages.indices.contains($0) }
+        // This page and its neighbour first, then the next ones, then the previous one.
+        let wanted = [index, index + 1, index + 2, index + 3, index - 1].filter { pages.indices.contains($0) }
         for i in wanted {
             fetch(pages[i], source: source, password: password)
         }
         // Free memory: forget pages far from where we are.
-        let keep = Set((max(0, index - 3)...min(pages.count - 1, index + 4)).map { pages[$0].id })
+        let keep = Set((max(0, index - 3)...min(pages.count - 1, index + 5)).map { pages[$0].id })
         for key in images.keys where !keep.contains(key) {
             images[key] = nil
         }
@@ -176,12 +238,13 @@ final class PageLoader {
         let id = page.id
         guard images[id] == nil, !inFlight.contains(id), !failed.contains(id) else { return }
         inFlight.insert(id)
-        let maxPixels = Int(max(UIScreen.main.bounds.width, UIScreen.main.bounds.height) * UIScreen.main.scale * 2)
+        let screen = UIScreen.main
+        let maxPixels = Int(max(screen.bounds.width, screen.bounds.height) * screen.scale * 1.5)
 
         Task {
             let image = await Task.detached(priority: .userInitiated) { () -> UIImage? in
                 guard let data = try? ArchiveEngine.data(source, password: password, id: id) else { return nil }
-                return PageLoader.downsample(data, maxPixels: maxPixels)
+                return ImageDownsampler.image(from: data, maxPixels: maxPixels)
             }.value
             inFlight.remove(id)
             if let image {
@@ -190,20 +253,5 @@ final class PageLoader {
                 failed.insert(id)
             }
         }
-    }
-
-    /// Decodes at screen size instead of full size, so huge scans don't use gigabytes of memory.
-    nonisolated static func downsample(_ data: Data, maxPixels: Int) -> UIImage? {
-        guard let source = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
-        let options: [CFString: Any] = [
-            kCGImageSourceCreateThumbnailFromImageAlways: true,
-            kCGImageSourceCreateThumbnailWithTransform: true,
-            kCGImageSourceShouldCacheImmediately: true,
-            kCGImageSourceThumbnailMaxPixelSize: maxPixels,
-        ]
-        guard let cgImage = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else {
-            return UIImage(data: data)
-        }
-        return UIImage(cgImage: cgImage)
     }
 }
