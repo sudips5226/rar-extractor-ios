@@ -65,12 +65,13 @@ for tag, choice in devices:
 
     run("xcrun", "simctl", "launch", udid, BUNDLE)
     shot("1-home", 10)
-    run("xcrun", "simctl", "openurl", udid, "rarextractor://open?file=" + urllib.parse.quote("Project Files.zip"))
-    shot("2-archive")
     run("xcrun", "simctl", "terminate", udid, BUNDLE, check=False)
-    run("xcrun", "simctl", "launch", udid, BUNDLE)
-    run("xcrun", "simctl", "openurl", udid, "rarextractor://open?file=" + urllib.parse.quote("Space Cats Issue 1.cbz"))
-    shot("3-comic-archive")
+    run("xcrun", "simctl", "launch", udid, BUNDLE, "-screenshotOpen", "Project Files.zip")
+    shot("2-archive", 8)
+    run("xcrun", "simctl", "terminate", udid, BUNDLE, check=False)
+    run("xcrun", "simctl", "launch", udid, BUNDLE, "-screenshotOpen", "Space Cats Issue 1.cbz",
+        "-screenshotReadComic", "YES")
+    shot("3-comic-reader", 10)
     run("xcrun", "simctl", "shutdown", udid, check=False)
 
 print("Screenshots:", sorted(os.listdir(OUT)))

@@ -51,6 +51,12 @@ struct RootView: View {
         }
         .task {
             FileProviderBridge.registerDomain()
+            #if DEBUG
+            // Used by the automated simulator screenshots (launch argument -screenshotOpen <file>).
+            if let file = UserDefaults.standard.string(forKey: "screenshotOpen") {
+                router.open([ExtractionStore.documents.appendingPathComponent(file)])
+            }
+            #endif
         }
     }
 

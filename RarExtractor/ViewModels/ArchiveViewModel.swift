@@ -117,6 +117,11 @@ final class ArchiveViewModel {
             }.value
             summary = result
             phase = .ready
+            #if DEBUG
+            if UserDefaults.standard.bool(forKey: "screenshotReadComic"), result.looksLikeComic {
+                showComicReader = true
+            }
+            #endif
         } catch let error as ArchiveError where error == .passwordRequired || error == .wrongPassword {
             phase = .locked
             askForPassword(then: .open, error: error == .wrongPassword ? error.localizedDescription : nil)

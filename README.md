@@ -1,23 +1,36 @@
-# RAR Extractor for iPhone
+# RAR Extractor for iPhone & iPad
 
-A free, ad-free archive extractor for iPhone and iPad that saves straight into the **Files** app.
+A free, ad-free archive extractor that saves straight into the **Files** app.
 
 ## Features
 
-- **Formats:** RAR (RAR4 + RAR5), ZIP, 7z, TAR, TAR.GZ / .BZ2 / .XZ, GZ, BZ2, XZ, plus CBR / CBZ comics
-- **Multi-part RAR** (`.part1.rar`, `.part2.rar`… or `.rar` + `.r00`…). Select all the parts together, or add missing ones later.
-- **Passwords**, including RAR archives whose file list is encrypted
-- **Extract anywhere:** the app's own folder (Files › On My iPhone › RAR Extractor), or any folder via **Extract to…**
-  (iCloud Drive, Downloads, a USB drive). The last folder is remembered for one-tap extraction.
-- **Share sheet › Extract:** unpack from the Files app (or Mail, Safari…) without opening the app
-- **Shortcuts:** an "Extract Archive" action that returns the extracted files to your shortcut
-- **Preview** any file inside an archive without extracting everything (Quick Look)
-- **Comic reader** for CBR / CBZ and image-heavy archives, with pinch-to-zoom
-- **Search and sort** inside big archives and extracted folders
-- **Keeps extracting in the background** when you switch apps (iOS 26+ shows a system progress banner)
-- **Delete the original archive** after extracting, to free space
-- **Compress** any file or folder to ZIP
-- Fast on big "solid" RAR archives: everything is extracted in a single pass, streamed to disk
+**Archives**
+- RAR (RAR4 + RAR5), ZIP, 7z, TAR, TAR.GZ / .BZ2 / .XZ, GZ, BZ2, XZ, plus CBR / CBZ / CB7 comics
+- **Multi-part RAR** (`.part1.rar`… or `.rar` + `.r00`…). Select all parts together, or add missing ones later
+- **Passwords:** RAR (including encrypted file lists) and ZIP (AES and classic ZipCrypto)
+- **Create password-protected ZIPs** (AES-256, opens in 7-Zip, WinZip, WinRAR, Keka…)
+- **Batch extract** many archives in one go
+- Fast on big "solid" RARs: single pass, streamed straight to disk
+
+**Files app**
+- Extract to the app's folder, **any folder** (iCloud Drive, Downloads, USB drives), or the **Vault**
+- **Browse archives in the Files app** like folders, without extracting (File Provider extension*)
+- **Quick Look previews** of what's inside an archive, right in the Files app
+- **Comic covers** as file icons for CBR / CBZ / CB7
+- **Share sheet › Extract** and a **Shortcuts** action
+
+**Viewing**
+- Preview any file inside an archive; **play audio/video** with Picture in Picture
+- **Comic reader:** library shelf with covers, remembers your page, two-page spreads in landscape,
+  right-to-left manga mode, pinch-to-zoom, arrow keys
+- **Face ID Vault:** a private folder hidden from the Files app
+
+**iPad**
+- Sidebar layout, multiple windows (open an archive in a new window), drag files out of archives into
+  other apps, drop files in, keyboard shortcuts (⌘O open, ⌘E extract, ⌘⇧E extract to…, ⌘F search, ⌘W close)
+
+\* Needs an App Group. Works in App Store / TestFlight builds; in sideloaded builds it depends on the
+sideloading tool keeping the App Group. The app tells you if it's unavailable.
 
 ## Install on your iPhone (no Mac needed)
 
@@ -26,12 +39,18 @@ A free, ad-free archive extractor for iPhone and iPad that saves straight into t
 3. On the iPhone, turn on **Settings › Privacy & Security › Developer Mode**, then trust your Apple ID under
    **Settings › General › VPN & Device Management**.
 
-With a free Apple ID the app has to be reinstalled every 7 days (your files are kept).
+With a free Apple ID the app must be reinstalled every 7 days (your files are kept). The app now includes
+4 extensions; each uses one of the free account's App IDs (limit: 10 per week).
 
 ## How the build works
 
-Every push runs `.github/workflows/build.yml` on a GitHub-hosted Mac. It generates the Xcode project with
-XcodeGen, builds an unsigned `.ipa`, and publishes it as a GitHub Release.
+Every push to `main` runs `.github/workflows/build.yml` on GitHub-hosted Macs:
+
+- **build:** generates the Xcode project with XcodeGen, builds an unsigned `.ipa`, adds entitlements
+  with an ad-hoc signature, and publishes it as a GitHub Release
+- **tests:** RarKit tests against sample RARs (multi-part, missing parts, passwords, Unicode names, bad CRC),
+  and password-ZIP round-trips with real 7-Zip and Info-ZIP archives
+- **screenshots:** runs the app in iPad and iPhone simulators and saves screenshots to the `screenshots` branch
 
 ### Building on a Mac
 
@@ -41,37 +60,43 @@ xcodegen generate
 open RarExtractor.xcodeproj
 ```
 
-Choose your Team under **Signing & Capabilities** for both targets (RarExtractor and ExtractAction), then run.
+Choose your Team under **Signing & Capabilities** for every target, and create the App Group
+`group.com.example.RarExtractor` (or change it in the entitlements and Info.plists).
 
 ## Project layout
 
 ```
 RarExtractor/
-├─ App/              app entry, background extraction, remembered folder, ZIP creation
-├─ Shared/           used by the app AND the Share-sheet extension
-│  ├─ Engine/        RarEngine, ZipEngine, CompressedEngine (7z/TAR/GZ…), streaming file writer
+├─ App/              entry point, background work, vault, comic library, Files-app bridge, ZIP writers
+├─ Shared/           used by the app AND its extensions
+│  ├─ Engine/        RAR / ZIP (incl. encrypted) / 7z-TAR engines, streaming writer, crypto
 │  ├─ Models/        archive items, formats, errors
-│  └─ Services/      importing files, storage locations, safe paths
+│  └─ Services/      importing, storage, App Group, image downsampling
 ├─ Intents/          Shortcuts action
-├─ ViewModels/       archive screen logic
-├─ Views/            home, archive, folder browser, comic reader, about
-└─ Resources/        open-source licenses shown in the app
+├─ ViewModels/       archive screen, batch queue
+└─ Views/            sidebar, archive, folders, comics, vault, batch, player, about
 ExtractAction/       Share sheet › Extract
-Packages/RarKit/     RARLAB unrar (C++) + Swift wrapper, patched for multi-part archives
+ArchiveFileProvider/ Files app › Browse › RAR Extractor
+ArchivePreview/      Quick Look preview of archive contents
+ArchiveThumbnail/    comic covers as file icons
+Packages/RarKit/     RARLAB unrar (C++) + Swift wrapper, with tests
+Tests/ZipTool/       command-line harness for the ZIP encryption tests
+scripts/             simulator screenshot automation
 ```
 
 ## Limitations
 
-- Password-protected **ZIP** and **7z** files aren't supported yet (password-protected RAR is).
+- Password-protected **7z** isn't supported (RAR and ZIP passwords are).
 - 7z and TAR.GZ/BZ2/XZ are decompressed in memory, so files over 1.5 GB are refused
   (80 MB from the Share sheet). RAR and ZIP of any size work.
-- Extraction only for RAR: RARLAB's unrar license forbids using it to create RAR files.
+- Password ZIPs created by the app are limited to 4 GB per file.
+- RAR can only be extracted, not created (RARLAB's unrar license forbids building a RAR compressor).
 
 ## Licenses
 
 RAR decompression uses the unRAR source code by Alexander Roshal (freeware license, see
 `Packages/RarKit/Sources/Cunrar/license.txt`). RarKit is based on
-[Unrar.swift](https://github.com/mtgto/Unrar.swift) (MIT). Also uses
+[Unrar.swift](https://github.com/mtgto/Unrar.swift) (MIT), whose sample archives are used in the tests. Also uses
 [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) (MIT) and
 [SWCompression](https://github.com/tsolomko/SWCompression) (MIT). All license texts are in
 `RarExtractor/Resources/Licenses.txt` and viewable in the app under About.
