@@ -20,10 +20,17 @@ final class BackgroundActivity {
         (Bundle.main.bundleIdentifier ?? "RarExtractor") + ".extract"
     }
 
+    /// iOS crashes if we register an identifier that isn't listed in Info.plist.
+    /// That can happen when a sideloading tool changes the app's bundle ID, so check first.
+    nonisolated static var canUseContinuedTask: Bool {
+        let permitted = Bundle.main.object(forInfoDictionaryKey: "BGTaskSchedulerPermittedIdentifiers") as? [String] ?? []
+        return permitted.contains(continuedTaskIdentifier)
+    }
+
     /// Call once, at app launch.
     nonisolated static func registerHandlers() {
         #if compiler(>=6.2)
-        if #available(iOS 26.0, *) {
+        if #available(iOS 26.0, *), canUseContinuedTask {
             _ = BGTaskScheduler.shared.register(forTaskWithIdentifier: continuedTaskIdentifier, using: .main) { task in
                 guard let task = task as? BGContinuedProcessingTask else {
                     task.setTaskCompleted(success: false)
@@ -52,7 +59,7 @@ final class BackgroundActivity {
         }
 
         #if compiler(>=6.2)
-        if #available(iOS 26.0, *) {
+        if #available(iOS 26.0, *), Self.canUseContinuedTask {
             let request = BGContinuedProcessingTaskRequest(
                 identifier: Self.continuedTaskIdentifier,
                 title: title,
