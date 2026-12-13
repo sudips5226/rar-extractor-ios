@@ -1,5 +1,7 @@
 import SwiftUI
 import UniformTypeIdentifiers
+import CoreSpotlight
+import QuickLook
 
 /// Sidebar destinations. On iPad they appear side by side with their content;
 /// on iPhone the sidebar is the home screen and each item pushes its screen.
@@ -44,6 +46,20 @@ struct RootView: View {
             BatchView(initialURLs: router.batchURLs)
         }
         .onOpenURL { url in handle(url) }
+        .onContinueUserActivity(CSSearchableItemActionType) { activity in
+            guard let id = activity.userInfo?[CSSearchableItemActivityIdentifier] as? String else { return }
+            let url = SpotlightIndexer.url(for: id)
+            guard FileManager.default.fileExists(atPath: url.path) else { return }
+            if url.isDirectory {
+                selection = .folder(url)
+            } else if ArchiveExtensions.isArchive(url) {
+                router.open([url])
+            } else {
+                selection = .folder(url.deletingLastPathComponent())
+                router.previewFile = url
+            }
+        }
+        .quickLookPreview($router.previewFile)
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { vault.lock() }
         }
@@ -52,6 +68,7 @@ struct RootView: View {
         }
         .task {
             FileProviderBridge.registerDomain()
+            SpotlightIndexer.reindexAll()
             #if DEBUG
             // Used by the automated simulator screenshots (launch argument -screenshotOpen <file>).
             if let file = UserDefaults.standard.string(forKey: "screenshotOpen") {
@@ -87,8 +104,19 @@ struct RootView: View {
     private func handle(_ url: URL) {
         if url.scheme == "rarextractor" {
             let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
-            if let file = items.first(where: { $0.name == "file" })?.value {
-                router.open([ExtractionStore.documents.appendingPathComponent(file)])
+            switch url.host {
+            case "folder":
+                // From the home-screen widget.
+                if let name = items.first(where: { $0.name == "name" })?.value {
+                    let folder = ExtractionStore.documents.appendingPathComponent(name)
+                    selection = FileManager.default.fileExists(atPath: folder.path) ? .folder(folder) : .extracted
+                }
+            case "home":
+                break
+            default:
+                if let file = items.first(where: { $0.name == "file" })?.value {
+                    router.open([ExtractionStore.documents.appendingPathComponent(file)])
+                }
             }
             return
         }
@@ -106,6 +134,7 @@ struct SidebarView: View {
     enum Importer { case open, batch, join }
 
     @State private var downloads = DownloadManager.shared
+    @State private var commands = CommandCenter.shared
     @State private var showLinkPrompt = false
     @State private var linkText = ""
     @State private var message: String?
@@ -239,6 +268,13 @@ struct SidebarView: View {
             Button("OK", role: .cancel) {}
         } message: {
             Text(message ?? "")
+        }
+        .onChange(of: commands.pending, initial: true) { _, command in
+            // Control Center › Open Archive
+            if command == .openPicker {
+                commands.pending = nil
+                importer = .open
+            }
         }
         .onChange(of: downloads.readyToOpen) { _, url in
             if let url {

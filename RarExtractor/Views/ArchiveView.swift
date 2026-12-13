@@ -60,6 +60,9 @@ struct ArchiveView: View {
                     MediaPlayerView(url: item.url)
                         .ignoresSafeArea()
                 }
+                .sheet(item: Binding(get: { model.textURL.map(MediaItem.init) }, set: { model.textURL = $0?.url })) { item in
+                    TextViewerView(url: item.url)
+                }
                 .overlay(alignment: .top) {
                     if let info = model.infoMessage {
                         Label(info, systemImage: "checkmark.circle.fill")

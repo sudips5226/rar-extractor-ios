@@ -52,6 +52,8 @@ final class BackgroundActivity {
         self.onExpire = onExpire
         lastProgress = 0
 
+        LiveActivityController.shared.start(title: title)
+
         legacyTask = UIApplication.shared.beginBackgroundTask(withName: "Extract") { [weak self] in
             // Time's up for the short grace period. The app is just suspended
             // (extraction resumes when it comes back) unless the iOS 26 task keeps it alive.
@@ -77,6 +79,7 @@ final class BackgroundActivity {
 
     func update(progress: Double, file: String) {
         lastProgress = progress
+        LiveActivityController.shared.update(progress: progress, detail: (file as NSString).lastPathComponent)
         #if compiler(>=6.2)
         if #available(iOS 26.0, *), let task = continuedTask as? BGContinuedProcessingTask {
             task.progress.completedUnitCount = Int64(progress * 1000)
@@ -88,6 +91,7 @@ final class BackgroundActivity {
     }
 
     func end(success: Bool) {
+        LiveActivityController.shared.end(success: success)
         #if compiler(>=6.2)
         if #available(iOS 26.0, *), let task = continuedTask as? BGContinuedProcessingTask {
             task.progress.completedUnitCount = task.progress.totalUnitCount

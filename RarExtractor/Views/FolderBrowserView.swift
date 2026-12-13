@@ -15,6 +15,7 @@ struct FolderBrowserView: View {
     @State private var contents: [URL] = []
     @State private var previewURL: URL?
     @State private var mediaURL: URL?
+    @State private var textURL: URL?
     @State private var query = ""
     @State private var busyMessage: String?
     @State private var errorMessage: String?
@@ -100,6 +101,9 @@ struct FolderBrowserView: View {
             MediaPlayerView(url: item.url)
                 .ignoresSafeArea()
         }
+        .sheet(item: Binding(get: { textURL.map(MediaItem.init) }, set: { textURL = $0?.url })) { item in
+            TextViewerView(url: item.url)
+        }
         .alert("Password for the ZIP",
                isPresented: Binding(get: { passwordTarget != nil }, set: { if !$0 { passwordTarget = nil } })) {
             SecureField("Password", text: $zipPassword)
@@ -179,6 +183,8 @@ struct FolderBrowserView: View {
             router.open([url])
         } else if FileKinds.mediaExtensions.contains(ext) {
             mediaURL = url
+        } else if TextViewerView.canShow(url) {
+            textURL = url
         } else {
             previewURL = url
         }
@@ -195,6 +201,7 @@ struct FolderBrowserView: View {
         }
         reload()
         router.refresh()
+        SpotlightIndexer.reindexAll()
     }
 
     private func moveToVault(_ url: URL) {

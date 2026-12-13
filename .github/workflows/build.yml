@@ -59,6 +59,8 @@ jobs:
             NAME=$(basename "$EXT" .appex)
             if [ "$NAME" = "ArchiveFileProvider" ]; then
               codesign --force --sign - --entitlements ArchiveFileProvider/ArchiveFileProvider.entitlements "$EXT"
+            elif [ "$NAME" = "RarWidgets" ]; then
+              codesign --force --sign - --entitlements RarWidgets/RarWidgets.entitlements "$EXT"
             else
               codesign --force --sign - "$EXT"
             fi

@@ -82,6 +82,7 @@ final class BatchViewModel {
             }
             BackgroundActivity.shared.end(success: !flag.isCancelled)
             isRunning = false
+            SpotlightIndexer.reindexAll()
         }
     }
 
@@ -122,6 +123,9 @@ final class BatchViewModel {
                     )
                 }.value
                 jobs[index].status = .done(destination.lastPathComponent)
+                if parent == nil {
+                    RecentActivity.record(name: source.displayName, folder: destination)
+                }
             } catch {
                 try? FileManager.default.removeItem(at: destination)
                 throw error

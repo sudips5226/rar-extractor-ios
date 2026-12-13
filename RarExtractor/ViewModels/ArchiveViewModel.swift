@@ -43,6 +43,7 @@ final class ArchiveViewModel {
     // Preview / comic / misc
     var previewURL: URL?
     var mediaURL: URL?
+    var textURL: URL?
     var isPreparingPreview = false
     /// Short confirmation shown after Add to Comics / Show in Files App.
     var infoMessage: String?
@@ -244,6 +245,13 @@ final class ArchiveViewModel {
                 }.value
                 BackgroundActivity.shared.end(success: true)
                 phase = .done(folder: destination, external: isExternal)
+                if !isExternal && !isVault {
+                    let name = archiveName
+                    Task.detached(priority: .utility) {
+                        RecentActivity.record(name: name, folder: destination)
+                    }
+                    SpotlightIndexer.reindexAll()
+                }
             } catch let error as ArchiveError where error == .passwordRequired || error == .wrongPassword {
                 BackgroundActivity.shared.end(success: false)
                 try? FileManager.default.removeItem(at: destination)
@@ -383,6 +391,8 @@ final class ArchiveViewModel {
                 }.value
                 if item.isMedia {
                     mediaURL = url
+                } else if TextViewerView.canShow(url) {
+                    textURL = url
                 } else {
                     previewURL = url
                 }

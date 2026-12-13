@@ -45,6 +45,8 @@ private struct ArchiveWindow: View {
 final class AppRouter {
     var openedArchive: OpenedArchive?
     var showBatch = false
+    /// A file to show with Quick Look (e.g. opened from Spotlight).
+    var previewFile: URL?
     var batchURLs: [URL] = []
     /// Bumped when something on disk changed and lists should reload.
     var refreshToken = 0
