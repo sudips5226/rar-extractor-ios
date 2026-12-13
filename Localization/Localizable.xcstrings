@@ -98,6 +98,22 @@
         }
       }
     },
+    "7z creation isn't available.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7z बनाना उपलब्ध नहीं है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La creación de 7z no está disponible."
+          }
+        }
+      }
+    },
     "A part of this multi-part archive is missing. Add all the parts (part1, part2…) and try again.": {
       "localizations": {
         "hi": {
@@ -334,6 +350,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Archivo"
+          }
+        }
+      }
+    },
+    "Archive Created": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आर्काइव बन गया"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivo creado"
           }
         }
       }
@@ -814,6 +846,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudo crear el ZIP: %@"
+          }
+        }
+      }
+    },
+    "Couldn't create the archive: %@": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आर्काइव नहीं बन सका: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo crear el archivo: %@"
           }
         }
       }
@@ -3698,6 +3746,22 @@
         }
       }
     },
+    "Saved “%@” in %@, because iOS doesn't let the app save next to “%@”.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@” को %2$@ में सेव किया गया, क्योंकि iOS ऐप को “%3$@” के बगल में सेव नहीं करने देता।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se guardó «%1$@» en %2$@, porque iOS no deja que la app guarde junto a «%3$@»."
+          }
+        }
+      }
+    },
     "Saving to Photos…": {
       "localizations": {
         "hi": {
@@ -4174,6 +4238,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Desliza para quitar. Solo se quita de la barra lateral; no se elimina nada."
+          }
+        }
+      }
+    },
+    "TAR.GZ creation isn't available.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TAR.GZ बनाना उपलब्ध नहीं है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La creación de TAR.GZ no está disponible."
           }
         }
       }
@@ -4830,6 +4910,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "iOS no permitió el acceso a «%@». Prueba con otra carpeta."
+          }
+        }
+      }
+    },
+    "this folder": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसी फ़ोल्डर"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "esta carpeta"
           }
         }
       }

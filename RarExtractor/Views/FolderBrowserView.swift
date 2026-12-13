@@ -22,6 +22,7 @@ struct FolderBrowserView: View {
     @State private var dropTargeted = false
     @State private var passwordTarget: URL?
     @State private var zipPassword = ""
+    @State private var infoMessage: String?
     @State private var renameTarget: URL?
     @State private var renameText = ""
     @State private var showNewFolder = false
@@ -155,6 +156,12 @@ struct FolderBrowserView: View {
             }
         } message: {
             Text("Creates an AES-256 encrypted ZIP. Anyone opening it will need this password.")
+        }
+        .alert("Archive Created",
+               isPresented: Binding(get: { infoMessage != nil }, set: { if !$0 { infoMessage = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(infoMessage ?? "")
         }
         .alert("Rename",
                isPresented: Binding(get: { renameTarget != nil }, set: { if !$0 { renameTarget = nil } })) {
@@ -380,39 +387,45 @@ struct FolderBrowserView: View {
     enum CompressFormat { case zip, sevenZip, tarGz }
 
     private func compress(_ url: URL, as format: CompressFormat = .zip) {
-        busyMessage = String(localized: "Compressing…")
-        Task {
-            do {
-                _ = try await Task.detached(priority: .userInitiated) { () -> URL in
-                    switch format {
-                    case .zip: return try ZipCreator.zip(url)
-                    case .sevenZip: return try ZipCreator.sevenZip(url)
-                    case .tarGz: return try ZipCreator.tarGz(url)
-                    }
-                }.value
-            } catch {
-                errorMessage = String(localized: "Couldn't create the ZIP: \(error.localizedDescription)")
-            }
-            busyMessage = nil
-            reload()
+        let target: ZipCreator.Format
+        switch format {
+        case .zip: target = .zip
+        case .sevenZip: target = .sevenZip
+        case .tarGz: target = .tarGz
         }
+        runCompression(url, format: target, busy: String(localized: "Compressing…"))
     }
 
     private func compressWithPassword(_ url: URL, password: String) {
         guard !password.isEmpty else { return }
-        busyMessage = String(localized: "Encrypting…")
-        let base = url.isDirectory ? url.lastPathComponent : url.deletingPathExtension().lastPathComponent
-        let target = ExtractionStore.uniqueURL(for: base + ".zip", in: url.deletingLastPathComponent())
+        runCompression(url, format: .encryptedZip(password: password), busy: String(localized: "Encrypting…"))
+    }
+
+    private func runCompression(_ url: URL, format: ZipCreator.Format, busy: String) {
+        busyMessage = busy
         Task {
             do {
-                try await Task.detached(priority: .userInitiated) {
-                    try SecureZipWriter.create(from: url, to: target, password: password)
+                let result = try await Task.detached(priority: .userInitiated) {
+                    try ZipCreator.compress(url, as: format)
                 }.value
+                if result.movedElsewhere {
+                    let parent = result.archive.deletingLastPathComponent().standardizedFileURL
+                    let place: String
+                    if parent == folder.standardizedFileURL {
+                        place = String(localized: "this folder")
+                    } else if parent == ExtractionStore.documents.standardizedFileURL {
+                        place = String(localized: "Extracted Files")
+                    } else {
+                        place = parent.lastPathComponent
+                    }
+                    infoMessage = String(localized: "Saved “\(result.archive.lastPathComponent)” in \(place), because iOS doesn't let the app save next to “\(url.lastPathComponent)”.")
+                }
             } catch {
-                errorMessage = String(localized: "Couldn't create the ZIP: \(error.localizedDescription)")
+                errorMessage = String(localized: "Couldn't create the archive: \(error.localizedDescription)")
             }
             busyMessage = nil
             reload()
+            router.refresh()
         }
     }
 

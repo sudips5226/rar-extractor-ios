@@ -14,6 +14,18 @@ public enum LibArchiveError: Error, Equatable, Sendable {
     case writeFailed(String)
 }
 
+extension LibArchiveError: LocalizedError {
+    public var errorDescription: String? {
+        switch self {
+        case .cannotOpen(let detail): return "Couldn't open the archive. \(detail)"
+        case .damaged(let detail): return "The archive is damaged. \(detail)"
+        case .encrypted: return "This archive is password-protected."
+        case .cancelled: return "Cancelled."
+        case .writeFailed(let detail): return "Couldn't write the archive. \(detail)"
+        }
+    }
+}
+
 public struct LibArchiveEntry: Sendable, Hashable {
     public let path: String
     /// nil when the format doesn't record it up front (e.g. a single .gz file).

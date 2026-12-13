@@ -4,14 +4,52 @@ import ZIPFoundation
 import ArchiveKit
 #endif
 
-/// Compresses a file or folder into a .zip next to it.
+/// Compresses a file or folder into an archive.
+///
+/// The archive is built in a scratch folder first, then saved next to the
+/// item. If iOS doesn't let us write there (e.g. compressing a whole folder
+/// added from the sidebar: we only have access to that folder, not the one
+/// around it) it goes inside the folder itself, and failing that into
+/// Extracted Files.
 enum ZipCreator {
-    /// "Photos" → "Photos.zip", "notes.txt" → "notes.zip" (or "notes 2.zip" if taken).
+    enum Format: Sendable { case zip, sevenZip, tarGz, encryptedZip(password: String) }
+
+    struct Result: Sendable {
+        let archive: URL
+        /// True when it couldn't go next to the original and was saved elsewhere.
+        let movedElsewhere: Bool
+    }
+
+    static func compress(_ item: URL, as format: Format) throws -> Result {
+        let scratch = FileManager.default.temporaryDirectory
+            .appendingPathComponent("compress-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: scratch) }
+
+        let name = baseName(item) + "." + fileExtension(format)
+        let built = scratch.appendingPathComponent(name)
+        try build(item, into: built, format: format)
+
+        var destinations = [item.deletingLastPathComponent()]
+        if item.isDirectory { destinations.append(item) }
+        destinations.append(ExtractionStore.documents)
+
+        var lastError: Error?
+        for (index, folder) in destinations.enumerated() {
+            let target = ExtractionStore.uniqueURL(for: name, in: folder)
+            do {
+                try save(built, to: target)
+                return Result(archive: target, movedElsewhere: index > 0)
+            } catch {
+                lastError = error
+            }
+        }
+        throw lastError ?? CocoaError(.fileWriteNoPermission)
+    }
+
+    /// Old entry point kept for callers that just want a ZIP next to the item.
     static func zip(_ item: URL) throws -> URL {
-        let base = item.isDirectory ? item.lastPathComponent : item.deletingPathExtension().lastPathComponent
-        let target = ExtractionStore.uniqueURL(for: base + ".zip", in: item.deletingLastPathComponent())
-        try FileManager().zipItem(at: item, to: target, shouldKeepParent: true, compressionMethod: .deflate)
-        return target
+        try compress(item, as: .zip).archive
     }
 
     /// 7z / TAR.GZ creation needs libarchive.
@@ -23,24 +61,45 @@ enum ZipCreator {
         #endif
     }
 
-    #if !NO_LIBARCHIVE
-    /// "Photos" → "Photos.7z" (LZMA2, usually much smaller than ZIP).
-    static func sevenZip(_ item: URL) throws -> URL {
-        let target = ExtractionStore.uniqueURL(for: baseName(item) + ".7z", in: item.deletingLastPathComponent())
-        try LibArchive.create(.sevenZip, from: item, to: target)
-        return target
+    private static func build(_ item: URL, into target: URL, format: Format) throws {
+        switch format {
+        case .zip:
+            try FileManager().zipItem(at: item, to: target, shouldKeepParent: true, compressionMethod: .deflate)
+        case .encryptedZip(let password):
+            try SecureZipWriter.create(from: item, to: target, password: password)
+        case .sevenZip:
+            #if NO_LIBARCHIVE
+            throw ArchiveError.unsupported(String(localized: "7z creation isn't available."))
+            #else
+            try LibArchive.create(.sevenZip, from: item, to: target)
+            #endif
+        case .tarGz:
+            #if NO_LIBARCHIVE
+            throw ArchiveError.unsupported(String(localized: "TAR.GZ creation isn't available."))
+            #else
+            try LibArchive.create(.tarGz, from: item, to: target)
+            #endif
+        }
     }
 
-    /// "Photos" → "Photos.tar.gz".
-    static func tarGz(_ item: URL) throws -> URL {
-        let target = ExtractionStore.uniqueURL(for: baseName(item) + ".tar.gz", in: item.deletingLastPathComponent())
-        try LibArchive.create(.tarGz, from: item, to: target)
-        return target
+    /// Moves the finished archive into place, telling cloud providers about it.
+    private static func save(_ built: URL, to target: URL) throws {
+        var coordinatorError: NSError?
+        var copyError: Error?
+        NSFileCoordinator().coordinate(writingItemAt: target, options: .forReplacing, error: &coordinatorError) { url in
+            do { try FileManager.default.copyItem(at: built, to: url) } catch { copyError = error }
+        }
+        if let coordinatorError { throw coordinatorError }
+        if let copyError { throw copyError }
     }
-    #else
-    static func sevenZip(_ item: URL) throws -> URL { throw ArchiveError.unsupported("7z creation isn't available.") }
-    static func tarGz(_ item: URL) throws -> URL { throw ArchiveError.unsupported("TAR.GZ creation isn't available.") }
-    #endif
+
+    private static func fileExtension(_ format: Format) -> String {
+        switch format {
+        case .zip, .encryptedZip: return "zip"
+        case .sevenZip: return "7z"
+        case .tarGz: return "tar.gz"
+        }
+    }
 
     private static func baseName(_ item: URL) -> String {
         item.isDirectory ? item.lastPathComponent : item.deletingPathExtension().lastPathComponent
