@@ -8,6 +8,8 @@ final class ExtractionWriter {
     private let progress: @Sendable (Double, String) -> Void
     private let isCancelled: @Sendable () -> Bool
     private let fm = FileManager.default
+    /// Test mode: decode everything (so CRCs get checked) but write nothing.
+    private let testOnly: Bool
 
     private var handle: FileHandle?
     private var currentURL: URL?
@@ -23,13 +25,17 @@ final class ExtractionWriter {
         destination: URL,
         totalBytes: UInt64,
         progress: @escaping @Sendable (Double, String) -> Void,
-        isCancelled: @escaping @Sendable () -> Bool
+        isCancelled: @escaping @Sendable () -> Bool,
+        testOnly: Bool = false
     ) throws {
         self.destination = destination
         self.totalBytes = max(totalBytes, 1)
         self.progress = progress
         self.isCancelled = isCancelled
-        try fm.createDirectory(at: destination, withIntermediateDirectories: true)
+        self.testOnly = testOnly
+        if !testOnly {
+            try fm.createDirectory(at: destination, withIntermediateDirectories: true)
+        }
     }
 
     deinit {
@@ -43,6 +49,7 @@ final class ExtractionWriter {
     }
 
     func makeDirectory(_ rawPath: String) throws {
+        guard !testOnly else { return }
         guard let relative = PathSanitizer.safeRelativePath(rawPath) else { return }
         try fm.createDirectory(at: destination.appendingPathComponent(relative), withIntermediateDirectories: true)
     }
@@ -55,6 +62,11 @@ final class ExtractionWriter {
             return
         }
         skippingCurrent = false
+        currentPath = relative
+        if testOnly {
+            report(force: true)
+            return
+        }
         let target = destination.appendingPathComponent(relative)
         try fm.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
         if fm.fileExists(atPath: target.path) { try? fm.removeItem(at: target) }

@@ -68,6 +68,8 @@
 	<true/>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Face ID unlocks your private Vault.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Save extracted photos and videos to your Photos library.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

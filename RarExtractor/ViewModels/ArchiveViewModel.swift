@@ -13,6 +13,7 @@ final class ArchiveViewModel {
         case locked              // file list itself is encrypted; waiting for a password
         case ready
         case extracting
+        case testing
         /// `folder` is where the files went; `external` is true when the user
         /// picked a folder in the Files app instead of using the app's own folder.
         case done(folder: URL, external: Bool)
@@ -49,10 +50,17 @@ final class ArchiveViewModel {
     var errorMessage: String?
     var originalDeleted = false
     var lastFolder: URL? = FolderBookmark.load()
+    /// Also extract archives found inside (a ZIP full of RARs…).
+    var unpackNested = UserDefaults.standard.bool(forKey: "unpackNested") {
+        didSet { UserDefaults.standard.set(unpackNested, forKey: "unpackNested") }
+    }
+    var isSavingToPhotos = false
 
     var isExtracting: Bool {
-        if case .extracting = phase { return true }
-        return false
+        switch phase {
+        case .extracting, .testing: return true
+        default: return false
+        }
     }
 
     var canDeleteOriginals: Bool {
@@ -195,6 +203,7 @@ final class ArchiveViewModel {
         let expanded = ids.map { expand($0, in: summary.items) }
         let destination = ExtractionStore.newFolder(named: archiveName, in: parent)
         let pwd = password
+        let nested = unpackNested
         let flag = CancelFlag()
         cancelFlag = flag
 
@@ -223,6 +232,15 @@ final class ArchiveViewModel {
                         },
                         isCancelled: { flag.isCancelled }
                     )
+                    if nested {
+                        _ = try NestedUnpacker.unpack(
+                            in: destination, password: pwd,
+                            progress: { name in
+                                Task { @MainActor in model.updateProgress(1, file: "Unpacking \(name)…") }
+                            },
+                            isCancelled: { flag.isCancelled }
+                        )
+                    }
                 }.value
                 BackgroundActivity.shared.end(success: true)
                 phase = .done(folder: destination, external: isExternal)
@@ -260,6 +278,79 @@ final class ArchiveViewModel {
         progress = value
         if !file.isEmpty { currentFile = file }
         BackgroundActivity.shared.update(progress: value, file: file)
+    }
+
+    /// Decodes the whole archive without saving anything, to find damaged files.
+    func testArchive() {
+        guard let source, let summary else { return }
+        if summary.needsPassword && !hasPassword {
+            errorMessage = "Enter the password first (extract a file to be asked for it)."
+            return
+        }
+        let pwd = password
+        let flag = CancelFlag()
+        cancelFlag = flag
+        phase = .testing
+        progress = 0
+        currentFile = ""
+        let model = self
+        Task {
+            do {
+                try await Task.detached(priority: .userInitiated) {
+                    try ArchiveEngine.test(source, password: pwd, summary: summary,
+                                           progress: { value, file in
+                                               Task { @MainActor in model.updateProgress(value, file: file) }
+                                           },
+                                           isCancelled: { flag.isCancelled })
+                }.value
+                phase = .ready
+                infoMessage = "No errors found. All \(summary.fileCount) files are OK."
+            } catch ArchiveError.cancelled {
+                phase = .ready
+            } catch {
+                phase = .ready
+                errorMessage = "Problem found: \(error.localizedDescription)"
+            }
+        }
+    }
+
+    /// Saves the photos and videos in an extracted folder to the Photos app.
+    func saveMediaToPhotos(in folder: URL) {
+        guard !isSavingToPhotos else { return }
+        isSavingToPhotos = true
+        Task {
+            defer { isSavingToPhotos = false }
+            let files = await Task.detached { PhotoSaver.mediaFiles(in: folder) }.value
+            guard !files.isEmpty else {
+                infoMessage = "There are no photos or videos in this folder."
+                return
+            }
+            do {
+                let saved = try await PhotoSaver.save(files)
+                infoMessage = "Saved \(saved) of \(files.count) to Photos."
+            } catch {
+                errorMessage = error.localizedDescription
+            }
+        }
+    }
+
+    /// Pulls one picture/video out of the archive and saves it to Photos.
+    func saveItemToPhotos(_ item: ArchiveItem) {
+        guard let source, let summary, !isSavingToPhotos else { return }
+        isSavingToPhotos = true
+        let pwd = password
+        Task {
+            defer { isSavingToPhotos = false }
+            do {
+                let url = try await Task.detached(priority: .userInitiated) {
+                    try ArchiveEngine.previewFile(source, password: pwd, item: item, summary: summary)
+                }.value
+                let saved = try await PhotoSaver.save([url])
+                infoMessage = saved == 1 ? "Saved to Photos." : "Photos couldn't accept this file."
+            } catch {
+                errorMessage = error.localizedDescription
+            }
+        }
     }
 
     func cancelExtraction() {

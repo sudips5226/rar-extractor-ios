@@ -121,6 +121,12 @@ struct ArchiveView: View {
                 } label: {
                     Label("Sort", systemImage: "arrow.up.arrow.down")
                 }
+                Menu {
+                    Button("Test Archive", systemImage: "checkmark.shield") { model.testArchive() }
+                    Toggle("Also Unpack Archives Inside", systemImage: "archivebox.circle", isOn: $model.unpackNested)
+                } label: {
+                    Label("More", systemImage: "ellipsis.circle")
+                }
                 Button(editMode.isEditing ? "Done" : "Select") {
                     withAnimation {
                         editMode = editMode.isEditing ? .inactive : .active
@@ -165,7 +171,7 @@ struct ArchiveView: View {
                 }
             }
 
-        case .ready, .extracting, .done:
+        case .ready, .extracting, .testing, .done:
             if let summary = model.summary {
                 entryList(summary)
             }
@@ -266,6 +272,9 @@ struct ArchiveView: View {
                             if !item.isDirectory {
                                 Button("Preview", systemImage: "eye") { model.preview(item) }
                             }
+                            if PhotoSaver.canSave(URL(fileURLWithPath: item.name)) {
+                                Button("Save to Photos", systemImage: "photo.badge.plus") { model.saveItemToPhotos(item) }
+                            }
                             Button("Extract", systemImage: "arrow.down.doc") { model.extract([item.id]) }
                             if model.lastFolder != nil {
                                 Button("Extract to “\(model.lastFolder?.lastPathComponent ?? "")”", systemImage: "folder") {
@@ -356,12 +365,16 @@ struct ArchiveView: View {
                 .controlSize(.large)
             }
 
-        case .extracting:
+        case .extracting, .testing:
             barContainer {
                 VStack(alignment: .leading, spacing: 8) {
                     ProgressView(value: model.progress) {
                         HStack {
-                            Text("Extracting…")
+                            if case .testing = model.phase {
+                                Text("Testing…")
+                            } else {
+                                Text("Extracting…")
+                            }
                             Spacer()
                             Text(model.progress, format: .percent.precision(.fractionLength(0)))
                                 .monospacedDigit()
@@ -419,6 +432,19 @@ struct ArchiveView: View {
                         .buttonStyle(.bordered)
                     }
                     .controlSize(.large)
+
+                    if !external {
+                        Button {
+                            model.saveMediaToPhotos(in: folder)
+                        } label: {
+                            if model.isSavingToPhotos {
+                                ProgressView()
+                            } else {
+                                Label("Save Photos & Videos to Photos", systemImage: "photo.on.rectangle")
+                            }
+                        }
+                        .font(.footnote)
+                    }
 
                     if model.canDeleteOriginals {
                         Button("Delete Original Archive", systemImage: "trash", role: .destructive) {

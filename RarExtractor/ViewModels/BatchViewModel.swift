@@ -39,18 +39,10 @@ final class BatchViewModel {
 
     /// Adds files, grouping the parts of multi-part RARs into one job.
     func add(_ urls: [URL]) {
-        var groups: [String: [URL]] = [:]
-        var order: [String] = []
-        for url in urls {
-            let name = url.lastPathComponent
-            let isRarPart = name.range(of: #"(?i)(\.part\d+\.rar|\.r\d{2,3}|\.rar)$"#, options: .regularExpression) != nil
-            let key = isRarPart ? "rar:" + ArchiveFormat.baseName(of: name).lowercased() : "file:" + url.path
-            if groups[key] == nil { order.append(key) }
-            groups[key, default: []].append(url)
-        }
-        for key in order {
-            guard let members = groups[key], let first = members.first else { continue }
-            jobs.append(Job(name: ArchiveFormat.baseName(of: first.lastPathComponent), urls: members))
+        for members in ArchiveGrouping.group(urls) {
+            guard let first = members.first else { continue }
+            let name = SplitJoiner.parse(first.lastPathComponent)?.base ?? first.lastPathComponent
+            jobs.append(Job(name: ArchiveFormat.baseName(of: name), urls: members))
         }
     }
 

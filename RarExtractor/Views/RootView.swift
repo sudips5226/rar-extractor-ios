@@ -103,7 +103,12 @@ struct SidebarView: View {
     @State private var showAbout = false
     @State private var recent: [URL] = []
 
-    enum Importer { case open, batch }
+    enum Importer { case open, batch, join }
+
+    @State private var downloads = DownloadManager.shared
+    @State private var showLinkPrompt = false
+    @State private var linkText = ""
+    @State private var message: String?
 
     var body: some View {
         List(selection: $selection) {
@@ -135,6 +140,19 @@ struct SidebarView: View {
                     Label("Batch Extract…", systemImage: "square.stack.3d.down.right")
                 }
                 .keyboardShortcut("b", modifiers: [.command, .shift])
+
+                Button {
+                    showLinkPrompt = true
+                } label: {
+                    Label("Download from Link…", systemImage: "link.badge.plus")
+                }
+                .keyboardShortcut("l", modifiers: [.command, .shift])
+
+                Button {
+                    importer = .join
+                } label: {
+                    Label("Join Split Files (.001, .002…)", systemImage: "rectangle.stack.badge.plus")
+                }
             } footer: {
                 Text("Multi-part RAR? Select all the parts together.")
             }
@@ -151,6 +169,24 @@ struct SidebarView: View {
                 }
                 NavigationLink(value: SidebarItem.browsable) {
                     Label("In the Files App", systemImage: "externaldrive.connected.to.line.below")
+                }
+            }
+
+            if !downloads.downloads.isEmpty {
+                Section {
+                    ForEach(downloads.downloads) { download in
+                        DownloadRow(download: download)
+                            .swipeActions {
+                                Button("Remove", role: .destructive) { downloads.cancel(download.id) }
+                            }
+                    }
+                } header: {
+                    HStack {
+                        Text("Downloads")
+                        Spacer()
+                        Button("Clear") { downloads.clearFinished() }
+                            .font(.caption)
+                    }
                 }
             }
 
@@ -179,10 +215,35 @@ struct SidebarView: View {
             let mode = importer
             importer = nil
             guard case .success(let urls) = result, !urls.isEmpty else { return }
-            if mode == .batch {
-                router.startBatch(urls)
-            } else {
-                router.open(urls)
+            switch mode {
+            case .batch: router.startBatch(urls)
+            case .join: join(urls)
+            default: router.open(urls)
+            }
+        }
+        .alert("Download from Link", isPresented: $showLinkPrompt) {
+            TextField("https://example.com/file.zip", text: $linkText)
+                .keyboardType(.URL)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+            Button("Cancel", role: .cancel) { linkText = "" }
+            Button("Download") {
+                if !downloads.start(linkText) { message = "That doesn't look like a web link." }
+                linkText = ""
+            }
+        } message: {
+            Text("Paste a direct link to a file. It keeps downloading if you switch apps, and opens when it's done.")
+        }
+        .alert("RAR Extractor",
+               isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(message ?? "")
+        }
+        .onChange(of: downloads.readyToOpen) { _, url in
+            if let url {
+                downloads.readyToOpen = nil
+                router.open([url])
             }
         }
         .sheet(isPresented: $showAbout) { AboutView() }
@@ -194,6 +255,38 @@ struct SidebarView: View {
                 if !archives.isEmpty { router.open(archives) }
             }
             return true
+        }
+    }
+
+    /// Joins .001/.002… pieces into one file in the app's folder, then opens it if it's an archive.
+    private func join(_ urls: [URL]) {
+        let groups = SplitJoiner.group(urls.map { ($0, $0.lastPathComponent) })
+        guard let first = groups.first else {
+            message = "Pick files named like “movie.mkv.001”, “movie.mkv.002”…"
+            return
+        }
+        let base = first.key
+        let pieces = first.value
+        let missing = SplitJoiner.missingPieces(pieces.map(\.number))
+        guard missing.isEmpty else {
+            message = "Piece .\(String(format: "%03d", missing[0])) is missing. Select all the pieces together."
+            return
+        }
+        let target = ExtractionStore.uniqueURL(for: base, in: ExtractionStore.documents)
+        Task {
+            do {
+                try await Task.detached(priority: .userInitiated) {
+                    try SplitJoiner.join(pieces.map(\.url), into: target)
+                }.value
+                router.refresh()
+                if ArchiveExtensions.isArchive(target) {
+                    router.open([target])
+                } else {
+                    message = "Joined into “\(target.lastPathComponent)” in Extracted Files."
+                }
+            } catch {
+                message = "Couldn't join the files: \(error.localizedDescription)"
+            }
         }
     }
 
@@ -212,6 +305,26 @@ struct PageSizedSheet: ViewModifier {
             content.presentationSizing(.page)
         } else {
             content
+        }
+    }
+}
+
+private struct DownloadRow: View {
+    let download: DownloadManager.Download
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Label(download.name, systemImage: "arrow.down.circle")
+                .lineLimit(1)
+                .truncationMode(.middle)
+            switch download.status {
+            case .downloading(let value):
+                ProgressView(value: value)
+            case .done:
+                Text("Downloaded to Extracted Files › Downloads").font(.caption).foregroundStyle(.secondary)
+            case .failed(let message):
+                Text(message).font(.caption).foregroundStyle(.red).lineLimit(2)
+            }
         }
     }
 }

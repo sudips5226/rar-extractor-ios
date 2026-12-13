@@ -66,6 +66,22 @@ enum ArchiveImporter {
         var rarNames: [String] = []
         var others: [(url: URL, format: ArchiveFormat, originalName: String)] = []
 
+        // Split pieces ("x.7z.001", "x.7z.002"…) are joined back into one file first.
+        var pending = pending
+        for (base, pieces) in SplitJoiner.group(pending.map { ($0.url, $0.originalName) }) {
+            let missing = SplitJoiner.missingPieces(pieces.map(\.number))
+            guard missing.isEmpty else {
+                throw ArchiveError.unsupported(
+                    "Piece .\(String(format: "%03d", missing[0])) of “\(base)” is missing. Select all the pieces (.001, .002…) together.")
+            }
+            let joined = folder.appendingPathComponent("joined-\(UUID().uuidString)")
+            try SplitJoiner.join(pieces.map(\.url), into: joined)
+            let used = Set(pieces.map(\.url))
+            for piece in pieces { try? fm.removeItem(at: piece.url) }
+            pending.removeAll { used.contains($0.url) }
+            pending.append((joined, base))
+        }
+
         for item in pending {
             guard let format = ArchiveFormat.detect(fileAt: item.url, originalName: item.originalName) else {
                 try? fm.removeItem(at: item.url)

@@ -3,6 +3,8 @@ import UniformTypeIdentifiers
 
 @main
 struct RarExtractorApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+
     init() {
         // Clear scratch copies left behind if the app was closed mid-session.
         ExtractionStore.clearScratch()

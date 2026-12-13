@@ -87,6 +87,7 @@ struct FolderBrowserView: View {
                     }
                     ShareLink(item: folder) { Label("Share Folder", systemImage: "square.and.arrow.up") }
                     Button("Compress Folder to ZIP", systemImage: "doc.zipper") { compress(folder) }
+                    Button("Save Photos & Videos to Photos", systemImage: "photo.on.rectangle") { saveToPhotos(folder) }
                     Button("Compress with Password…", systemImage: "lock.doc") { askPassword(for: folder) }
                 } label: {
                     Label("More", systemImage: "ellipsis.circle")
@@ -153,6 +154,11 @@ struct FolderBrowserView: View {
                 }
             }
         }
+        if url.isDirectory || PhotoSaver.canSave(url) {
+            Button(url.isDirectory ? "Save Photos & Videos to Photos" : "Save to Photos", systemImage: "photo.badge.plus") {
+                saveToPhotos(url)
+            }
+        }
         Button("Compress to ZIP", systemImage: "doc.zipper") { compress(url) }
         Button("Compress with Password…", systemImage: "lock.doc") { askPassword(for: url) }
         if isVault {
@@ -196,6 +202,26 @@ struct FolderBrowserView: View {
         do { try VaultStore.moveOut(url) } catch { errorMessage = error.localizedDescription }
         reload()
         router.refresh()
+    }
+
+    private func saveToPhotos(_ url: URL) {
+        busyMessage = "Saving to Photos…"
+        Task {
+            let files = await Task.detached { PhotoSaver.mediaFiles(in: url) }.value
+            do {
+                if files.isEmpty {
+                    errorMessage = "There are no photos or videos here."
+                } else {
+                    let saved = try await PhotoSaver.save(files)
+                    if saved < files.count {
+                        errorMessage = "Saved \(saved) of \(files.count). Photos didn't accept the rest."
+                    }
+                }
+            } catch {
+                errorMessage = error.localizedDescription
+            }
+            busyMessage = nil
+        }
     }
 
     private func askPassword(for url: URL) {

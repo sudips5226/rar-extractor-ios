@@ -38,6 +38,30 @@ enum ArchiveEngine {
         writer.finish()
     }
 
+    /// Decodes everything without saving, so damaged files show up (CRC errors).
+    static func test(
+        _ source: ArchiveSource,
+        password: String?,
+        summary: ArchiveSummary,
+        progress: @escaping @Sendable (Double, String) -> Void,
+        isCancelled: @escaping @Sendable () -> Bool
+    ) throws {
+        let total = summary.files.reduce(UInt64(0)) { $0 + ($1.size ?? 0) }
+        let writer = try ExtractionWriter(
+            destination: FileManager.default.temporaryDirectory,
+            totalBytes: total,
+            progress: progress,
+            isCancelled: isCancelled,
+            testOnly: true
+        )
+        switch source.format {
+        case .rar: try RarEngine.extract(source, password: password, ids: nil, writer: writer)
+        case .zip: try ZipEngine.extract(source, password: password, ids: nil, writer: writer)
+        default: try CompressedEngine.extract(source, ids: nil, writer: writer)
+        }
+        writer.finish()
+    }
+
     /// Reads a single file into memory (previews and comic pages).
     static func data(_ source: ArchiveSource, password: String?, id: String) throws -> Data {
         switch source.format {
