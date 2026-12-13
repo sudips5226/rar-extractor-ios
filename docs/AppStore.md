@@ -21,7 +21,7 @@ Everything you'll paste into App Store Connect. Character limits are Apple's.
 Words already in the name or subtitle (unzip, rar, zip, 7z, extract, files) are left out: Apple searches those anyway.
 
 ```
-unrar,7zip,extractor,opener,unarchiver,archive,winrar,cbr,cbz,comic,iso,tar,gz,decompress,password,split
+unrar,7zip,extractor,opener,unarchiver,archive,winrar,cbr,cbz,comic,iso,tar,gz,decompress,password
 ```
 
 ## Promotional text (170, can be changed any time)
