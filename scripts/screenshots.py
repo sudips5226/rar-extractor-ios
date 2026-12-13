@@ -32,6 +32,7 @@ def pick(preferences, fallback_word):
     return None
 
 devices = [("ipad", pick(["iPad Pro 13-inch", "iPad Pro (12.9-inch)", "iPad Air 13-inch"], "iPad")),
+           ("iphonemax", pick(["iPhone 17 Pro Max", "iPhone 16 Pro Max", "iPhone 15 Pro Max"], "Pro Max")),
            ("iphone", pick(["iPhone 17 Pro", "iPhone 16 Pro", "iPhone 15 Pro"], "iPhone"))]
 
 for tag, choice in devices:
@@ -72,6 +73,15 @@ for tag, choice in devices:
     run("xcrun", "simctl", "launch", udid, BUNDLE, "-screenshotOpen", "Space Cats Issue 1.cbz",
         "-screenshotReadComic", "YES")
     shot("3-comic-reader", 10)
+    if tag == "iphone":
+        # Hindi, to check the translations.
+        hindi = ["-AppleLanguages", "(hi)", "-AppleLocale", "hi_IN"]
+        run("xcrun", "simctl", "terminate", udid, BUNDLE, check=False)
+        run("xcrun", "simctl", "launch", udid, BUNDLE, *hindi)
+        shot("4-hindi-home", 8)
+        run("xcrun", "simctl", "terminate", udid, BUNDLE, check=False)
+        run("xcrun", "simctl", "launch", udid, BUNDLE, *hindi, "-screenshotOpen", "Project Files.zip")
+        shot("5-hindi-archive", 8)
     run("xcrun", "simctl", "shutdown", udid, check=False)
 
 print("Screenshots:", sorted(os.listdir(OUT)))

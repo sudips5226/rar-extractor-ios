@@ -72,6 +72,7 @@ jobs:
         run: |
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/RarExtractor.app Payload/
+          echo "Languages:"; ls -d Payload/RarExtractor.app/*.lproj
           zip -qry RarExtractor-unsigned.ipa Payload
 
       - name: Upload IPA

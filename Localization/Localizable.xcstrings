@@ -338,6 +338,22 @@
         }
       }
     },
+    "Batch extract": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक साथ कई निकालें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extracción por lotes"
+          }
+        }
+      }
+    },
     "Bigger Text": {
       "localizations": {
         "hi": {
@@ -366,6 +382,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Explorar archivos en Archivos"
+          }
+        }
+      }
+    },
+    "Browse archives in the Files app": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files ऐप में आर्काइव देखें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explora archivos en la app Archivos"
           }
         }
       }
@@ -478,6 +510,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cerrar"
+          }
+        }
+      }
+    },
+    "Comic library, spreads & manga mode": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कॉमिक लाइब्रेरी, दो-पेज और मांगा मोड"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biblioteca de cómics, doble página y modo manga"
           }
         }
       }
@@ -1282,6 +1330,22 @@
         }
       }
     },
+    "Face ID Vault": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID वॉल्ट"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bóveda con Face ID"
+          }
+        }
+      }
+    },
     "Files": {
       "localizations": {
         "hi": {
@@ -1538,6 +1602,22 @@
         }
       }
     },
+    "Loading…": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लोड हो रहा है…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cargando…"
+          }
+        }
+      }
+    },
     "Lock": {
       "localizations": {
         "hi": {
@@ -1726,6 +1806,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se encontraron errores. Los %lld archivos están bien."
+          }
+        }
+      }
+    },
+    "No previous purchase found.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पहले की कोई खरीद नहीं मिली।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontró ninguna compra anterior."
           }
         }
       }
@@ -2130,6 +2226,22 @@
         }
       }
     },
+    "Password-protected ZIPs (create & open)": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पासवर्ड वाली ZIP (बनाएँ और खोलें)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP con contraseña (crear y abrir)"
+          }
+        }
+      }
+    },
     "Paste a direct link to a file. It keeps downloading if you switch apps, and opens when it's done.": {
       "localizations": {
         "hi": {
@@ -2142,6 +2254,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pega un enlace directo a un archivo. Se sigue descargando aunque cambies de app y se abre al terminar."
+          }
+        }
+      }
+    },
+    "Pay once, yours forever. No subscription.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक बार भुगतान, हमेशा के लिए आपका। कोई सब्सक्रिप्शन नहीं।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paga una vez, tuyo para siempre. Sin suscripción."
           }
         }
       }
@@ -2226,6 +2354,102 @@
         }
       }
     },
+    "Pro": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro"
+          }
+        }
+      }
+    },
+    "Pro features": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro सुविधाएँ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Funciones Pro"
+          }
+        }
+      }
+    },
+    "Pro is unlocked. Thank you!": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro अनलॉक है। धन्यवाद!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro está desbloqueado. ¡Gracias!"
+          }
+        }
+      }
+    },
+    "Pro restored.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro वापस मिल गया।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro restaurado."
+          }
+        }
+      }
+    },
+    "Pro unlocked. Thank you!": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro अनलॉक हो गया। धन्यवाद!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro desbloqueado. ¡Gracias!"
+          }
+        }
+      }
+    },
+    "Pro will be available once the app is on the App Store.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऐप के App Store पर आने के बाद Pro उपलब्ध होगा।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro estará disponible cuando la app esté en la App Store."
+          }
+        }
+      }
+    },
     "Problem found: %@": {
       "localizations": {
         "hi": {
@@ -2258,6 +2482,38 @@
         }
       }
     },
+    "RAR Extractor Pro": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RAR Extractor Pro"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RAR Extractor Pro"
+          }
+        }
+      }
+    },
+    "RAR Extractor Pro (unlocked)": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RAR Extractor Pro (अनलॉक)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RAR Extractor Pro (desbloqueado)"
+          }
+        }
+      }
+    },
     "RAR Extractor folder": {
       "localizations": {
         "hi": {
@@ -2270,6 +2526,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carpeta de RAR Extractor"
+          }
+        }
+      }
+    },
+    "RAR Extractor is free with no ads. A tip helps cover the developer account that keeps it on the App Store.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RAR Extractor मुफ़्त है और इसमें विज्ञापन नहीं हैं। आपकी टिप से वह डेवलपर अकाउंट चलता है जिससे यह App Store पर बना रहता है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RAR Extractor es gratis y sin anuncios. Una propina ayuda a pagar la cuenta de desarrollador que lo mantiene en la App Store."
           }
         }
       }
@@ -2398,6 +2670,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quitar"
+          }
+        }
+      }
+    },
+    "Restore Purchase": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खरीद वापस पाएँ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar compra"
           }
         }
       }
@@ -2946,6 +3234,22 @@
         }
       }
     },
+    "Support the App": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऐप को सपोर्ट करें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apoya la app"
+          }
+        }
+      }
+    },
     "Tap a file to preview it. Swipe left to extract just that file.": {
       "localizations": {
         "hi": {
@@ -2990,6 +3294,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comprobando…"
+          }
+        }
+      }
+    },
+    "Thank you for your support! ❤️": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके सपोर्ट के लिए धन्यवाद! ❤️"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Gracias por tu apoyo! ❤️"
           }
         }
       }
@@ -3106,6 +3426,22 @@
         }
       }
     },
+    "Tips will appear here once the app is on the App Store.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऐप के App Store पर आने के बाद टिप यहाँ दिखेंगी।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las propinas aparecerán aquí cuando la app esté en la App Store."
+          }
+        }
+      }
+    },
     "To “%@”": {
       "localizations": {
         "hi": {
@@ -3166,6 +3502,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Desbloquear"
+          }
+        }
+      }
+    },
+    "Unlock Pro for %@": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ में Pro अनलॉक करें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquear Pro por %@"
           }
         }
       }

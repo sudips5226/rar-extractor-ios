@@ -5,10 +5,14 @@ A free, ad-free archive extractor that saves straight into the **Files** app.
 ## Features
 
 **Archives**
-- RAR (RAR4 + RAR5), ZIP, 7z, TAR, TAR.GZ / .BZ2 / .XZ, GZ, BZ2, XZ, plus CBR / CBZ / CB7 comics
+- RAR (RAR4 + RAR5), ZIP, 7z, TAR, TAR.GZ / .BZ2 / .XZ, GZ, BZ2, XZ, ISO, CAB, LZH, XAR, CPIO, DEB,
+  plus CBR / CBZ / CB7 comics. Everything streams, so file size doesn't matter
+- **Split files** (`.001`, `.002`…) are joined automatically
+- **Download from a link** (keeps going in the background)
+- **Unpack archives inside archives**, and **test archives** for damage
 - **Multi-part RAR** (`.part1.rar`… or `.rar` + `.r00`…). Select all parts together, or add missing ones later
 - **Passwords:** RAR (including encrypted file lists) and ZIP (AES and classic ZipCrypto)
-- **Create password-protected ZIPs** (AES-256, opens in 7-Zip, WinZip, WinRAR, Keka…)
+- **Create** ZIP (optionally AES-256 password-protected), **7z** and **TAR.GZ**
 - **Batch extract** many archives in one go
 - Fast on big "solid" RARs: single pass, streamed straight to disk
 
@@ -17,13 +21,23 @@ A free, ad-free archive extractor that saves straight into the **Files** app.
 - **Browse archives in the Files app** like folders, without extracting (File Provider extension*)
 - **Quick Look previews** of what's inside an archive, right in the Files app
 - **Comic covers** as file icons for CBR / CBZ / CB7
-- **Share sheet › Extract** and a **Shortcuts** action
+- **Share sheet › Extract** and **Shortcuts** actions
+- **Save to Photos** for extracted pictures and videos
+
+**System integration**
+- **Lock Screen / Dynamic Island** progress for long extractions
+- **Home-screen widget** (recent extractions) and a **Control Center** button (iOS 18)
+- **Spotlight** search for extracted files
+- **Dark and tinted app icons**
 
 **Viewing**
 - Preview any file inside an archive; **play audio/video** with Picture in Picture
+- **Text and code viewer** with line numbers, highlighting and search
 - **Comic reader:** library shelf with covers, remembers your page, two-page spreads in landscape,
   right-to-left manga mode, pinch-to-zoom, arrow keys
 - **Face ID Vault:** a private folder hidden from the Files app
+
+**Languages:** English, Hindi, Spanish
 
 **iPad**
 - Sidebar layout, multiple windows (open an archive in a new window), drag files out of archives into
@@ -80,15 +94,26 @@ ArchiveFileProvider/ Files app › Browse › RAR Extractor
 ArchivePreview/      Quick Look preview of archive contents
 ArchiveThumbnail/    comic covers as file icons
 Packages/RarKit/     RARLAB unrar (C++) + Swift wrapper, with tests
+Packages/ArchiveKit/ Swift wrapper around the system libarchive (7z, TAR, ISO, CAB…), with tests
+RarWidgets/          Live Activity, home-screen widget, Control Center button
+WidgetShared/        code shared by the app and the widgets
+Localization/        string catalog (Hindi, Spanish)
+docs/                privacy policy, support page, App Store listing text
 Tests/ZipTool/       command-line harness for the ZIP encryption tests
 scripts/             simulator screenshot automation
 ```
 
+## App Store
+
+Everything for the listing is in [`docs/AppStore.md`](docs/AppStore.md): name, subtitle, keywords,
+description (English, Hindi, Spanish), privacy answers, review notes and in-app purchase IDs.
+The privacy policy and support pages live in `docs/` and are served by GitHub Pages.
+A tip jar and a "Pro" unlock are built in. Pro is switched off (everything free) until
+`Store.paywallEnabled` is set to `true`.
+
 ## Limitations
 
 - Password-protected **7z** isn't supported (RAR and ZIP passwords are).
-- 7z and TAR.GZ/BZ2/XZ are decompressed in memory, so files over 1.5 GB are refused
-  (80 MB from the Share sheet). RAR and ZIP of any size work.
 - Password ZIPs created by the app are limited to 4 GB per file.
 - RAR can only be extracted, not created (RARLAB's unrar license forbids building a RAR compressor).
 

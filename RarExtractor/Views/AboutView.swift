@@ -2,6 +2,7 @@ import SwiftUI
 
 struct AboutView: View {
     @Environment(\.dismiss) private var dismiss
+    @State private var store = Store.shared
 
     private var version: String {
         let info = Bundle.main.infoDictionary
@@ -50,6 +51,40 @@ struct AboutView: View {
                     }
                 }
 
+                Section {
+                    if store.tips.isEmpty {
+                        Text(store.isLoading ? "Loading…" : "Tips will appear here once the app is on the App Store.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    } else {
+                        ForEach(store.tips, id: \.id) { tip in
+                            Button {
+                                Task { await store.buy(tip) }
+                            } label: {
+                                HStack {
+                                    Text(tip.displayName)
+                                    Spacer()
+                                    Text(tip.displayPrice).foregroundStyle(.secondary)
+                                }
+                            }
+                        }
+                    }
+                } header: {
+                    Text("Support the App")
+                } footer: {
+                    Text("RAR Extractor is free with no ads. A tip helps cover the developer account that keeps it on the App Store.")
+                }
+
+                if Store.paywallEnabled {
+                    Section {
+                        NavigationLink {
+                            ProView()
+                        } label: {
+                            Label(store.ownsPro ? "RAR Extractor Pro (unlocked)" : "RAR Extractor Pro", systemImage: "star.fill")
+                        }
+                    }
+                }
+
                 Section("Open-source licenses") {
                     Text("RAR decompression uses the unRAR source code by Alexander Roshal. It may not be used to recreate the RAR compression algorithm.")
                         .font(.footnote)
@@ -64,6 +99,13 @@ struct AboutView: View {
                         .navigationBarTitleDisplayMode(.inline)
                     }
                 }
+            }
+            .task { await store.load() }
+            .alert("RAR Extractor",
+                   isPresented: Binding(get: { store.lastMessage != nil }, set: { if !$0 { store.lastMessage = nil } })) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(store.lastMessage ?? "")
             }
             .navigationTitle("About")
             .navigationBarTitleDisplayMode(.inline)
