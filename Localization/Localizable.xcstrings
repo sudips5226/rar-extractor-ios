@@ -130,6 +130,22 @@
         }
       }
     },
+    "About & Support the App": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "परिचय और ऐप को सपोर्ट करें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acerca de y apoyar la app"
+          }
+        }
+      }
+    },
     "Add Archives…": {
       "localizations": {
         "hi": {
@@ -226,7 +242,39 @@
         }
       }
     },
+    "After extracting": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "निकालने के बाद"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Después de extraer"
+          }
+        }
+      }
+    },
     "Also Unpack Archives Inside": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अंदर के आर्काइव भी खोलें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descomprimir también los archivos internos"
+          }
+        }
+      }
+    },
+    "Also unpack archives inside": {
       "localizations": {
         "hi": {
           "stringUnit": {
@@ -270,6 +318,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Archivos (%lld)"
+          }
+        }
+      }
+    },
+    "Ask every time": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हर बार पूछें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preguntar cada vez"
           }
         }
       }
@@ -834,6 +898,22 @@
         }
       }
     },
+    "Delete the original archive": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मूल आर्काइव हटाएँ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar el archivo original"
+          }
+        }
+      }
+    },
     "Delete the original archive?": {
       "localizations": {
         "hi": {
@@ -958,6 +1038,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Suelta archivos aquí para añadirlos."
+          }
+        }
+      }
+    },
+    "Each archive gets its own folder, named after it, so nothing is ever overwritten.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हर आर्काइव को उसके नाम का अपना फ़ोल्डर मिलता है, इसलिए कुछ भी कभी बदला नहीं जाता।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada archivo tiene su propia carpeta con su nombre, así nunca se sobrescribe nada."
           }
         }
       }
@@ -1138,6 +1234,38 @@
         }
       }
     },
+    "Extract All saves to": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“सब निकालें” यहाँ सेव करता है"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Extraer todo» guarda en"
+          }
+        }
+      }
+    },
+    "Extract Anyway": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फिर भी निकालें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extraer de todos modos"
+          }
+        }
+      }
+    },
     "Extract Archive": {
       "localizations": {
         "hi": {
@@ -1150,6 +1278,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Extraer archivo"
+          }
+        }
+      }
+    },
+    "Extract from anywhere": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कहीं से भी निकालें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extrae desde cualquier lugar"
           }
         }
       }
@@ -1266,6 +1410,22 @@
         }
       }
     },
+    "Extracted files appear in Files › On My iPhone › RAR Extractor. Or pick any folder, like iCloud Drive or Downloads.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "निकाली गई फ़ाइलें Files › On My iPhone › RAR Extractor में दिखती हैं। या कोई भी फ़ोल्डर चुनें, जैसे iCloud Drive या Downloads।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los archivos extraídos aparecen en Archivos › En mi iPhone › RAR Extractor. O elige cualquier carpeta, como iCloud Drive o Descargas."
+          }
+        }
+      }
+    },
     "Extracting…": {
       "localizations": {
         "hi": {
@@ -1346,6 +1506,22 @@
         }
       }
     },
+    "File": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ाइल"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivo"
+          }
+        }
+      }
+    },
     "Files": {
       "localizations": {
         "hi": {
@@ -1374,6 +1550,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Los archivos están protegidos con contraseña"
+          }
+        }
+      }
+    },
+    "Files go straight into the folder you extract to.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ाइलें सीधे उस फ़ोल्डर में जाती हैं जहाँ आप निकालते हैं।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los archivos van directamente a la carpeta donde extraes."
           }
         }
       }
@@ -1410,6 +1602,22 @@
         }
       }
     },
+    "Folder": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोल्डर"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carpeta"
+          }
+        }
+      }
+    },
     "Folder Order": {
       "localizations": {
         "hi": {
@@ -1422,6 +1630,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Orden de carpetas"
+          }
+        }
+      }
+    },
+    "For part1.rar, part2.rar… or .001, .002…, select all the parts together. They're combined automatically.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "part1.rar, part2.rar… या .001, .002… के लिए सभी भाग एक साथ चुनें। वे अपने आप जुड़ जाते हैं।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para part1.rar, part2.rar… o .001, .002…, selecciona todas las partes a la vez. Se combinan solas."
           }
         }
       }
@@ -1474,6 +1698,54 @@
         }
       }
     },
+    "Get Started": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शुरू करें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empezar"
+          }
+        }
+      }
+    },
+    "Help": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मदद"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayuda"
+          }
+        }
+      }
+    },
+    "If a file already exists": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अगर फ़ाइल पहले से हो"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si un archivo ya existe"
+          }
+        }
+      }
+    },
     "Import": {
       "localizations": {
         "hi": {
@@ -1502,6 +1774,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Importar cómics…"
+          }
+        }
+      }
+    },
+    "In Files, Mail or Safari, tap Share › Extract to unpack without even opening the app.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files, Mail या Safari में शेयर › निकालें दबाएँ और ऐप खोले बिना ही फ़ाइलें निकालें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En Archivos, Mail o Safari, toca Compartir › Extraer para descomprimir sin abrir la app."
           }
         }
       }
@@ -1554,6 +1842,22 @@
         }
       }
     },
+    "Keep both": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दोनों रखें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conservar ambos"
+          }
+        }
+      }
+    },
     "Kind": {
       "localizations": {
         "hi": {
@@ -1566,6 +1870,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tipo"
+          }
+        }
+      }
+    },
+    "Last folder I picked": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पिछली बार चुना गया फ़ोल्डर"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La última carpeta que elegí"
           }
         }
       }
@@ -1746,6 +2066,22 @@
         }
       }
     },
+    "Multi-part archives": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बहु-भाग आर्काइव"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivos de varias partes"
+          }
+        }
+      }
+    },
     "Name": {
       "localizations": {
         "hi": {
@@ -1774,6 +2110,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Necesita contraseña"
+          }
+        }
+      }
+    },
+    "New folder for each archive": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हर आर्काइव के लिए नया फ़ोल्डर"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carpeta nueva para cada archivo"
+          }
+        }
+      }
+    },
+    "Next": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आगे"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siguiente"
           }
         }
       }
@@ -1810,6 +2178,22 @@
         }
       }
     },
+    "No folder remembered yet. Use “Extract to…” once and it'll appear here.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी कोई फ़ोल्डर याद नहीं है। एक बार “यहाँ निकालें…” इस्तेमाल करें, वह यहाँ दिखेगा।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay ninguna carpeta recordada. Usa «Extraer en…» una vez y aparecerá aquí."
+          }
+        }
+      }
+    },
     "No previous purchase found.": {
       "localizations": {
         "hi": {
@@ -1838,6 +2222,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "No disponible en esta instalación"
+          }
+        }
+      }
+    },
+    "Not Enough Space": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पर्याप्त जगह नहीं है"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay espacio suficiente"
           }
         }
       }
@@ -1902,6 +2302,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abrir selector de archivos"
+          }
+        }
+      }
+    },
+    "Open RAR, ZIP, 7z and more. Free, with no ads and no tracking.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RAR, ZIP, 7z और बहुत कुछ खोलें। मुफ़्त, बिना विज्ञापन और बिना ट्रैकिंग।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre RAR, ZIP, 7z y más. Gratis, sin anuncios ni rastreo."
           }
         }
       }
@@ -2018,6 +2434,22 @@
         }
       }
     },
+    "Open the folder": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोल्डर खोलें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir la carpeta"
+          }
+        }
+      }
+    },
     "Open-source licenses": {
       "localizations": {
         "hi": {
@@ -2066,6 +2498,38 @@
         }
       }
     },
+    "Opens the file": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ाइल खोलता है"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre el archivo"
+          }
+        }
+      }
+    },
+    "Opens the folder": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोल्डर खोलता है"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre la carpeta"
+          }
+        }
+      }
+    },
     "Original deleted": {
       "localizations": {
         "hi": {
@@ -2110,6 +2574,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Página %lld"
+          }
+        }
+      }
+    },
+    "Page %lld of %lld": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पेज %1$lld / %2$lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Página %1$lld de %2$lld"
           }
         }
       }
@@ -2626,6 +3106,22 @@
         }
       }
     },
+    "Reading options": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पढ़ने के विकल्प"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opciones de lectura"
+          }
+        }
+      }
+    },
     "Recent": {
       "localizations": {
         "hi": {
@@ -2658,6 +3154,22 @@
         }
       }
     },
+    "Remembered folder": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "याद रखा गया फ़ोल्डर"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carpeta recordada"
+          }
+        }
+      }
+    },
     "Remove": {
       "localizations": {
         "hi": {
@@ -2670,6 +3182,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quitar"
+          }
+        }
+      }
+    },
+    "Replace": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बदलें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reemplazar"
           }
         }
       }
@@ -2946,6 +3474,22 @@
         }
       }
     },
+    "Send Feedback": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुझाव भेजें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar comentarios"
+          }
+        }
+      }
+    },
     "Set a passcode in Settings to use the Vault.": {
       "localizations": {
         "hi": {
@@ -2958,6 +3502,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Configura un código en Ajustes para usar la bóveda."
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सेटिंग्स"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes"
           }
         }
       }
@@ -3026,6 +3586,22 @@
         }
       }
     },
+    "Show Welcome Tour": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "परिचय टूर दिखाएँ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar el recorrido de bienvenida"
+          }
+        }
+      }
+    },
     "Show in Files App (browse without extracting)": {
       "localizations": {
         "hi": {
@@ -3086,6 +3662,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tamaño"
+          }
+        }
+      }
+    },
+    "Skip": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "छोड़ें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omitir"
           }
         }
       }
@@ -3426,6 +4018,22 @@
         }
       }
     },
+    "This needs about %@, but only %@ is free. Free up space or choose another folder.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसके लिए लगभग %1$@ चाहिए, लेकिन सिर्फ़ %2$@ खाली है। जगह खाली करें या कोई दूसरा फ़ोल्डर चुनें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se necesitan unos %1$@, pero solo hay %2$@ libres. Libera espacio o elige otra carpeta."
+          }
+        }
+      }
+    },
     "Tips will appear here once the app is on the App Store.": {
       "localizations": {
         "hi": {
@@ -3634,6 +4242,22 @@
         }
       }
     },
+    "Welcome to RAR Extractor": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RAR Extractor में आपका स्वागत है"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te damos la bienvenida a RAR Extractor"
+          }
+        }
+      }
+    },
     "What it can do": {
       "localizations": {
         "hi": {
@@ -3646,6 +4270,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Qué puede hacer"
+          }
+        }
+      }
+    },
+    "Where files go": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ाइलें कहाँ जाती हैं"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dónde se guardan los archivos"
           }
         }
       }
@@ -3726,6 +4366,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tus archivos están en la carpeta «%@»."
+          }
+        }
+      }
+    },
+    "Your files, in the Files app": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी फ़ाइलें, Files ऐप में"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus archivos, en la app Archivos"
           }
         }
       }

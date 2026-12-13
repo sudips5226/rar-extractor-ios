@@ -37,6 +37,12 @@ A free, ad-free archive extractor that saves straight into the **Files** app.
   right-to-left manga mode, pinch-to-zoom, arrow keys
 - **Face ID Vault:** a private folder hidden from the Files app
 
+**Settings & polish**
+- Settings: where Extract All saves, a folder per archive or straight in (keep both / replace / skip on name
+  clashes), unpack inner archives, open the folder when done, delete the original afterwards
+- Free-space check before extracting, a short welcome tour, VoiceOver labels, a well-timed rating prompt,
+  and Send Feedback
+
 **Languages:** English, Hindi, Spanish
 
 **iPad**
@@ -64,7 +70,15 @@ Every push to `main` runs `.github/workflows/build.yml` on GitHub-hosted Macs:
   with an ad-hoc signature, and publishes it as a GitHub Release
 - **tests:** RarKit tests against sample RARs (multi-part, missing parts, passwords, Unicode names, bad CRC),
   and password-ZIP round-trips with real 7-Zip and Info-ZIP archives
+- **tests** also run logic checks (unsafe paths, long names, split files, name clashes, format detection)
+- **build-without-libarchive:** proves the App Store fallback build (below) still compiles
 - **screenshots:** runs the app in iPad and iPhone simulators and saves screenshots to the `screenshots` branch
+
+### App Store fallback without libarchive
+
+If App Review objects to the system libarchive, run `sh scripts/without-libarchive.sh` before
+`xcodegen generate`. 7z/TAR/GZ then use the older in-memory engine (up to 1.5 GB), and ISO/CAB/LZH and
+creating 7z/TAR.GZ are switched off.
 
 ### Building on a Mac
 
