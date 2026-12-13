@@ -18,6 +18,7 @@ struct ArchiveView: View {
     @State private var searchPresented = false
     @State private var displayed: [ArchiveItem] = []
     @State private var showFinishedFolder = false
+    @State private var connected = ConnectedFolders.shared
     @Environment(\.requestReview) private var requestReview
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
@@ -41,6 +42,9 @@ struct ArchiveView: View {
                     }
                 }
                 .safeAreaInset(edge: .bottom) { bottomBar }
+                .onChange(of: model.downloadCancelled) { _, cancelled in
+                    if cancelled { dismiss() }
+                }
                 .environment(\.editMode, $editMode)
                 .alert("Password Required", isPresented: $model.showPasswordPrompt) {
                     SecureField("Password", text: $model.passwordInput)
@@ -165,8 +169,14 @@ struct ArchiveView: View {
     private var content: some View {
         switch model.phase {
         case .idle, .loading:
-            ProgressView("Reading archive…")
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            Group {
+                if let download = model.download {
+                    CloudDownloadView(status: download) { model.cancelDownload() }
+                } else {
+                    ProgressView("Reading archive…")
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
 
         case .locked:
             ContentUnavailableView {
@@ -335,6 +345,16 @@ struct ArchiveView: View {
         }
     }
 
+    /// Extracts into a folder from the sidebar's Folders section.
+    private func extract(_ ids: Set<String>?, toConnected folder: ConnectedFolders.Folder) {
+        resetSelection()
+        guard let url = connected.resolve(folder.id), FileManager.default.fileExists(atPath: url.path) else {
+            model.errorMessage = String(localized: "“\(folder.name)” isn't available. You may be signed out of Google Drive or OneDrive, or the folder was moved. Remove it from the sidebar and add it again.")
+            return
+        }
+        model.extract(ids, into: url)
+    }
+
     // MARK: - Bottom bar
 
     @ViewBuilder
@@ -376,17 +396,39 @@ struct ArchiveView: View {
                                 }
                             }
                         }
-                        Button {
-                            idsForFolderPicker = ids
-                            resetSelection()
-                            importer = .folder
-                        } label: {
-                            Label(model.lastFolder == nil ? "Extract to…" : "Other Folder…", systemImage: "folder.badge.plus")
-                                .lineLimit(1)
-                                .frame(maxWidth: .infinity)
+                        if connected.folders.isEmpty {
+                            Button {
+                                idsForFolderPicker = ids
+                                resetSelection()
+                                importer = .folder
+                            } label: {
+                                Label(model.lastFolder == nil ? "Extract to…" : "Other Folder…", systemImage: "folder.badge.plus")
+                                    .lineLimit(1)
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.bordered)
+                            .keyboardShortcut("e", modifiers: [.command, .shift])
+                        } else {
+                            Menu {
+                                Section("Your Folders") {
+                                    ForEach(connected.folders) { folder in
+                                        Button(folder.name, systemImage: folder.symbol) {
+                                            extract(ids, toConnected: folder)
+                                        }
+                                    }
+                                }
+                                Button("Choose Folder…", systemImage: "folder.badge.plus") {
+                                    idsForFolderPicker = ids
+                                    resetSelection()
+                                    importer = .folder
+                                }
+                            } label: {
+                                Label(model.lastFolder == nil ? "Extract to…" : "Other Folder…", systemImage: "folder.badge.plus")
+                                    .lineLimit(1)
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.bordered)
                         }
-                        .buttonStyle(.bordered)
-                        .keyboardShortcut("e", modifiers: [.command, .shift])
 
                         Button {
                             model.extractToVault(ids)
@@ -574,5 +616,60 @@ struct ArchiveItemRow: View {
         if !item.isDirectory { text = text + Text(verbatim: ", \(item.formattedSize)") }
         if item.isEncrypted { text = text + Text(verbatim: ", ") + Text("Password protected") }
         return text
+    }
+}
+
+/// "Downloading “Movies.rar” · 1.2 GB · 0:35" with a Cancel button, shown while
+/// an archive comes down from Google Drive, OneDrive or iCloud Drive.
+/// Stays hidden for the first second so quick local files don't flash it.
+struct CloudDownloadView: View {
+    let status: CloudDownload.Status
+    let cancel: () -> Void
+
+    var body: some View {
+        TimelineView(.periodic(from: status.started, by: 1)) { context in
+            let elapsed = max(0, context.date.timeIntervalSince(status.started))
+            if elapsed < 1 {
+                ProgressView("Reading archive…")
+            } else {
+                VStack(spacing: 14) {
+                    Image(systemName: "icloud.and.arrow.down")
+                        .font(.system(size: 44))
+                        .foregroundStyle(Color.accentColor)
+                        .symbolEffect(.pulse)
+                    Group {
+                        if status.knownCloud {
+                            Text("Downloading “\(status.fileName)”")
+                        } else {
+                            Text("Getting “\(status.fileName)”")
+                        }
+                    }
+                    .font(.headline)
+                        .multilineTextAlignment(.center)
+                        .lineLimit(3)
+                    ProgressView()
+                    Text(detail(elapsed: elapsed))
+                        .font(.subheadline.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                    Text("Files in Google Drive, OneDrive or iCloud download to your iPhone first. Big files can take a while. It keeps going if you switch apps for a moment.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                    Button("Cancel", role: .cancel, action: cancel)
+                        .buttonStyle(.bordered)
+                }
+                .padding(32)
+                .frame(maxWidth: 420)
+                .accessibilityElement(children: .combine)
+            }
+        }
+    }
+
+    private func detail(elapsed: TimeInterval) -> String {
+        let time = Duration.seconds(Int(elapsed)).formatted(.time(pattern: .minuteSecond))
+        if let size = status.size, size > 0 {
+            return "\(ByteCountFormatter.string(fromByteCount: size, countStyle: .file)) · \(time)"
+        }
+        return time
     }
 }

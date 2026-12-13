@@ -31,12 +31,17 @@ enum ArchiveImporter {
     ///
     /// Pick several files at once to open a multi-part RAR (part1, part2…).
     /// Pass `existing` to add more parts to an archive that's already open.
-    static func makeSource(from urls: [URL], adding existing: ArchiveSource? = nil) throws -> ArchiveSource {
+    static func makeSource(from urls: [URL], adding existing: ArchiveSource? = nil, download: CloudDownload? = nil) throws -> ArchiveSource {
         let folder = try existing?.folder ?? ExtractionStore.newIncomingFolder()
         var pending: [(url: URL, originalName: String)] = []
         for url in urls {
             let copy = folder.appendingPathComponent("pending-\(UUID().uuidString)")
-            try ExtractionStore.copyCoordinated(from: url, to: copy)
+            do {
+                try ExtractionStore.copyCoordinated(from: url, to: copy, download: download)
+            } catch {
+                if existing == nil { try? FileManager.default.removeItem(at: folder) }
+                throw error
+            }
             pending.append((copy, url.lastPathComponent))
         }
         return try finish(

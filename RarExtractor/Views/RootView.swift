@@ -11,6 +11,8 @@ enum SidebarItem: Hashable {
     case vault
     case browsable
     case folder(URL)
+    /// A Google Drive / OneDrive / iCloud folder the user added.
+    case connected(UUID)
 }
 
 /// The app's root: sidebar + detail. One per window (iPad supports several windows).
@@ -91,6 +93,8 @@ struct RootView: View {
             BrowsableArchivesView()
         case .folder(let url):
             FolderBrowserView(folder: url)
+        case .connected(let id):
+            ConnectedFolderView(id: id)
         case nil:
             ContentUnavailableView {
                 Label("Open an Archive", systemImage: "archivebox")
@@ -132,13 +136,16 @@ struct SidebarView: View {
     @AppStorage(AppSettings.Key.hasSeenWelcome) private var hasSeenWelcome = false
     @State private var recent: [URL] = []
 
-    enum Importer { case open, batch, join }
+    enum Importer { case open, batch, join, addFolder }
 
     @State private var downloads = DownloadManager.shared
     @State private var commands = CommandCenter.shared
     @State private var showLinkPrompt = false
     @State private var linkText = ""
     @State private var message: String?
+    @State private var folders = ConnectedFolders.shared
+    @State private var renaming: ConnectedFolders.Folder?
+    @State private var renameText = ""
 
     var body: some View {
         List(selection: $selection) {
@@ -203,6 +210,40 @@ struct SidebarView: View {
                 }
             }
 
+            Section {
+                ForEach(folders.folders) { folder in
+                    NavigationLink(value: SidebarItem.connected(folder.id)) {
+                        Label(folder.name, systemImage: folder.symbol)
+                            .lineLimit(1)
+                    }
+                    .contextMenu {
+                        Button("Rename…", systemImage: "pencil") {
+                            renameText = folder.name
+                            renaming = folder
+                        }
+                        Button("Remove from Sidebar", systemImage: "minus.circle", role: .destructive) {
+                            removeFolder(folder.id)
+                        }
+                    }
+                    .swipeActions {
+                        Button("Remove", role: .destructive) { removeFolder(folder.id) }
+                    }
+                }
+                .onMove { folders.move(from: $0, to: $1) }
+
+                Button {
+                    importer = .addFolder
+                } label: {
+                    Label("Add Folder…", systemImage: "plus.circle")
+                }
+            } header: {
+                Text("Folders")
+            } footer: {
+                if folders.folders.isEmpty {
+                    Text("Add a folder from Google Drive, OneDrive or iCloud Drive to browse it here and extract into it in one tap.")
+                }
+            }
+
             if !downloads.downloads.isEmpty {
                 Section {
                     ForEach(downloads.downloads) { download in
@@ -241,8 +282,8 @@ struct SidebarView: View {
         }
         .fileImporter(
             isPresented: Binding(get: { importer != nil }, set: { if !$0 { importer = nil } }),
-            allowedContentTypes: [.data],
-            allowsMultipleSelection: true
+            allowedContentTypes: importer == .addFolder ? [.folder] : [.data],
+            allowsMultipleSelection: importer != .addFolder
         ) { result in
             let mode = importer
             importer = nil
@@ -250,8 +291,23 @@ struct SidebarView: View {
             switch mode {
             case .batch: router.startBatch(urls)
             case .join: join(urls)
+            case .addFolder:
+                for url in urls where !folders.add(url) {
+                    message = String(localized: "iOS didn't allow access to “\(url.lastPathComponent)”. Try a different folder.")
+                }
+                if let added = folders.folders.last { selection = .connected(added.id) }
             default: router.open(urls)
             }
+        }
+        .alert("Rename Folder",
+               isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })) {
+            TextField("Name", text: $renameText)
+            Button("Cancel", role: .cancel) {}
+            Button("Rename") {
+                if let folder = renaming { folders.rename(folder.id, to: renameText) }
+            }
+        } message: {
+            Text("Only changes the name in this app's sidebar.")
         }
         .alert("Download from Link", isPresented: $showLinkPrompt) {
             TextField("https://example.com/file.zip", text: $linkText)
@@ -298,6 +354,11 @@ struct SidebarView: View {
             }
             return true
         }
+    }
+
+    private func removeFolder(_ id: UUID) {
+        if selection == .connected(id) { selection = nil }
+        folders.remove(id)
     }
 
     /// Joins .001/.002… pieces into one file in the app's folder, then opens it if it's an archive.

@@ -79,19 +79,30 @@ enum ExtractionStore {
     /// Copies a picked/opened file into our sandbox. Handles security-scoped URLs
     /// and iCloud files that aren't downloaded yet. On the same disk this is an
     /// instant APFS clone, so it doesn't use extra space.
-    static func copyCoordinated(from url: URL, to destination: URL) throws {
+    ///
+    /// Pass `download` to hear about files that first have to come down from
+    /// Google Drive, OneDrive or iCloud, and to be able to cancel that.
+    static func copyCoordinated(from url: URL, to destination: URL, download: CloudDownload? = nil) throws {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
 
+        let coordinator = NSFileCoordinator()
+        if let download {
+            if download.isCancelled { throw CocoaError(.userCancelled) }
+            download.begin(url: url, coordinator: coordinator)
+        }
+        defer { download?.finish() }
+
         var coordinatorError: NSError?
         var copyError: Error?
-        NSFileCoordinator().coordinate(readingItemAt: url, options: .withoutChanges, error: &coordinatorError) { readableURL in
+        coordinator.coordinate(readingItemAt: url, options: .withoutChanges, error: &coordinatorError) { readableURL in
             do {
                 try FileManager.default.copyItem(at: readableURL, to: destination)
             } catch {
                 copyError = error
             }
         }
+        if download?.isCancelled == true { throw CocoaError(.userCancelled) }
         if let coordinatorError { throw coordinatorError }
         if let copyError { throw copyError }
     }
@@ -114,6 +125,46 @@ enum ExtractionStore {
             if let coordinatorError { throw coordinatorError }
             if let deleteError { throw deleteError }
         }
+    }
+
+    /// Renames a file or folder, coordinating with its cloud provider if it has one.
+    static func rename(_ url: URL, to newName: String) throws -> URL {
+        let target = url.deletingLastPathComponent().appendingPathComponent(PathSanitizer.folderName(from: newName))
+        guard target != url else { return url }
+        if FileManager.default.fileExists(atPath: target.path) {
+            throw CocoaError(.fileWriteFileExists)
+        }
+        var coordinatorError: NSError?
+        var moveError: Error?
+        NSFileCoordinator().coordinate(writingItemAt: url, options: .forMoving,
+                                       writingItemAt: target, options: .forReplacing,
+                                       error: &coordinatorError) { from, to in
+            do { try FileManager.default.moveItem(at: from, to: to) } catch { moveError = error }
+        }
+        if let coordinatorError { throw coordinatorError }
+        if let moveError { throw moveError }
+        return target
+    }
+
+    /// Makes "New Folder", "New Folder 2"… inside `parent`.
+    static func makeFolder(in parent: URL, named name: String) throws -> URL {
+        let target = uniqueURL(for: PathSanitizer.folderName(from: name), in: parent)
+        var coordinatorError: NSError?
+        var createError: Error?
+        NSFileCoordinator().coordinate(writingItemAt: target, options: [], error: &coordinatorError) { url in
+            do { try FileManager.default.createDirectory(at: url, withIntermediateDirectories: false) } catch { createError = error }
+        }
+        if let coordinatorError { throw coordinatorError }
+        if let createError { throw createError }
+        return target
+    }
+
+    /// True for folders inside our own sandbox (Extracted Files, the vault…),
+    /// false for folders picked from Google Drive, OneDrive, iCloud Drive…
+    static func isInsideApp(_ url: URL) -> Bool {
+        let path = url.resolvingSymlinksInPath().standardizedFileURL.path
+        let home = URL(fileURLWithPath: NSHomeDirectory()).resolvingSymlinksInPath().standardizedFileURL.path
+        return path == home || path.hasPrefix(home + "/")
     }
 
     /// A link that opens Apple's Files app at the given folder.

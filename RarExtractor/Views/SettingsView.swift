@@ -9,6 +9,7 @@ struct SettingsView: View {
     @AppStorage(AppSettings.Key.openWhenDone) private var openWhenDone = false
     @AppStorage(AppSettings.Key.hasSeenWelcome) private var hasSeenWelcome = true
     @State private var rememberedFolder = FolderBookmark.load()
+    @State private var connected = ConnectedFolders.shared
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
 
@@ -57,6 +58,24 @@ struct SettingsView: View {
                     }
                 } header: {
                     Text("Extract to…")
+                }
+
+                Section {
+                    ForEach(connected.folders) { folder in
+                        Label(folder.name, systemImage: folder.symbol)
+                    }
+                    .onDelete { offsets in
+                        for index in offsets.sorted(by: >) {
+                            connected.remove(connected.folders[index].id)
+                        }
+                    }
+                    .onMove { connected.move(from: $0, to: $1) }
+                } header: {
+                    Text("Sidebar folders")
+                } footer: {
+                    Text(connected.folders.isEmpty
+                         ? "Use “Add Folder…” in the sidebar to add a Google Drive, OneDrive or iCloud Drive folder. No sign-in needed: the Google Drive or OneDrive app must be installed and signed in."
+                         : "Swipe to remove. Removing only takes it off the sidebar; nothing is deleted.")
                 }
 
                 Section("Help") {

@@ -22,8 +22,16 @@ struct FolderBrowserView: View {
     @State private var dropTargeted = false
     @State private var passwordTarget: URL?
     @State private var zipPassword = ""
+    @State private var renameTarget: URL?
+    @State private var renameText = ""
+    @State private var showNewFolder = false
+    @State private var newFolderName = ""
+    @State private var download: CloudDownload.Status?
+    @State private var downloadTracker: CloudDownload?
 
     private var isVault: Bool { VaultStore.contains(folder) }
+    /// Google Drive, OneDrive, iCloud Drive… rather than the app's own folder.
+    private var isExternal: Bool { !ExtractionStore.isInsideApp(folder) }
 
     private var filtered: [URL] {
         let trimmed = query.trimmingCharacters(in: .whitespaces)
@@ -59,7 +67,11 @@ struct FolderBrowserView: View {
             } else if filtered.isEmpty {
                 ContentUnavailableView.search(text: query)
             }
-            if let busyMessage {
+            if let download {
+                CloudDownloadView(status: download) { downloadTracker?.cancel() }
+                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20))
+                    .padding()
+            } else if let busyMessage {
                 ProgressView(busyMessage)
                     .padding(24)
                     .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
@@ -77,13 +89,18 @@ struct FolderBrowserView: View {
             DropHelper.loadFiles(from: providers, into: folder) { _ in reload() }
             return true
         }
+        .refreshable { reload() }
         .searchable(text: $query, prompt: "Search this folder")
         .navigationTitle(title ?? folder.lastPathComponent)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Menu {
-                    if !isVault {
+                    Button("New Folder", systemImage: "folder.badge.plus") {
+                        newFolderName = String(localized: "New Folder")
+                        showNewFolder = true
+                    }
+                    if !isVault && !isExternal {
                         Button("Open in Files", systemImage: "folder") { openInFilesApp() }
                     }
                     ShareLink(item: folder) { Label("Share Folder", systemImage: "square.and.arrow.up") }
@@ -98,7 +115,7 @@ struct FolderBrowserView: View {
                 }
             }
         }
-        .quickLookPreview($previewURL, in: previewableFiles)
+        .modifier(FolderQuickLook(previewURL: $previewURL, files: previewableFiles, useList: !isExternal))
         .sheet(item: Binding(get: { mediaURL.map(MediaItem.init) }, set: { mediaURL = $0?.url })) { item in
             MediaPlayerView(url: item.url)
                 .ignoresSafeArea()
@@ -116,6 +133,19 @@ struct FolderBrowserView: View {
             }
         } message: {
             Text("Creates an AES-256 encrypted ZIP. Anyone opening it will need this password.")
+        }
+        .alert("Rename",
+               isPresented: Binding(get: { renameTarget != nil }, set: { if !$0 { renameTarget = nil } })) {
+            TextField("Name", text: $renameText)
+            Button("Cancel", role: .cancel) {}
+            Button("Rename") {
+                if let target = renameTarget { rename(target, to: renameText) }
+            }
+        }
+        .alert("New Folder", isPresented: $showNewFolder) {
+            TextField("Name", text: $newFolderName)
+            Button("Cancel", role: .cancel) {}
+            Button("Create") { makeFolder(named: newFolderName) }
         }
         .alert("Something Went Wrong",
                isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
@@ -150,6 +180,10 @@ struct FolderBrowserView: View {
     @ViewBuilder
     private func menu(for url: URL) -> some View {
         ShareLink(item: url)
+        Button("Rename…", systemImage: "pencil") {
+            renameText = url.lastPathComponent
+            renameTarget = url
+        }
         if !url.isDirectory {
             Button("Preview", systemImage: "eye") { previewURL = url }
         }
@@ -176,16 +210,25 @@ struct FolderBrowserView: View {
         }
         if isVault {
             Button("Move Out of Vault", systemImage: "lock.open") { moveOutOfVault(url) }
-        } else {
+        } else if !isExternal {
             Button("Move to Vault", systemImage: "lock.shield") { moveToVault(url) }
         }
+        Button("Delete", systemImage: "trash", role: .destructive) { deleteItems([url]) }
     }
 
     private func open(_ url: URL) {
-        let ext = url.pathExtension.lowercased()
         if ArchiveExtensions.isArchive(url) {
-            router.open([url])
-        } else if FileKinds.mediaExtensions.contains(ext) {
+            router.open([url])   // the archive screen shows its own download progress
+        } else if isExternal {
+            openFromCloud(url)
+        } else {
+            show(url)
+        }
+    }
+
+    private func show(_ url: URL) {
+        let ext = url.pathExtension.lowercased()
+        if FileKinds.mediaExtensions.contains(ext) {
             mediaURL = url
         } else if TextViewerView.canShow(url) {
             textURL = url
@@ -194,18 +237,87 @@ struct FolderBrowserView: View {
         }
     }
 
+    /// Files in Google Drive / OneDrive may not be on the phone yet: fetch a
+    /// copy (showing the download screen if it takes a while), then show it.
+    private func openFromCloud(_ url: URL) {
+        let tracker = CloudDownload { status in
+            Task { @MainActor in download = status }
+        }
+        downloadTracker = tracker
+        Task {
+            do {
+                let local = try await Task.detached(priority: .userInitiated) { () -> URL in
+                    let scratch = try ExtractionStore.newPreviewFolder()
+                    let target = scratch.appendingPathComponent(url.lastPathComponent)
+                    try ExtractionStore.copyCoordinated(from: url, to: target, download: tracker)
+                    return target
+                }.value
+                download = nil
+                show(local)
+            } catch {
+                download = nil
+                if !tracker.isCancelled {
+                    errorMessage = String(localized: "Couldn't open “\(url.lastPathComponent)”: \(error.localizedDescription)")
+                }
+            }
+            downloadTracker = nil
+        }
+    }
+
     private func reload() {
-        contents = ExtractionStore.contents(of: folder)
+        let target = folder
+        if isExternal {
+            // Cloud folders can be slow to list; don't block the screen.
+            Task {
+                contents = await Task.detached(priority: .userInitiated) {
+                    ExtractionStore.contents(of: target)
+                }.value
+            }
+        } else {
+            contents = ExtractionStore.contents(of: target)
+        }
     }
 
     private func delete(at offsets: IndexSet) {
         let items = filtered
-        for index in offsets {
-            try? FileManager.default.removeItem(at: items[index])
+        deleteItems(offsets.map { items[$0] })
+    }
+
+    private func deleteItems(_ urls: [URL]) {
+        do {
+            try ExtractionStore.deleteOriginals(urls)
+        } catch {
+            errorMessage = String(localized: "Couldn't delete: \(error.localizedDescription)")
         }
         reload()
         router.refresh()
-        SpotlightIndexer.reindexAll()
+        if !isExternal { SpotlightIndexer.reindexAll() }
+    }
+
+    private func rename(_ url: URL, to name: String) {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, trimmed != url.lastPathComponent else { return }
+        do {
+            _ = try ExtractionStore.rename(url, to: trimmed)
+        } catch CocoaError.fileWriteFileExists {
+            errorMessage = String(localized: "There's already an item named “\(trimmed)” here.")
+        } catch {
+            errorMessage = String(localized: "Couldn't rename: \(error.localizedDescription)")
+        }
+        reload()
+        router.refresh()
+        if !isExternal { SpotlightIndexer.reindexAll() }
+    }
+
+    private func makeFolder(named name: String) {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        do {
+            _ = try ExtractionStore.makeFolder(in: folder, named: trimmed.isEmpty ? String(localized: "New Folder") : trimmed)
+        } catch {
+            errorMessage = String(localized: "Couldn't create the folder: \(error.localizedDescription)")
+        }
+        reload()
+        router.refresh()
     }
 
     private func moveToVault(_ url: URL) {
@@ -289,6 +401,60 @@ struct FolderBrowserView: View {
         if let url = ExtractionStore.filesAppLink(for: folder) {
             openURL(url)
         }
+    }
+}
+
+/// Quick Look over the whole folder (swipe between files) for local folders;
+/// a single file for cloud folders, where we preview a downloaded copy.
+private struct FolderQuickLook: ViewModifier {
+    @Binding var previewURL: URL?
+    let files: [URL]
+    let useList: Bool
+
+    func body(content: Content) -> some View {
+        if useList {
+            content.quickLookPreview($previewURL, in: files)
+        } else {
+            content.quickLookPreview($previewURL)
+        }
+    }
+}
+
+/// A folder from the sidebar's Folders section (Google Drive, OneDrive…).
+struct ConnectedFolderView: View {
+    let id: UUID
+    @State private var folders = ConnectedFolders.shared
+    @State private var url: URL?
+    @State private var checked = false
+
+    var body: some View {
+        Group {
+            if let url, let folder = folders.folder(id) {
+                FolderBrowserView(folder: url, title: folder.name)
+            } else if checked {
+                ContentUnavailableView {
+                    Label("Folder Not Available", systemImage: "questionmark.folder")
+                } description: {
+                    Text("It may have been deleted or moved, or you may be signed out of Google Drive or OneDrive. Open their app to check, or remove this folder and add it again.")
+                } actions: {
+                    Button("Try Again") { resolve() }
+                        .buttonStyle(.borderedProminent)
+                    Button("Remove from Sidebar", role: .destructive) { folders.remove(id) }
+                }
+            } else {
+                ProgressView()
+            }
+        }
+        .task { resolve() }
+    }
+
+    private func resolve() {
+        if let resolved = folders.resolve(id), FileManager.default.fileExists(atPath: resolved.path) {
+            url = resolved
+        } else {
+            url = nil
+        }
+        checked = true
     }
 }
 

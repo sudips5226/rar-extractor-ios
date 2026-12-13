@@ -80,5 +80,34 @@ for policy in ConflictPolicy.allCases {
     }
 }
 
+print("Rename, new folder, copy with download tracker")
+let browse = work.appendingPathComponent("browse")
+try! FileManager.default.createDirectory(at: browse, withIntermediateDirectories: true)
+let made = try! ExtractionStore.makeFolder(in: browse, named: "New Folder")
+let made2 = try! ExtractionStore.makeFolder(in: browse, named: "New Folder")
+check(made.lastPathComponent == "New Folder" && made2.lastPathComponent == "New Folder 2", "new folders get unique names")
+let renamed = try! ExtractionStore.rename(made2, to: "Photos: 2026/Trip")
+check(renamed.lastPathComponent == "Photos- 2026-Trip" && FileManager.default.fileExists(atPath: renamed.path), "rename cleans / and :")
+var clashed = false
+do { _ = try ExtractionStore.rename(renamed, to: "New Folder") } catch CocoaError.fileWriteFileExists { clashed = true } catch {}
+check(clashed, "rename refuses to overwrite")
+
+final class Seen: @unchecked Sendable { var statuses: [CloudDownload.Status?] = [] }
+let seen = Seen()
+let tracker = CloudDownload { seen.statuses.append($0) }
+let src = browse.appendingPathComponent("a.zip")
+try! Data(repeating: 7, count: 1234).write(to: src)
+try! ExtractionStore.copyCoordinated(from: src, to: browse.appendingPathComponent("b.zip"), download: tracker)
+check(seen.statuses.count == 2 && seen.statuses[0]?.fileName == "a.zip" && seen.statuses[0]?.size == 1234
+      && seen.statuses[0]?.knownCloud == false && seen.statuses[1] == nil, "tracker reports start and end")
+let cancelled = CloudDownload { _ in }
+cancelled.cancel()
+var gotCancel = false
+do { try ExtractionStore.copyCoordinated(from: src, to: browse.appendingPathComponent("c.zip"), download: cancelled) }
+catch CocoaError.userCancelled { gotCancel = true } catch {}
+check(gotCancel && !FileManager.default.fileExists(atPath: browse.appendingPathComponent("c.zip").path), "cancelled copy stops")
+check(ExtractionStore.isInsideApp(URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Documents/x")), "home is inside app")
+check(!ExtractionStore.isInsideApp(URL(fileURLWithPath: "/Volumes/Drive/x")), "elsewhere is outside")
+
 print(failures == 0 ? "All logic checks passed" : "\(failures) logic check(s) FAILED")
 exit(failures == 0 ? 0 : 1)

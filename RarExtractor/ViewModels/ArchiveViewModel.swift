@@ -51,6 +51,9 @@ final class ArchiveViewModel {
     var errorMessage: String?
     var originalDeleted = false
     var lastFolder: URL? = FolderBookmark.load()
+    /// A file still coming down from Google Drive / OneDrive / iCloud while opening.
+    var download: CloudDownload.Status?
+    var downloadCancelled = false
     /// Also extract archives found inside (a ZIP full of RARs…).
     var unpackNested = UserDefaults.standard.bool(forKey: AppSettings.Key.unpackNested) {
         didSet { UserDefaults.standard.set(unpackNested, forKey: AppSettings.Key.unpackNested) }
@@ -87,6 +90,7 @@ final class ArchiveViewModel {
     @ObservationIgnored private var pendingAction: PendingAction?
     @ObservationIgnored private var cancelFlag = CancelFlag()
     @ObservationIgnored private var hasLoaded = false
+    @ObservationIgnored private var cloudDownload: CloudDownload?
 
     // MARK: - Opening
 
@@ -96,35 +100,61 @@ final class ArchiveViewModel {
         archiveName = ArchiveFormat.baseName(of: urls[0].lastPathComponent)
         phase = .loading
 
+        let download = makeDownloadTracker()
         Task {
             do {
                 let imported = try await Task.detached(priority: .userInitiated) {
-                    try ArchiveImporter.makeSource(from: urls)
+                    try ArchiveImporter.makeSource(from: urls, download: download)
                 }.value
                 source = imported
                 archiveName = imported.displayName
                 partCount = imported.partCount
                 await openArchive()
             } catch {
-                phase = .failed(error.localizedDescription)
+                self.download = nil
+                if download.isCancelled {
+                    downloadCancelled = true
+                } else {
+                    phase = .failed(error.localizedDescription)
+                }
             }
         }
+    }
+
+    /// Stops waiting for a file that's downloading from the cloud.
+    func cancelDownload() {
+        cloudDownload?.cancel()
+    }
+
+    private func makeDownloadTracker() -> CloudDownload {
+        let model = self
+        let tracker = CloudDownload { status in
+            Task { @MainActor in model.download = status }
+        }
+        cloudDownload = tracker
+        return tracker
     }
 
     /// Adds more parts (part2, part3…) to a multi-part RAR that's already open.
     func addParts(_ urls: [URL]) {
         guard let current = source, !urls.isEmpty else { return }
         phase = .loading
+        let download = makeDownloadTracker()
         Task {
             do {
                 let updated = try await Task.detached(priority: .userInitiated) {
-                    try ArchiveImporter.makeSource(from: urls, adding: current)
+                    try ArchiveImporter.makeSource(from: urls, adding: current, download: download)
                 }.value
                 source = updated
                 partCount = updated.partCount
                 await openArchive()
             } catch {
-                phase = .failed(error.localizedDescription)
+                self.download = nil
+                if download.isCancelled {
+                    await openArchive()
+                } else {
+                    phase = .failed(error.localizedDescription)
+                }
             }
         }
     }
