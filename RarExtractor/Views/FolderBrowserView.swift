@@ -44,6 +44,31 @@ struct FolderBrowserView: View {
     }
 
     var body: some View {
+        withAlerts(screen)
+            .onAppear(perform: reload)
+            .onChange(of: router.refreshToken) { _, _ in reload() }
+    }
+
+    /// The list with its overlays, toolbar and sheets (split up to keep the
+    /// Swift type-checker fast).
+    private var screen: some View {
+        listWithOverlays
+            .refreshable { reload() }
+            .searchable(text: $query, prompt: "Search this folder")
+            .navigationTitle(title ?? folder.lastPathComponent)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { toolbarContent }
+            .modifier(FolderQuickLook(previewURL: $previewURL, files: previewableFiles, useList: !isExternal))
+            .sheet(item: Binding(get: { mediaURL.map(MediaItem.init) }, set: { mediaURL = $0?.url })) { item in
+                MediaPlayerView(url: item.url)
+                    .ignoresSafeArea()
+            }
+            .sheet(item: Binding(get: { textURL.map(MediaItem.init) }, set: { textURL = $0?.url })) { item in
+                TextViewerView(url: item.url)
+            }
+    }
+
+    private var listWithOverlays: some View {
         List {
             ForEach(filtered, id: \.self) { url in
                 row(for: url)
@@ -55,7 +80,23 @@ struct FolderBrowserView: View {
             }
             .onDelete(perform: delete)
         }
+        .overlay { stateOverlay }
         .overlay {
+            if dropTargeted {
+                RoundedRectangle(cornerRadius: 16)
+                    .stroke(Color.accentColor, style: StrokeStyle(lineWidth: 3, dash: [8]))
+                    .padding(8)
+                    .allowsHitTesting(false)
+            }
+        }
+        .onDrop(of: [.item], isTargeted: $dropTargeted) { providers in
+            DropHelper.loadFiles(from: providers, into: folder) { _ in reload() }
+            return true
+        }
+    }
+
+    @ViewBuilder
+    private var stateOverlay: some View {
             if contents.isEmpty {
                 ContentUnavailableView {
                     Label(isVault ? "Vault Is Empty" : "Empty Folder", systemImage: isVault ? "lock.shield" : "folder")
@@ -76,24 +117,10 @@ struct FolderBrowserView: View {
                     .padding(24)
                     .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
             }
-        }
-        .overlay {
-            if dropTargeted {
-                RoundedRectangle(cornerRadius: 16)
-                    .stroke(Color.accentColor, style: StrokeStyle(lineWidth: 3, dash: [8]))
-                    .padding(8)
-                    .allowsHitTesting(false)
-            }
-        }
-        .onDrop(of: [.item], isTargeted: $dropTargeted) { providers in
-            DropHelper.loadFiles(from: providers, into: folder) { _ in reload() }
-            return true
-        }
-        .refreshable { reload() }
-        .searchable(text: $query, prompt: "Search this folder")
-        .navigationTitle(title ?? folder.lastPathComponent)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
+    }
+
+    @ToolbarContentBuilder
+    private var toolbarContent: some ToolbarContent {
             ToolbarItem(placement: .primaryAction) {
                 Menu {
                     Button("New Folder", systemImage: "folder.badge.plus") {
@@ -114,15 +141,10 @@ struct FolderBrowserView: View {
                     Label("More", systemImage: "ellipsis.circle")
                 }
             }
-        }
-        .modifier(FolderQuickLook(previewURL: $previewURL, files: previewableFiles, useList: !isExternal))
-        .sheet(item: Binding(get: { mediaURL.map(MediaItem.init) }, set: { mediaURL = $0?.url })) { item in
-            MediaPlayerView(url: item.url)
-                .ignoresSafeArea()
-        }
-        .sheet(item: Binding(get: { textURL.map(MediaItem.init) }, set: { textURL = $0?.url })) { item in
-            TextViewerView(url: item.url)
-        }
+    }
+
+    private func withAlerts(_ content: some View) -> some View {
+        content
         .alert("Password for the ZIP",
                isPresented: Binding(get: { passwordTarget != nil }, set: { if !$0 { passwordTarget = nil } })) {
             SecureField("Password", text: $zipPassword)
@@ -153,8 +175,6 @@ struct FolderBrowserView: View {
         } message: {
             Text(errorMessage ?? String(localized: ""))
         }
-        .onAppear(perform: reload)
-        .onChange(of: router.refreshToken) { _, _ in reload() }
     }
 
     @ViewBuilder
