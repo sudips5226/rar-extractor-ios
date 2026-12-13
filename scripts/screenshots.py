@@ -65,7 +65,10 @@ for tag, choice in devices:
         run("xcrun", "simctl", "io", udid, "screenshot", os.path.join(OUT, f"{tag}-{name}.png"))
 
     run("xcrun", "simctl", "launch", udid, BUNDLE)
-    shot("1-home", 10)
+    shot("0-welcome", 10)
+    run("xcrun", "simctl", "terminate", udid, BUNDLE, check=False)
+    run("xcrun", "simctl", "launch", udid, BUNDLE, "-hasSeenWelcome", "YES")
+    shot("1-home", 8)
     run("xcrun", "simctl", "terminate", udid, BUNDLE, check=False)
     run("xcrun", "simctl", "launch", udid, BUNDLE, "-screenshotOpen", "Project Files.zip")
     shot("2-archive", 8)
@@ -77,7 +80,7 @@ for tag, choice in devices:
         # Hindi, to check the translations.
         hindi = ["-AppleLanguages", "(hi)", "-AppleLocale", "hi_IN"]
         run("xcrun", "simctl", "terminate", udid, BUNDLE, check=False)
-        run("xcrun", "simctl", "launch", udid, BUNDLE, *hindi)
+        run("xcrun", "simctl", "launch", udid, BUNDLE, *hindi, "-hasSeenWelcome", "YES")
         shot("4-hindi-home", 8)
         run("xcrun", "simctl", "terminate", udid, BUNDLE, check=False)
         run("xcrun", "simctl", "launch", udid, BUNDLE, *hindi, "-screenshotOpen", "Project Files.zip")

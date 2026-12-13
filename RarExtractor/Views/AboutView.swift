@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct AboutView: View {
+    /// true when pushed inside Settings (no own navigation stack / Done button).
+    var embedded = false
     @Environment(\.dismiss) private var dismiss
     @State private var store = Store.shared
 
@@ -18,7 +20,21 @@ struct AboutView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        if embedded {
+            content
+        } else {
+            NavigationStack {
+                content
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button("Done") { dismiss() }
+                        }
+                    }
+            }
+        }
+    }
+
+    private var content: some View {
             List {
                 Section {
                     VStack(spacing: 8) {
@@ -109,11 +125,5 @@ struct AboutView: View {
             }
             .navigationTitle("About")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
-                }
-            }
-        }
     }
 }

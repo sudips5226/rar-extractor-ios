@@ -1,3 +1,5 @@
+// Left out of builds made with NO_LIBARCHIVE (see scripts/without-libarchive.sh).
+#if !NO_LIBARCHIVE
 import Foundation
 import ArchiveKit
 
@@ -88,3 +90,4 @@ enum LibArchiveEngine {
         }
     }
 }
+#endif

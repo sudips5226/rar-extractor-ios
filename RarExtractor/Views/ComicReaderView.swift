@@ -34,6 +34,7 @@ struct ComicReaderView: View {
                         HStack(spacing: 0) {
                             ForEach(spreads[i], id: \.self) { p in
                                 ComicPage(image: loader.images[pages[p].id], failed: loader.failed.contains(pages[p].id))
+                                    .accessibilityLabel(Text("Page \(p + 1) of \(pages.count)"))
                             }
                         }
                         .tag(i)
@@ -102,6 +103,7 @@ struct ComicReaderView: View {
                         .background(.ultraThinMaterial, in: Circle())
                 }
                 .keyboardShortcut(.cancelAction)
+                .accessibilityLabel("Close")
 
                 Spacer()
                 Text(title)
@@ -118,6 +120,7 @@ struct ComicReaderView: View {
                         .padding(10)
                         .background(.ultraThinMaterial, in: Circle())
                 }
+                .accessibilityLabel("Reading options")
 
                 Text("\(page + 1) / \(pages.count)")
                     .font(.subheadline.monospacedDigit())

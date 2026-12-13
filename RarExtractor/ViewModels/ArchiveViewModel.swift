@@ -52,10 +52,24 @@ final class ArchiveViewModel {
     var originalDeleted = false
     var lastFolder: URL? = FolderBookmark.load()
     /// Also extract archives found inside (a ZIP full of RARs…).
-    var unpackNested = UserDefaults.standard.bool(forKey: "unpackNested") {
-        didSet { UserDefaults.standard.set(unpackNested, forKey: "unpackNested") }
+    var unpackNested = UserDefaults.standard.bool(forKey: AppSettings.Key.unpackNested) {
+        didSet { UserDefaults.standard.set(unpackNested, forKey: AppSettings.Key.unpackNested) }
     }
     var isSavingToPhotos = false
+    /// Shown when the destination doesn't have enough free space.
+    var spaceWarning: SpaceWarning?
+
+    struct SpaceWarning: Identifiable {
+        let id = UUID()
+        let shortfall: StorageCheck.Shortfall
+        let ids: Set<String>?
+        let parent: URL?
+    }
+
+    var isDone: Bool {
+        if case .done = phase { return true }
+        return false
+    }
 
     var isExtracting: Bool {
         switch phase {
@@ -183,7 +197,7 @@ final class ArchiveViewModel {
     ///   - parent: a folder the user picked in the Files app (iCloud Drive,
     ///     Downloads…), or `nil` for the app's own folder. A new subfolder named
     ///     after the archive is created inside it.
-    func extract(_ ids: Set<String>? = nil, into parent: URL? = nil) {
+    func extract(_ ids: Set<String>? = nil, into parent: URL? = nil, skipSpaceCheck: Bool = false) {
         guard let source, let summary else { return }
 
         if summary.needsPassword && !hasPassword {
@@ -196,17 +210,39 @@ final class ArchiveViewModel {
         let hasScopedAccess = parent?.startAccessingSecurityScopedResource() ?? false
         let isVault = parent.map { VaultStore.contains($0) } ?? false
         let isExternal = parent != nil && !isVault
+        let expanded = ids.map { expand($0, in: summary.items) }
+
+        // Enough free space?
+        if !skipSpaceCheck {
+            let needed = summary.files
+                .filter { expanded?.contains($0.id) ?? true }
+                .reduce(UInt64(0)) { $0 + ($1.size ?? 0) }
+            if let shortfall = StorageCheck.shortfall(needed: needed, at: parent ?? ExtractionStore.documents) {
+                if hasScopedAccess { parent?.stopAccessingSecurityScopedResource() }
+                spaceWarning = SpaceWarning(shortfall: shortfall, ids: ids, parent: parent)
+                return
+            }
+        }
+
         if let parent, !isVault {
             FolderBookmark.save(parent)
             lastFolder = parent
         }
 
-        let expanded = ids.map { expand($0, in: summary.items) }
-        let destination = ExtractionStore.newFolder(named: archiveName, in: parent)
+        // Either a new folder named after the archive, or straight into the destination.
+        let createFolder = AppSettings.createFolder
+        let base = parent ?? ExtractionStore.documents
+        let destination = createFolder ? ExtractionStore.newFolder(named: archiveName, in: parent) : base
+        let conflict = AppSettings.conflict
         let pwd = password
-        let nested = unpackNested
+        let nested = unpackNested && createFolder
         let flag = CancelFlag()
         cancelFlag = flag
+
+        /// Only ever delete a folder we created ourselves.
+        func cleanUpAfterFailure() {
+            if createFolder { try? FileManager.default.removeItem(at: destination) }
+        }
 
         phase = .extracting
         progress = 0
@@ -231,7 +267,8 @@ final class ArchiveViewModel {
                         progress: { value, file in
                             Task { @MainActor in model.updateProgress(value, file: file) }
                         },
-                        isCancelled: { flag.isCancelled }
+                        isCancelled: { flag.isCancelled },
+                        conflict: conflict
                     )
                     if nested {
                         _ = try NestedUnpacker.unpack(
@@ -246,28 +283,51 @@ final class ArchiveViewModel {
                 BackgroundActivity.shared.end(success: true)
                 phase = .done(folder: destination, external: isExternal)
                 if !isExternal && !isVault {
-                    let name = archiveName
-                    Task.detached(priority: .utility) {
-                        RecentActivity.record(name: name, folder: destination)
+                    if createFolder {
+                        let name = archiveName
+                        Task.detached(priority: .utility) {
+                            RecentActivity.record(name: name, folder: destination)
+                        }
                     }
                     SpotlightIndexer.reindexAll()
                 }
+                if AppSettings.deleteAfterExtract && canDeleteOriginals {
+                    deleteOriginals()
+                }
             } catch let error as ArchiveError where error == .passwordRequired || error == .wrongPassword {
                 BackgroundActivity.shared.end(success: false)
-                try? FileManager.default.removeItem(at: destination)
+                cleanUpAfterFailure()
                 phase = .ready
                 askForPassword(then: .extract(ids, into: parent),
                                error: error == .wrongPassword ? error.localizedDescription : nil)
             } catch ArchiveError.cancelled {
                 BackgroundActivity.shared.end(success: false)
-                try? FileManager.default.removeItem(at: destination)
+                cleanUpAfterFailure()
                 phase = .ready
             } catch {
                 BackgroundActivity.shared.end(success: false)
-                try? FileManager.default.removeItem(at: destination)
+                cleanUpAfterFailure()
                 phase = .failed(error.localizedDescription)
             }
         }
+    }
+
+    /// "Extract All", following the Save To setting.
+    func extractUsingDefaultLocation(_ ids: Set<String>?, ask: () -> Void) {
+        switch AppSettings.saveLocation {
+        case .appFolder:
+            extract(ids)
+        case .lastFolder:
+            if let lastFolder { extract(ids, into: lastFolder) } else { extract(ids) }
+        case .ask:
+            ask()
+        }
+    }
+
+    /// The user chose "Extract Anyway" after the low-space warning.
+    func extractIgnoringSpace(_ warning: SpaceWarning) {
+        spaceWarning = nil
+        extract(warning.ids, into: warning.parent, skipSpaceCheck: true)
     }
 
     /// One tap: extract into the folder picked last time.

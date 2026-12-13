@@ -88,7 +88,9 @@ struct FolderBrowserView: View {
                     }
                     ShareLink(item: folder) { Label("Share Folder", systemImage: "square.and.arrow.up") }
                     Button("Compress Folder to ZIP", systemImage: "doc.zipper") { compress(folder) }
-                    Button("Compress Folder to 7z", systemImage: "doc.zipper") { compress(folder, as: .sevenZip) }
+                    if ZipCreator.canCreate7zAndTar {
+                        Button("Compress Folder to 7z", systemImage: "doc.zipper") { compress(folder, as: .sevenZip) }
+                    }
                     Button("Save Photos & Videos to Photos", systemImage: "photo.on.rectangle") { saveToPhotos(folder) }
                     Button("Compress with Password…", systemImage: "lock.doc") { askPassword(for: folder) }
                 } label: {
@@ -167,8 +169,10 @@ struct FolderBrowserView: View {
         Menu("Compress", systemImage: "doc.zipper") {
             Button("ZIP") { compress(url) }
             Button("ZIP with Password…") { askPassword(for: url) }
-            Button("7z (smaller)") { compress(url, as: .sevenZip) }
-            Button("TAR.GZ") { compress(url, as: .tarGz) }
+            if ZipCreator.canCreate7zAndTar {
+                Button("7z (smaller)") { compress(url, as: .sevenZip) }
+                Button("TAR.GZ") { compress(url, as: .tarGz) }
+            }
         }
         if isVault {
             Button("Move Out of Vault", systemImage: "lock.open") { moveOutOfVault(url) }
@@ -314,6 +318,8 @@ struct FileRow: View {
             }
         }
         .padding(.vertical, 2)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint(url.isDirectory ? Text("Opens the folder") : Text("Opens the file"))
     }
 
     private var detail: String {

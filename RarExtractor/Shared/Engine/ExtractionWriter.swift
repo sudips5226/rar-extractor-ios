@@ -10,6 +10,7 @@ final class ExtractionWriter {
     private let fm = FileManager.default
     /// Test mode: decode everything (so CRCs get checked) but write nothing.
     private let testOnly: Bool
+    private let conflict: ConflictPolicy
 
     private var handle: FileHandle?
     private var currentURL: URL?
@@ -26,8 +27,10 @@ final class ExtractionWriter {
         totalBytes: UInt64,
         progress: @escaping @Sendable (Double, String) -> Void,
         isCancelled: @escaping @Sendable () -> Bool,
-        testOnly: Bool = false
+        testOnly: Bool = false,
+        conflict: ConflictPolicy = .replace
     ) throws {
+        self.conflict = conflict
         self.destination = destination
         self.totalBytes = max(totalBytes, 1)
         self.progress = progress
@@ -67,9 +70,20 @@ final class ExtractionWriter {
             report(force: true)
             return
         }
-        let target = destination.appendingPathComponent(relative)
+        var target = destination.appendingPathComponent(relative)
         try fm.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
-        if fm.fileExists(atPath: target.path) { try? fm.removeItem(at: target) }
+        if fm.fileExists(atPath: target.path) {
+            switch conflict {
+            case .replace:
+                try? fm.removeItem(at: target)
+            case .keepBoth:
+                target = ExtractionStore.uniqueURL(for: target.lastPathComponent, in: target.deletingLastPathComponent())
+            case .skip:
+                skippingCurrent = true
+                report(force: true)
+                return
+            }
+        }
         guard fm.createFile(atPath: target.path, contents: nil) else {
             throw ArchiveError.unreadable("Couldn't create \(relative).")
         }

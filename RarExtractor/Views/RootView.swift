@@ -128,7 +128,8 @@ struct SidebarView: View {
     @Binding var selection: SidebarItem?
     @Environment(AppRouter.self) private var router
     @State private var importer: Importer?
-    @State private var showAbout = false
+    @State private var showSettings = false
+    @AppStorage(AppSettings.Key.hasSeenWelcome) private var hasSeenWelcome = false
     @State private var recent: [URL] = []
 
     enum Importer { case open, batch, join }
@@ -159,6 +160,7 @@ struct SidebarView: View {
                         }
                     }
                     .padding(.vertical, 4)
+                    .accessibilityElement(children: .combine)
                 }
                 .tint(.primary)
                 .keyboardShortcut("o", modifiers: .command)
@@ -233,7 +235,8 @@ struct SidebarView: View {
         .navigationTitle("RAR Extractor")
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
-                Button("About", systemImage: "info.circle") { showAbout = true }
+                Button("Settings", systemImage: "gearshape") { showSettings = true }
+                    .keyboardShortcut(",", modifiers: .command)
             }
         }
         .fileImporter(
@@ -282,7 +285,10 @@ struct SidebarView: View {
                 router.open([url])
             }
         }
-        .sheet(isPresented: $showAbout) { AboutView() }
+        .sheet(isPresented: $showSettings) { SettingsView() }
+        .sheet(isPresented: Binding(get: { !hasSeenWelcome && !isScreenshotRun }, set: { if !$0 { hasSeenWelcome = true } })) {
+            WelcomeView()
+        }
         .onAppear(perform: loadRecent)
         .onChange(of: router.refreshToken) { _, _ in loadRecent() }
         .onDrop(of: [.item], isTargeted: nil) { providers in
@@ -324,6 +330,11 @@ struct SidebarView: View {
                 message = String(localized: "Couldn't join the files: \(error.localizedDescription)")
             }
         }
+    }
+
+    /// Automated screenshots skip the welcome tour.
+    private var isScreenshotRun: Bool {
+        UserDefaults.standard.string(forKey: "screenshotOpen") != nil || ProcessInfo.processInfo.environment["SIMULATOR_SHOTS"] != nil
     }
 
     private func loadRecent() {

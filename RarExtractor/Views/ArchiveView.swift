@@ -1,5 +1,6 @@
 import SwiftUI
 import QuickLook
+import StoreKit
 import UniformTypeIdentifiers
 
 /// Shows what's inside an archive and lets the user extract, preview or read it.
@@ -15,6 +16,9 @@ struct ArchiveView: View {
     @State private var idsForFolderPicker: Set<String>?
     @State private var confirmDelete = false
     @State private var searchPresented = false
+    @State private var displayed: [ArchiveItem] = []
+    @State private var showFinishedFolder = false
+    @Environment(\.requestReview) private var requestReview
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
 
@@ -31,6 +35,11 @@ struct ArchiveView: View {
                 .navigationTitle(model.archiveName)
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { toolbar }
+                .navigationDestination(isPresented: $showFinishedFolder) {
+                    if case .done(let folder, _) = model.phase {
+                        FolderBrowserView(folder: folder)
+                    }
+                }
                 .safeAreaInset(edge: .bottom) { bottomBar }
                 .environment(\.editMode, $editMode)
                 .alert("Password Required", isPresented: $model.showPasswordPrompt) {
@@ -102,6 +111,16 @@ struct ArchiveView: View {
             Text(model.errorMessage ?? String(localized: ""))
         }
         .interactiveDismissDisabled(model.isExtracting)
+        .onChange(of: model.isDone) { _, done in
+            guard done, case .done(_, let external) = model.phase else { return }
+            if AppSettings.openWhenDone && !external { showFinishedFolder = true }
+            if ReviewPrompter.recordSuccess() {
+                Task {
+                    try? await Task.sleep(for: .seconds(1.5))
+                    requestReview()
+                }
+            }
+        }
         .task { model.load(urls) }
         .onDisappear { model.cleanUp() }
     }
@@ -257,7 +276,7 @@ struct ArchiveView: View {
             .selectionDisabled()
 
             Section {
-                ForEach(displayedItems(summary)) { item in
+                ForEach(displayed) { item in
                     ArchiveItemRow(item: item)
                         .contentShape(Rectangle())
                         .onDrag { model.itemProvider(for: item) }
@@ -295,6 +314,17 @@ struct ArchiveView: View {
                 }
             }
         }
+        .task(id: "\(query)|\(sort.rawValue)|\(summary.items.count)") {
+            displayed = displayedItems(summary)
+        }
+        .alert("Not Enough Space",
+               isPresented: Binding(get: { model.spaceWarning != nil }, set: { if !$0 { model.spaceWarning = nil } }),
+               presenting: model.spaceWarning) { warning in
+            Button("Extract Anyway") { model.extractIgnoringSpace(warning) }
+            Button("Cancel", role: .cancel) { model.spaceWarning = nil }
+        } message: { warning in
+            Text("This needs about \(StorageCheck.format(warning.shortfall.needed)), but only \(StorageCheck.format(warning.shortfall.available)) is free. Free up space or choose another folder.")
+        }
         .searchable(text: $query, isPresented: $searchPresented,
                     placement: .navigationBarDrawer(displayMode: .automatic), prompt: "Search files")
         .background {
@@ -316,7 +346,10 @@ struct ArchiveView: View {
             barContainer {
                 VStack(spacing: 8) {
                     Button {
-                        model.extract(ids)
+                        model.extractUsingDefaultLocation(ids) {
+                            idsForFolderPicker = ids
+                            importer = .folder
+                        }
                         resetSelection()
                     } label: {
                         Label(picked ? "Extract \(selection.count) Selected" : "Extract All",
@@ -531,5 +564,15 @@ struct ArchiveItemRow: View {
                     .foregroundStyle(.secondary)
             }
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(accessibilityText)
+    }
+
+    private var accessibilityText: Text {
+        var text = Text(item.isDirectory ? "Folder" : "File") + Text(verbatim: ", \(item.name)")
+        if !item.parentPath.isEmpty { text = text + Text(verbatim: ", \(item.parentPath)") }
+        if !item.isDirectory { text = text + Text(verbatim: ", \(item.formattedSize)") }
+        if item.isEncrypted { text = text + Text(verbatim: ", ") + Text("Password protected") }
+        return text
     }
 }

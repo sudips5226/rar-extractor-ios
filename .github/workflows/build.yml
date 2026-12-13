@@ -166,6 +166,38 @@ jobs:
           diff -r t/src outO/src
           echo "All password-ZIP checks passed"
 
+      - name: Logic checks (paths, names, split files, conflicts, format detection)
+        run: |
+          xcrun swiftc -o logictool \
+            RarExtractor/Shared/Services/PathSanitizer.swift RarExtractor/Shared/Services/SplitJoiner.swift \
+            RarExtractor/Shared/Services/ExtractionStore.swift RarExtractor/Shared/Models/ArchiveFormat.swift \
+            RarExtractor/Shared/Models/ArchiveItem.swift RarExtractor/Shared/Models/ConflictPolicy.swift \
+            RarExtractor/Shared/Engine/ExtractionWriter.swift Tests/LogicTool/main.swift
+          ./logictool
+
+  # The App Store fallback: same app without iOS's libarchive (see scripts/without-libarchive.sh).
+  build-without-libarchive:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use the newest stable Xcode on the runner
+        run: |
+          LATEST=$(ls -d /Applications/Xcode_*.app | grep -viE "beta|rc|release_candidate" | sort -V | tail -1)
+          sudo xcode-select -s "$LATEST"
+      - run: brew install xcodegen && sh scripts/without-libarchive.sh && xcodegen generate
+      - name: Build
+        run: |
+          xcodebuild -project RarExtractor.xcodeproj -scheme RarExtractor -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            -skipPackagePluginValidation -skipMacroValidation \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > build.log 2>&1 || {
+              grep -E -B2 -A8 "error:" build.log | head -200; tail -40 build.log; exit 1; }
+          if nm -u build/Build/Products/Release-iphoneos/RarExtractor.app/RarExtractor | grep -q "_archive_read_new"; then
+            echo "libarchive is still linked"; exit 1
+          fi
+          echo "Built without libarchive"
+
   # Runs the app in iPad and iPhone simulators and saves screenshots to the
   # "screenshots" branch, so the layout can be checked without the devices.
   screenshots:
