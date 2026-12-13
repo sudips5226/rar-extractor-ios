@@ -1,7 +1,7 @@
 import FileProvider
 import UniformTypeIdentifiers
 
-/// Shows archives as read-only folders in the Files app (Browse › RAR Extractor).
+/// Shows archives as read-only folders in the Files app (Browse › UnboxR).
 /// Files are only extracted when something actually opens them.
 final class FileProviderExtension: NSObject, NSFileProviderReplicatedExtension {
     let domain: NSFileProviderDomain

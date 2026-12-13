@@ -18,7 +18,7 @@ struct SettingsView: View {
             Form {
                 Section {
                     Picker("Extract All saves to", selection: $saveLocation) {
-                        Text("RAR Extractor folder").tag(AppSettings.SaveLocation.appFolder.rawValue)
+                        Text("UnboxR folder").tag(AppSettings.SaveLocation.appFolder.rawValue)
                         Text("Last folder I picked").tag(AppSettings.SaveLocation.lastFolder.rawValue)
                         Text("Ask every time").tag(AppSettings.SaveLocation.ask.rawValue)
                     }

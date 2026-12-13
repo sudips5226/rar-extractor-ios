@@ -13,10 +13,10 @@ struct WelcomeView: View {
     }
 
     private let pages: [Page] = [
-        Page(id: 0, symbol: "archivebox.fill", title: "Welcome to RAR Extractor",
+        Page(id: 0, symbol: "archivebox.fill", title: "Welcome to UnboxR",
              text: "Open RAR, ZIP, 7z and more. Free, with no ads and no tracking."),
         Page(id: 1, symbol: "folder.fill", title: "Your files, in the Files app",
-             text: "Extracted files appear in Files › On My iPhone › RAR Extractor. Or pick any folder, like iCloud Drive or Downloads."),
+             text: "Extracted files appear in Files › On My iPhone › UnboxR. Or pick any folder, like iCloud Drive or Downloads."),
         Page(id: 2, symbol: "square.and.arrow.up.fill", title: "Extract from anywhere",
              text: "In Files, Mail or Safari, tap Share › Extract to unpack without even opening the app."),
         Page(id: 3, symbol: "square.stack.3d.up.fill", title: "Multi-part archives",

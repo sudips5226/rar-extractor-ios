@@ -488,7 +488,7 @@ struct ArchiveView: View {
                           ? "Saved to “\(folder.lastPathComponent)” in the folder you picked"
                           : VaultStore.contains(folder)
                             ? "Saved to your Vault › \(folder.lastPathComponent)"
-                            : "Saved to Files › On My iPhone › RAR Extractor › \(folder.lastPathComponent)",
+                            : "Saved to Files › On My iPhone › UnboxR › \(folder.lastPathComponent)",
                           systemImage: "checkmark.circle.fill")
                         .font(.footnote)
                         .foregroundStyle(.green)

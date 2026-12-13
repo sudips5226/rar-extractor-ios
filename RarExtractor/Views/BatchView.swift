@@ -15,8 +15,8 @@ struct BatchView: View {
             List {
                 Section {
                     LabeledContent("Save to") {
-                        Menu(model.destination?.lastPathComponent ?? "RAR Extractor folder") {
-                            Button("RAR Extractor folder") { model.destination = nil }
+                        Menu(model.destination?.lastPathComponent ?? "UnboxR folder") {
+                            Button("UnboxR folder") { model.destination = nil }
                             Button("Choose Folder…") { importer = .folder }
                         }
                     }

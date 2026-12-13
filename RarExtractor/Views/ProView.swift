@@ -11,7 +11,7 @@ struct ProView: View {
                     Image(systemName: "star.circle.fill")
                         .font(.system(size: 56))
                         .foregroundStyle(.yellow, Color.accentColor)
-                    Text("RAR Extractor Pro").font(.title2.bold())
+                    Text("UnboxR Pro").font(.title2.bold())
                     Text("Pay once, yours forever. No subscription.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)

@@ -1,4 +1,4 @@
-# App Store listing: RAR Extractor
+# App Store listing: UnboxR
 
 Everything you'll paste into App Store Connect. Character limits are Apple's.
 
@@ -6,8 +6,8 @@ Everything you'll paste into App Store Connect. Character limits are Apple's.
 
 | Field | Value |
 |---|---|
-| **Name** (30) | RAR Extractor: Unzip & Unrar |
-| **Subtitle** (30) | RAR, ZIP, 7z – free, no ads |
+| **Name** (30) | UnboxR: Unzip RAR, ZIP & 7z |
+| **Subtitle** (30) | Extract right into Files |
 | **Primary category** | Utilities |
 | **Secondary category** | Productivity |
 | **Age rating** | 4+ (answer "None" to every content question) |
@@ -18,8 +18,10 @@ Everything you'll paste into App Store Connect. Character limits are Apple's.
 
 ## Keywords (100 characters, comma-separated, no spaces)
 
+Words already in the name or subtitle (unzip, rar, zip, 7z, extract, files) are left out: Apple searches those anyway.
+
 ```
-unrar,unzip,zip,7z,7zip,extract,archive,cbr,cbz,comic,iso,tar,gz,files,decompress,password,split,winrar
+unrar,7zip,extractor,opener,unarchiver,archive,winrar,cbr,cbz,comic,iso,tar,gz,decompress,password,split
 ```
 
 ## Promotional text (170, can be changed any time)
@@ -31,7 +33,7 @@ unrar,unzip,zip,7z,7zip,extract,archive,cbr,cbz,comic,iso,tar,gz,files,decompres
 
 > **The free, ad-free way to open archives on iPhone and iPad.**
 >
-> RAR Extractor opens RAR, ZIP, 7z and more, and puts the files straight into the Files app, iCloud Drive or
+> UnboxR opens RAR, ZIP, 7z and more, and puts the files straight into the Files app, iCloud Drive or
 > any folder you choose. No ads, no accounts, no tracking.
 >
 > **OPENS EVERYTHING**
@@ -84,7 +86,7 @@ the device.
 
 ## App Review notes
 
-> RAR Extractor is a file utility. To test: open any ZIP/RAR file from the Files app (or Share › Extract).
+> UnboxR is a file utility. To test: open any ZIP/RAR file from the Files app (or Share › Extract).
 > Sample archives: https://github.com/sudips5226/rar-extractor-ios/tree/main/Packages/RarKit/Tests/RarKitTests/fixture
 > (encrypted.rar and encrypted-header.rar use the password "password").
 > The Vault uses Face ID / passcode only to unlock a private folder. "Download from Link" downloads only
@@ -119,7 +121,7 @@ Pro stays switched off (everything free) until `Store.paywallEnabled` is set to 
 
 > iPhone और iPad पर आर्काइव खोलने का मुफ़्त, बिना विज्ञापन वाला तरीका।
 >
-> RAR Extractor RAR, ZIP, 7z और बहुत कुछ खोलता है और फ़ाइलें सीधे Files ऐप, iCloud Drive या आपके चुने किसी भी
+> UnboxR RAR, ZIP, 7z और बहुत कुछ खोलता है और फ़ाइलें सीधे Files ऐप, iCloud Drive या आपके चुने किसी भी
 > फ़ोल्डर में रखता है। कोई विज्ञापन नहीं, कोई अकाउंट नहीं, कोई ट्रैकिंग नहीं।
 >
 > • बहु-भाग (part1, part2…) और पासवर्ड वाले RAR
@@ -135,7 +137,7 @@ Pro stays switched off (everything free) until `Store.paywallEnabled` is set to 
 
 > La forma gratuita y sin anuncios de abrir archivos comprimidos en iPhone y iPad.
 >
-> RAR Extractor abre RAR, ZIP, 7z y más, y guarda los archivos directamente en la app Archivos, iCloud Drive
+> UnboxR abre RAR, ZIP, 7z y más, y guarda los archivos directamente en la app Archivos, iCloud Drive
 > o la carpeta que elijas. Sin anuncios, sin cuentas, sin rastreo.
 >
 > • RAR de varias partes (part1, part2…) y con contraseña

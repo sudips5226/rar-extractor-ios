@@ -1,6 +1,6 @@
 import UIKit
 
-/// Comics kept in Files › On My iPhone › RAR Extractor › Comics, with covers and reading progress.
+/// Comics kept in Files › On My iPhone › UnboxR › Comics, with covers and reading progress.
 enum ComicLibrary {
     static var folder: URL {
         let folder = ExtractionStore.documents.appendingPathComponent("Comics", isDirectory: true)

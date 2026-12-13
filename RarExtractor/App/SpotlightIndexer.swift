@@ -27,7 +27,7 @@ enum SpotlightIndexer {
                 let attributes = CSSearchableItemAttributeSet(contentType: type)
                 attributes.title = url.lastPathComponent
                 let parent = (relative as NSString).deletingLastPathComponent
-                attributes.contentDescription = parent.isEmpty ? "RAR Extractor" : "RAR Extractor › \(parent)"
+                attributes.contentDescription = parent.isEmpty ? "UnboxR" : "UnboxR › \(parent)"
                 items.append(CSSearchableItem(uniqueIdentifier: relative, domainIdentifier: domain, attributeSet: attributes))
             }
             let index = CSSearchableIndex.default()

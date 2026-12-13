@@ -2,12 +2,12 @@ import AppIntents
 import Foundation
 
 /// Shortcuts action: "Extract Archive".
-/// Extracts into RAR Extractor's folder in the Files app and hands the
+/// Extracts into UnboxR's folder in the Files app and hands the
 /// extracted files to the next step of the shortcut.
 struct ExtractArchiveIntent: AppIntent {
     static let title: LocalizedStringResource = "Extract Archive"
     static let description = IntentDescription(
-        "Extracts a RAR, ZIP, 7z or TAR file into RAR Extractor's folder in the Files app, and returns the extracted files."
+        "Extracts a RAR, ZIP, 7z or TAR file into UnboxR's folder in the Files app, and returns the extracted files."
     )
 
     @Parameter(title: "Archive")

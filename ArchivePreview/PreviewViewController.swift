@@ -94,7 +94,7 @@ struct ArchivePreviewView: View {
                                     .foregroundStyle(.orange)
                             }
                         } else if content.locked {
-                            Text("Password protected. Open it in RAR Extractor to see what's inside.")
+                            Text("Password protected. Open it in UnboxR to see what's inside.")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         } else if let error = content.error {

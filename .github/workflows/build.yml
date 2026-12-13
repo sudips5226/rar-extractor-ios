@@ -94,7 +94,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: RAR Extractor (build ${{ github.run_number }})
+          name: UnboxR (build ${{ github.run_number }})
           body: |
             Unsigned iPhone/iPad app. Download **RarExtractor-unsigned.ipa** below and install it with
             Sideloadly (Windows/Mac) using your Apple ID. See the README for step-by-step instructions.

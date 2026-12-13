@@ -66,7 +66,7 @@ final class ExtractActionModel {
             if imported.format.loadsIntoMemory && imported.mainURL.fileSize > inMemoryLimit {
                 imported.discard()
                 throw ArchiveError.unsupported(
-                    "This \(imported.format.displayName) file is too big to extract from the Share sheet. Open it in the RAR Extractor app instead.")
+                    "This \(imported.format.displayName) file is too big to extract from the Share sheet. Open it in the UnboxR app instead.")
             }
             source = imported
             name = imported.displayName

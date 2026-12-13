@@ -63,7 +63,7 @@ enum Feedback {
         let info = Bundle.main.infoDictionary
         let version = "\(info?["CFBundleShortVersionString"] as? String ?? "?") (\(info?["CFBundleVersion"] as? String ?? "?"))"
         let device = "\(UIDevice.current.model), iOS \(UIDevice.current.systemVersion)"
-        let body = "\n\n—\nRAR Extractor \(version)\n\(device)"
+        let body = "\n\n—\nUnboxR \(version)\n\(device)"
         var components: URLComponents
         if email.isEmpty {
             components = URLComponents(string: repository + "/issues/new") ?? URLComponents()
@@ -73,7 +73,7 @@ enum Feedback {
             components = URLComponents()
             components.scheme = "mailto"
             components.path = email
-            components.queryItems = [URLQueryItem(name: "subject", value: "RAR Extractor feedback"),
+            components.queryItems = [URLQueryItem(name: "subject", value: "UnboxR feedback"),
                                      URLQueryItem(name: "body", value: body)]
         }
         return components.url

@@ -117,7 +117,7 @@ struct RecentWidgetView: View {
             VStack(alignment: .leading, spacing: 6) {
                 Image(systemName: "archivebox.fill").font(.title2).foregroundStyle(.purple)
                 Spacer()
-                Text("RAR Extractor").font(.headline)
+                Text("UnboxR").font(.headline)
                 Text("Nothing extracted yet").font(.caption).foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -171,6 +171,6 @@ struct OpenArchiveControl: ControlWidget {
             }
         }
         .displayName("Open Archive")
-        .description("Pick an archive to open in RAR Extractor.")
+        .description("Pick an archive to open in UnboxR.")
     }
 }

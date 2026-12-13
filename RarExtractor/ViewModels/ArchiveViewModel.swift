@@ -562,7 +562,7 @@ final class ArchiveViewModel {
         Task {
             do {
                 let name = try await Task.detached(priority: .userInitiated) { try FileProviderBridge.add(source) }.value
-                infoMessage = String(localized: "“\(name)” is now in Files › Browse › RAR Extractor.")
+                infoMessage = String(localized: "“\(name)” is now in Files › Browse › UnboxR.")
             } catch {
                 errorMessage = error.localizedDescription
             }

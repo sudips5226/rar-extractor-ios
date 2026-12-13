@@ -1,4 +1,4 @@
-# RAR Extractor for iPhone & iPad
+# UnboxR for iPhone & iPad
 
 A free, ad-free archive extractor that saves straight into the **Files** app.
 
@@ -104,7 +104,7 @@ RarExtractor/
 ├─ ViewModels/       archive screen, batch queue
 └─ Views/            sidebar, archive, folders, comics, vault, batch, player, about
 ExtractAction/       Share sheet › Extract
-ArchiveFileProvider/ Files app › Browse › RAR Extractor
+ArchiveFileProvider/ Files app › Browse › UnboxR
 ArchivePreview/      Quick Look preview of archive contents
 ArchiveThumbnail/    comic covers as file icons
 Packages/RarKit/     RARLAB unrar (C++) + Swift wrapper, with tests

@@ -86,7 +86,7 @@ targets:
         INFOPLIST_FILE: ExtractAction/Info.plist
         PRODUCT_BUNDLE_IDENTIFIER: com.example.RarExtractor.ExtractAction
 
-  # Files app › Browse › RAR Extractor (archives as folders)
+  # Files app › Browse › UnboxR (archives as folders)
   ArchiveFileProvider:
     type: app-extension
     platform: iOS

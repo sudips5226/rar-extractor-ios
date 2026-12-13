@@ -1618,18 +1618,18 @@
         }
       }
     },
-    "Extracted files appear in Files › On My iPhone › RAR Extractor. Or pick any folder, like iCloud Drive or Downloads.": {
+    "Extracted files appear in Files › On My iPhone › UnboxR. Or pick any folder, like iCloud Drive or Downloads.": {
       "localizations": {
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "निकाली गई फ़ाइलें Files › On My iPhone › RAR Extractor में दिखती हैं। या कोई भी फ़ोल्डर चुनें, जैसे iCloud Drive या Downloads।"
+            "value": "निकाली गई फ़ाइलें Files › On My iPhone › UnboxR में दिखती हैं। या कोई भी फ़ोल्डर चुनें, जैसे iCloud Drive या Downloads।"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Los archivos extraídos aparecen en Archivos › En mi iPhone › RAR Extractor. O elige cualquier carpeta, como iCloud Drive o Descargas."
+            "value": "Los archivos extraídos aparecen en Archivos › En mi iPhone › UnboxR. O elige cualquier carpeta, como iCloud Drive o Descargas."
           }
         }
       }
@@ -1682,18 +1682,18 @@
         }
       }
     },
-    "Extracts a RAR, ZIP, 7z or TAR file into RAR Extractor's folder in the Files app, and returns the extracted files.": {
+    "Extracts a RAR, ZIP, 7z or TAR file into UnboxR's folder in the Files app, and returns the extracted files.": {
       "localizations": {
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "RAR, ZIP, 7z या TAR फ़ाइल को Files ऐप में RAR Extractor के फ़ोल्डर में निकालता है और निकाली गई फ़ाइलें लौटाता है।"
+            "value": "RAR, ZIP, 7z या TAR फ़ाइल को Files ऐप में UnboxR के फ़ोल्डर में निकालता है और निकाली गई फ़ाइलें लौटाता है।"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Extrae un archivo RAR, ZIP, 7z o TAR en la carpeta de RAR Extractor en la app Archivos y devuelve los archivos extraídos."
+            "value": "Extrae un archivo RAR, ZIP, 7z o TAR en la carpeta de UnboxR en la app Archivos y devuelve los archivos extraídos."
           }
         }
       }
@@ -2690,18 +2690,18 @@
         }
       }
     },
-    "Open an archive and tap “Show in Files App”. It then appears under Files › Browse › RAR Extractor, where any app can open the files inside without extracting.": {
+    "Open an archive and tap “Show in Files App”. It then appears under Files › Browse › UnboxR, where any app can open the files inside without extracting.": {
       "localizations": {
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "कोई आर्काइव खोलकर “Files ऐप में दिखाएँ” दबाएँ। फिर वह Files › Browse › RAR Extractor में दिखेगा, जहाँ कोई भी ऐप बिना निकाले अंदर की फ़ाइलें खोल सकता है।"
+            "value": "कोई आर्काइव खोलकर “Files ऐप में दिखाएँ” दबाएँ। फिर वह Files › Browse › UnboxR में दिखेगा, जहाँ कोई भी ऐप बिना निकाले अंदर की फ़ाइलें खोल सकता है।"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre un archivo y toca «Mostrar en la app Archivos». Aparecerá en Archivos › Explorar › RAR Extractor, donde cualquier app puede abrir su contenido sin extraerlo."
+            "value": "Abre un archivo y toca «Mostrar en la app Archivos». Aparecerá en Archivos › Explorar › UnboxR, donde cualquier app puede abrir su contenido sin extraerlo."
           }
         }
       }
@@ -2818,18 +2818,18 @@
         }
       }
     },
-    "Opens RAR Extractor and shows the file picker.": {
+    "Opens UnboxR and shows the file picker.": {
       "localizations": {
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "RAR Extractor खोलता है और फ़ाइल चुनने वाला दिखाता है।"
+            "value": "UnboxR खोलता है और फ़ाइल चुनने वाला दिखाता है।"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre RAR Extractor y muestra el selector de archivos."
+            "value": "Abre UnboxR y muestra el selector de archivos."
           }
         }
       }
@@ -3026,18 +3026,18 @@
         }
       }
     },
-    "Password protected. Open it in RAR Extractor to see what's inside.": {
+    "Password protected. Open it in UnboxR to see what's inside.": {
       "localizations": {
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "पासवर्ड से सुरक्षित। अंदर क्या है यह देखने के लिए इसे RAR Extractor में खोलें।"
+            "value": "पासवर्ड से सुरक्षित। अंदर क्या है यह देखने के लिए इसे UnboxR में खोलें।"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Protegido con contraseña. Ábrelo en RAR Extractor para ver el contenido."
+            "value": "Protegido con contraseña. Ábrelo en UnboxR para ver el contenido."
           }
         }
       }
@@ -3090,18 +3090,18 @@
         }
       }
     },
-    "Pick an archive to open in RAR Extractor.": {
+    "Pick an archive to open in UnboxR.": {
       "localizations": {
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "RAR Extractor में खोलने के लिए कोई आर्काइव चुनें।"
+            "value": "UnboxR में खोलने के लिए कोई आर्काइव चुनें।"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elige un archivo para abrir en RAR Extractor."
+            "value": "Elige un archivo para abrir en UnboxR."
           }
         }
       }
@@ -3294,70 +3294,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "RAR (incluso de varias partes y con contraseña), ZIP, 7z, TAR, GZ, BZ2, XZ"
-          }
-        }
-      }
-    },
-    "RAR Extractor Pro": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "RAR Extractor Pro"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "RAR Extractor Pro"
-          }
-        }
-      }
-    },
-    "RAR Extractor Pro (unlocked)": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "RAR Extractor Pro (अनलॉक)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "RAR Extractor Pro (desbloqueado)"
-          }
-        }
-      }
-    },
-    "RAR Extractor folder": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "RAR Extractor फ़ोल्डर"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carpeta de RAR Extractor"
-          }
-        }
-      }
-    },
-    "RAR Extractor is free with no ads. A tip helps cover the developer account that keeps it on the App Store.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "RAR Extractor मुफ़्त है और इसमें विज्ञापन नहीं हैं। आपकी टिप से वह डेवलपर अकाउंट चलता है जिससे यह App Store पर बना रहता है।"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "RAR Extractor es gratis y sin anuncios. Una propina ayuda a pagar la cuenta de desarrollador que lo mantiene en la App Store."
           }
         }
       }
@@ -3730,18 +3666,18 @@
         }
       }
     },
-    "Saved to Files › On My iPhone › RAR Extractor › %@": {
+    "Saved to Files › On My iPhone › UnboxR › %@": {
       "localizations": {
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Files › On My iPhone › RAR Extractor › %@ में सेव हुआ"
+            "value": "Files › On My iPhone › UnboxR › %@ में सेव हुआ"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guardado en Archivos › En mi iPhone › RAR Extractor › %@"
+            "value": "Guardado en Archivos › En mi iPhone › UnboxR › %@"
           }
         }
       }
@@ -4082,18 +4018,18 @@
         }
       }
     },
-    "Shown in Files › Browse › RAR Extractor. Swipe to remove one.": {
+    "Shown in Files › Browse › UnboxR. Swipe to remove one.": {
       "localizations": {
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Files › Browse › RAR Extractor में दिखते हैं। हटाने के लिए स्वाइप करें।"
+            "value": "Files › Browse › UnboxR में दिखते हैं। हटाने के लिए स्वाइप करें।"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se muestran en Archivos › Explorar › RAR Extractor. Desliza para quitar uno."
+            "value": "Se muestran en Archivos › Explorar › UnboxR. Desliza para quitar uno."
           }
         }
       }
@@ -4658,6 +4594,70 @@
         }
       }
     },
+    "UnboxR Pro": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UnboxR Pro"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UnboxR Pro"
+          }
+        }
+      }
+    },
+    "UnboxR Pro (unlocked)": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UnboxR Pro (अनलॉक)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UnboxR Pro (desbloqueado)"
+          }
+        }
+      }
+    },
+    "UnboxR folder": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UnboxR फ़ोल्डर"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carpeta de UnboxR"
+          }
+        }
+      }
+    },
+    "UnboxR is free with no ads. A tip helps cover the developer account that keeps it on the App Store.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UnboxR मुफ़्त है और इसमें विज्ञापन नहीं हैं। आपकी टिप से वह डेवलपर अकाउंट चलता है जिससे यह App Store पर बना रहता है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UnboxR es gratis y sin anuncios. Una propina ayuda a pagar la cuenta de desarrollador que lo mantiene en la App Store."
+          }
+        }
+      }
+    },
     "Unlock": {
       "localizations": {
         "hi": {
@@ -4818,18 +4818,18 @@
         }
       }
     },
-    "Welcome to RAR Extractor": {
+    "Welcome to UnboxR": {
       "localizations": {
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "RAR Extractor में आपका स्वागत है"
+            "value": "UnboxR में आपका स्वागत है"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Te damos la bienvenida a RAR Extractor"
+            "value": "Te damos la bienvenida a UnboxR"
           }
         }
       }
@@ -5042,18 +5042,18 @@
         }
       }
     },
-    "“%@” is now in Files › Browse › RAR Extractor.": {
+    "“%@” is now in Files › Browse › UnboxR.": {
       "localizations": {
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "“%@” अब Files › Browse › RAR Extractor में है।"
+            "value": "“%@” अब Files › Browse › UnboxR में है।"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "«%@» ya está en Archivos › Explorar › RAR Extractor."
+            "value": "«%@» ya está en Archivos › Explorar › UnboxR."
           }
         }
       }

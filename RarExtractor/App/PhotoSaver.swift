@@ -26,7 +26,7 @@ enum PhotoSaver {
     enum Failure: LocalizedError {
         case notAllowed
         var errorDescription: String? {
-            "RAR Extractor isn't allowed to add to your Photos. Turn it on in Settings › RAR Extractor › Photos."
+            "UnboxR isn't allowed to add to your Photos. Turn it on in Settings › UnboxR › Photos."
         }
     }
 

@@ -280,7 +280,7 @@ struct SidebarView: View {
                 }
             }
         }
-        .navigationTitle("RAR Extractor")
+        .navigationTitle("UnboxR")
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button("Settings", systemImage: "gearshape") { showSettings = true }
@@ -332,7 +332,7 @@ struct SidebarView: View {
         } message: {
             Text("Paste a direct link to a file. It keeps downloading if you switch apps, and opens when it's done.")
         }
-        .alert("RAR Extractor",
+        .alert("UnboxR",
                isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
             Button("OK", role: .cancel) {}
         } message: {

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Archives the user can browse inside the Files app (Locations › RAR Extractor),
+/// Archives the user can browse inside the Files app (Locations › UnboxR),
 /// without extracting them.
 struct BrowsableArchivesView: View {
     @Environment(\.openURL) private var openURL
@@ -19,7 +19,7 @@ struct BrowsableArchivesView: View {
                 ContentUnavailableView {
                     Label("Browse Archives in Files", systemImage: "externaldrive.connected.to.line.below")
                 } description: {
-                    Text("Open an archive and tap “Show in Files App”. It then appears under Files › Browse › RAR Extractor, where any app can open the files inside without extracting.")
+                    Text("Open an archive and tap “Show in Files App”. It then appears under Files › Browse › UnboxR, where any app can open the files inside without extracting.")
                 }
             } else {
                 List {
@@ -32,7 +32,7 @@ struct BrowsableArchivesView: View {
                             reload()
                         }
                     } footer: {
-                        Text("Shown in Files › Browse › RAR Extractor. Swipe to remove one.")
+                        Text("Shown in Files › Browse › UnboxR. Swipe to remove one.")
                     }
                     Section {
                         Button("Open the Files App", systemImage: "folder") {

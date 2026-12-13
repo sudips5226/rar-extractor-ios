@@ -43,7 +43,7 @@ struct AboutView: View {
                             .foregroundStyle(.white)
                             .frame(width: 84, height: 84)
                             .background(Color.accentColor.gradient, in: RoundedRectangle(cornerRadius: 20))
-                        Text("RAR Extractor").font(.title2.bold())
+                        Text("UnboxR").font(.title2.bold())
                         Text("Version \(version)").font(.subheadline).foregroundStyle(.secondary)
                         Text("Free. No ads. No tracking.").font(.footnote).foregroundStyle(.secondary)
                     }
@@ -88,7 +88,7 @@ struct AboutView: View {
                 } header: {
                     Text("Support the App")
                 } footer: {
-                    Text("RAR Extractor is free with no ads. A tip helps cover the developer account that keeps it on the App Store.")
+                    Text("UnboxR is free with no ads. A tip helps cover the developer account that keeps it on the App Store.")
                 }
 
                 if Store.paywallEnabled {
@@ -96,7 +96,7 @@ struct AboutView: View {
                         NavigationLink {
                             ProView()
                         } label: {
-                            Label(store.ownsPro ? "RAR Extractor Pro (unlocked)" : "RAR Extractor Pro", systemImage: "star.fill")
+                            Label(store.ownsPro ? "UnboxR Pro (unlocked)" : "UnboxR Pro", systemImage: "star.fill")
                         }
                     }
                 }
@@ -117,7 +117,7 @@ struct AboutView: View {
                 }
             }
             .task { await store.load() }
-            .alert("RAR Extractor",
+            .alert("UnboxR",
                    isPresented: Binding(get: { store.lastMessage != nil }, set: { if !$0 { store.lastMessage = nil } })) {
                 Button("OK", role: .cancel) {}
             } message: {

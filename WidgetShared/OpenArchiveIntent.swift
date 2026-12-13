@@ -6,7 +6,7 @@ import Observation
 /// (and available in Shortcuts as "Open Archive Picker").
 struct OpenArchivePickerIntent: AppIntent {
     static let title: LocalizedStringResource = "Open Archive Picker"
-    static let description = IntentDescription("Opens RAR Extractor and shows the file picker.")
+    static let description = IntentDescription("Opens UnboxR and shows the file picker.")
     static let openAppWhenRun: Bool = true
 
     @MainActor

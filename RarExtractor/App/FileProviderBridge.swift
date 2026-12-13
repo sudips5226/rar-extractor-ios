@@ -1,7 +1,7 @@
 import Foundation
 import FileProvider
 
-/// Puts archives into Files › RAR Extractor so they can be browsed like folders,
+/// Puts archives into Files › UnboxR so they can be browsed like folders,
 /// without extracting. The File Provider extension reads them from the shared App Group.
 enum FileProviderBridge {
     static let domain = NSFileProviderDomain(

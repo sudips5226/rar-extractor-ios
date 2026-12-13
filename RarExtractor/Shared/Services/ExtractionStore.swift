@@ -4,7 +4,7 @@ import Foundation
 ///
 /// Extracted folders go in the app's Documents folder, which (thanks to
 /// UIFileSharingEnabled + LSSupportsOpeningDocumentsInPlace in Info.plist)
-/// shows up in the Files app under On My iPhone › RAR Extractor.
+/// shows up in the Files app under On My iPhone › UnboxR.
 enum ExtractionStore {
     static var documents: URL {
         FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
