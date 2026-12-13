@@ -1,0 +1,78 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "7-Zip Archive" : {
+
+    },
+    "Cabinet Archive" : {
+
+    },
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "RAR Extractor"
+          }
+        }
+      }
+    },
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "RarExtractor"
+          }
+        }
+      }
+    },
+    "Comic Book (7z)" : {
+
+    },
+    "Comic Book (RAR)" : {
+
+    },
+    "Comic Book (ZIP)" : {
+
+    },
+    "LZH Archive" : {
+
+    },
+    "NSFaceIDUsageDescription" : {
+      "comment" : "Privacy - Face ID Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Face ID unlocks your private Vault."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription" : {
+      "comment" : "Privacy - Photo Library Additions Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Save extracted photos and videos to your Photos library."
+          }
+        }
+      }
+    },
+    "RAR Archive" : {
+
+    },
+    "XZ Archive" : {
+
+    }
+  },
+  "version" : "1.0"
+}

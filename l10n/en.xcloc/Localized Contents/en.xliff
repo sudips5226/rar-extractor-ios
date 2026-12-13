@@ -1,0 +1,1642 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.2" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 http://docs.oasis-open.org/xliff/v1.2/os/xliff-core-1.2-strict.xsd">
+  <file original="ArchiveFileProvider/InfoPlist.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.3" build-num="17C529"/>
+    </header>
+    <body>
+      <trans-unit id="CFBundleDisplayName" xml:space="preserve">
+        <source>RAR Extractor</source>
+        <target state="new">RAR Extractor</target>
+        <note>Bundle display name</note>
+      </trans-unit>
+      <trans-unit id="CFBundleName" xml:space="preserve">
+        <source>ArchiveFileProvider</source>
+        <target state="new">ArchiveFileProvider</target>
+        <note>Bundle name</note>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="ArchiveFileProvider/Localizable.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.3" build-num="17C529"/>
+    </header>
+    <body>
+      <trans-unit id="A part of this multi-part archive is missing. Add all the parts (part1, part2…) and try again." xml:space="preserve">
+        <source>A part of this multi-part archive is missing. Add all the parts (part1, part2…) and try again.</source>
+        <target state="new">A part of this multi-part archive is missing. Add all the parts (part1, part2…) and try again.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Extraction cancelled." xml:space="preserve">
+        <source>Extraction cancelled.</source>
+        <target state="new">Extraction cancelled.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That password didn't work. Try again." xml:space="preserve">
+        <source>That password didn't work. Try again.</source>
+        <target state="new">That password didn't work. Try again.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The archive couldn't be read. %@" xml:space="preserve">
+        <source>The archive couldn't be read. %@</source>
+        <target state="new">The archive couldn't be read. %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This archive is password protected." xml:space="preserve">
+        <source>This archive is password protected.</source>
+        <target state="new">This archive is password protected.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This doesn't look like an archive this app can open." xml:space="preserve">
+        <source>This doesn't look like an archive this app can open.</source>
+        <target state="new">This doesn't look like an archive this app can open.</target>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="ArchiveThumbnail/InfoPlist.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.3" build-num="17C529"/>
+    </header>
+    <body>
+      <trans-unit id="CFBundleDisplayName" xml:space="preserve">
+        <source>Comic Covers</source>
+        <target state="new">Comic Covers</target>
+        <note>Bundle display name</note>
+      </trans-unit>
+      <trans-unit id="CFBundleName" xml:space="preserve">
+        <source>ArchiveThumbnail</source>
+        <target state="new">ArchiveThumbnail</target>
+        <note>Bundle name</note>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="Localization/InfoPlist.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.3" build-num="17C529"/>
+    </header>
+    <body>
+      <trans-unit id="CFBundleDisplayName" xml:space="preserve">
+        <source>Extract</source>
+        <target state="new">Extract</target>
+        <note>Bundle display name</note>
+      </trans-unit>
+      <trans-unit id="CFBundleName" xml:space="preserve">
+        <source>ExtractAction</source>
+        <target state="new">ExtractAction</target>
+        <note>Bundle name</note>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="Localization/Localizable.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.3" build-num="17C529"/>
+    </header>
+    <body>
+      <trans-unit id="" xml:space="preserve">
+        <source/>
+        <target state="new"/>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ · %lld files · %@" xml:space="preserve">
+        <source>%@ · %lld files · %@</source>
+        <target state="new">%@ · %lld files · %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld" xml:space="preserve">
+        <source>%lld</source>
+        <target state="new">%lld</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld / %lld" xml:space="preserve">
+        <source>%1$lld / %2$lld</source>
+        <target state="new">%1$lld / %2$lld</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld files" xml:space="preserve">
+        <source>%lld files</source>
+        <target state="new">%lld files</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld matches" xml:space="preserve">
+        <source>%lld matches</source>
+        <target state="new">%lld matches</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld of %lld extracted" xml:space="preserve">
+        <source>%lld of %lld extracted</source>
+        <target state="new">%lld of %lld extracted</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld parts · waiting" xml:space="preserve">
+        <source>%lld parts · waiting</source>
+        <target state="new">%lld parts · waiting</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="7z (smaller)" xml:space="preserve">
+        <source>7z (smaller)</source>
+        <target state="new">7z (smaller)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A part of this multi-part archive is missing. Add all the parts (part1, part2…) and try again." xml:space="preserve">
+        <source>A part of this multi-part archive is missing. Add all the parts (part1, part2…) and try again.</source>
+        <target state="new">A part of this multi-part archive is missing. Add all the parts (part1, part2…) and try again.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="About" xml:space="preserve">
+        <source>About</source>
+        <target state="new">About</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="About &amp; Support the App" xml:space="preserve">
+        <source>About &amp; Support the App</source>
+        <target state="new">About &amp; Support the App</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add Archives…" xml:space="preserve">
+        <source>Add Archives…</source>
+        <target state="new">Add Archives…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add Missing Parts…" xml:space="preserve">
+        <source>Add Missing Parts…</source>
+        <target state="new">Add Missing Parts…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add Parts…" xml:space="preserve">
+        <source>Add Parts…</source>
+        <target state="new">Add Parts…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add the other parts (e.g. part1, part2…) to extract everything." xml:space="preserve">
+        <source>Add the other parts (e.g. part1, part2…) to extract everything.</source>
+        <target state="new">Add the other parts (e.g. part1, part2…) to extract everything.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add to Comics Library" xml:space="preserve">
+        <source>Add to Comics Library</source>
+        <target state="new">Add to Comics Library</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Added “%@” to Comics." xml:space="preserve">
+        <source>Added “%@” to Comics.</source>
+        <target state="new">Added “%@” to Comics.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="After extracting" xml:space="preserve">
+        <source>After extracting</source>
+        <target state="new">After extracting</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Also Unpack Archives Inside" xml:space="preserve">
+        <source>Also Unpack Archives Inside</source>
+        <target state="new">Also Unpack Archives Inside</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Also unpack archives inside" xml:space="preserve">
+        <source>Also unpack archives inside</source>
+        <target state="new">Also unpack archives inside</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Archive" xml:space="preserve">
+        <source>Archive</source>
+        <target state="new">Archive</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Archives (%lld)" xml:space="preserve">
+        <source>Archives (%lld)</source>
+        <target state="new">Archives (%lld)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Ask every time" xml:space="preserve">
+        <source>Ask every time</source>
+        <target state="new">Ask every time</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Back to Archive" xml:space="preserve">
+        <source>Back to Archive</source>
+        <target state="new">Back to Archive</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Back to Files" xml:space="preserve">
+        <source>Back to Files</source>
+        <target state="new">Back to Files</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Batch Extract" xml:space="preserve">
+        <source>Batch Extract</source>
+        <target state="new">Batch Extract</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Batch Extract…" xml:space="preserve">
+        <source>Batch Extract…</source>
+        <target state="new">Batch Extract…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Batch extract" xml:space="preserve">
+        <source>Batch extract</source>
+        <target state="new">Batch extract</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Bigger Text" xml:space="preserve">
+        <source>Bigger Text</source>
+        <target state="new">Bigger Text</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Browse Archives in Files" xml:space="preserve">
+        <source>Browse Archives in Files</source>
+        <target state="new">Browse Archives in Files</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Browse archives in the Files app" xml:space="preserve">
+        <source>Browse archives in the Files app</source>
+        <target state="new">Browse archives in the Files app</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Browsing archives in the Files app needs an App Group, which this sideloaded copy doesn't have. It works in App Store and TestFlight builds." xml:space="preserve">
+        <source>Browsing archives in the Files app needs an App Group, which this sideloaded copy doesn't have. It works in App Store and TestFlight builds.</source>
+        <target state="new">Browsing archives in the Files app needs an App Group, which this sideloaded copy doesn't have. It works in App Store and TestFlight builds.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cancel" xml:space="preserve">
+        <source>Cancel</source>
+        <target state="new">Cancel</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Choose Folder…" xml:space="preserve">
+        <source>Choose Folder…</source>
+        <target state="new">Choose Folder…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Choose Open Archive, or drop a file on the sidebar." xml:space="preserve">
+        <source>Choose Open Archive, or drop a file on the sidebar.</source>
+        <target state="new">Choose Open Archive, or drop a file on the sidebar.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Clear" xml:space="preserve">
+        <source>Clear</source>
+        <target state="new">Clear</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Clear Done" xml:space="preserve">
+        <source>Clear Done</source>
+        <target state="new">Clear Done</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Close" xml:space="preserve">
+        <source>Close</source>
+        <target state="new">Close</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Comic library, spreads &amp; manga mode" xml:space="preserve">
+        <source>Comic library, spreads &amp; manga mode</source>
+        <target state="new">Comic library, spreads &amp; manga mode</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Comics" xml:space="preserve">
+        <source>Comics</source>
+        <target state="new">Comics</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Compress" xml:space="preserve">
+        <source>Compress</source>
+        <target state="new">Compress</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Compress Folder to 7z" xml:space="preserve">
+        <source>Compress Folder to 7z</source>
+        <target state="new">Compress Folder to 7z</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Compress Folder to ZIP" xml:space="preserve">
+        <source>Compress Folder to ZIP</source>
+        <target state="new">Compress Folder to ZIP</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Compress files and folders to ZIP" xml:space="preserve">
+        <source>Compress files and folders to ZIP</source>
+        <target state="new">Compress files and folders to ZIP</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Compress with Password…" xml:space="preserve">
+        <source>Compress with Password…</source>
+        <target state="new">Compress with Password…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Compressing…" xml:space="preserve">
+        <source>Compressing…</source>
+        <target state="new">Compressing…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Contents" xml:space="preserve">
+        <source>Contents</source>
+        <target state="new">Contents</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Couldn't Extract" xml:space="preserve">
+        <source>Couldn't Extract</source>
+        <target state="new">Couldn't Extract</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Couldn't Open Archive" xml:space="preserve">
+        <source>Couldn't Open Archive</source>
+        <target state="new">Couldn't Open Archive</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Couldn't Open Comic" xml:space="preserve">
+        <source>Couldn't Open Comic</source>
+        <target state="new">Couldn't Open Comic</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Couldn't create the ZIP: %@" xml:space="preserve">
+        <source>Couldn't create the ZIP: %@</source>
+        <target state="new">Couldn't create the ZIP: %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Couldn't delete the original: %@" xml:space="preserve">
+        <source>Couldn't delete the original: %@</source>
+        <target state="new">Couldn't delete the original: %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Couldn't join the files: %@" xml:space="preserve">
+        <source>Couldn't join the files: %@</source>
+        <target state="new">Couldn't join the files: %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Couldn't load this page" xml:space="preserve">
+        <source>Couldn't load this page</source>
+        <target state="new">Couldn't load this page</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Create" xml:space="preserve">
+        <source>Create</source>
+        <target state="new">Create</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Creates an AES-256 encrypted ZIP. Anyone opening it will need this password." xml:space="preserve">
+        <source>Creates an AES-256 encrypted ZIP. Anyone opening it will need this password.</source>
+        <target state="new">Creates an AES-256 encrypted ZIP. Anyone opening it will need this password.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Delete" xml:space="preserve">
+        <source>Delete</source>
+        <target state="new">Delete</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Delete Original Archive" xml:space="preserve">
+        <source>Delete Original Archive</source>
+        <target state="new">Delete Original Archive</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Delete the original archive" xml:space="preserve">
+        <source>Delete the original archive</source>
+        <target state="new">Delete the original archive</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Delete the original archive?" xml:space="preserve">
+        <source>Delete the original archive?</source>
+        <target state="new">Delete the original archive?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Done" xml:space="preserve">
+        <source>Done</source>
+        <target state="new">Done</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Download" xml:space="preserve">
+        <source>Download</source>
+        <target state="new">Download</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Download from Link" xml:space="preserve">
+        <source>Download from Link</source>
+        <target state="new">Download from Link</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Download from Link…" xml:space="preserve">
+        <source>Download from Link…</source>
+        <target state="new">Download from Link…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Downloaded to Extracted Files › Downloads" xml:space="preserve">
+        <source>Downloaded to Extracted Files › Downloads</source>
+        <target state="new">Downloaded to Extracted Files › Downloads</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Downloads" xml:space="preserve">
+        <source>Downloads</source>
+        <target state="new">Downloads</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Drop files here to add them." xml:space="preserve">
+        <source>Drop files here to add them.</source>
+        <target state="new">Drop files here to add them.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Each archive gets its own folder, named after it, so nothing is ever overwritten." xml:space="preserve">
+        <source>Each archive gets its own folder, named after it, so nothing is ever overwritten.</source>
+        <target state="new">Each archive gets its own folder, named after it, so nothing is ever overwritten.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Empty Folder" xml:space="preserve">
+        <source>Empty Folder</source>
+        <target state="new">Empty Folder</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Encrypting…" xml:space="preserve">
+        <source>Encrypting…</source>
+        <target state="new">Encrypting…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Enter Password" xml:space="preserve">
+        <source>Enter Password</source>
+        <target state="new">Enter Password</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Enter the password first (extract a file to be asked for it)." xml:space="preserve">
+        <source>Enter the password first (extract a file to be asked for it).</source>
+        <target state="new">Enter the password first (extract a file to be asked for it).</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Enter the password first." xml:space="preserve">
+        <source>Enter the password first.</source>
+        <target state="new">Enter the password first.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Enter the password for “%@”." xml:space="preserve">
+        <source>Enter the password for “%@”.</source>
+        <target state="new">Enter the password for “%@”.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Even the file list is encrypted. Enter the password to see what's inside." xml:space="preserve">
+        <source>Even the file list is encrypted. Enter the password to see what's inside.</source>
+        <target state="new">Even the file list is encrypted. Enter the password to see what's inside.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Extract" xml:space="preserve">
+        <source>Extract</source>
+        <target state="new">Extract</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Extract ${archive}" xml:space="preserve">
+        <source>Extract ${archive}</source>
+        <target state="new">Extract ${archive}</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Extract %lld Selected" xml:space="preserve">
+        <source>Extract %lld Selected</source>
+        <target state="new">Extract %lld Selected</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Extract All" xml:space="preserve">
+        <source>Extract All</source>
+        <target state="new">Extract All</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Extract All saves to" xml:space="preserve">
+        <source>Extract All saves to</source>
+        <target state="new">Extract All saves to</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Extract Anyway" xml:space="preserve">
+        <source>Extract Anyway</source>
+        <target state="new">Extract Anyway</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Extract Archive" xml:space="preserve">
+        <source>Extract Archive</source>
+        <target state="new">Extract Archive</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Extract from anywhere" xml:space="preserve">
+        <source>Extract from anywhere</source>
+        <target state="new">Extract from anywhere</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Extract straight into the Files app or any folder" xml:space="preserve">
+        <source>Extract straight into the Files app or any folder</source>
+        <target state="new">Extract straight into the Files app or any folder</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Extract to Folder…" xml:space="preserve">
+        <source>Extract to Folder…</source>
+        <target state="new">Extract to Folder…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Extract to Vault" xml:space="preserve">
+        <source>Extract to Vault</source>
+        <target state="new">Extract to Vault</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Extract to “%@”" xml:space="preserve">
+        <source>Extract to “%@”</source>
+        <target state="new">Extract to “%@”</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Extract to…" xml:space="preserve">
+        <source>Extract to…</source>
+        <target state="new">Extract to…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Extracted" xml:space="preserve">
+        <source>Extracted</source>
+        <target state="new">Extracted</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Extracted Files" xml:space="preserve">
+        <source>Extracted Files</source>
+        <target state="new">Extracted Files</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Extracted files appear in Files › On My iPhone › RAR Extractor. Or pick any folder, like iCloud Drive or Downloads." xml:space="preserve">
+        <source>Extracted files appear in Files › On My iPhone › RAR Extractor. Or pick any folder, like iCloud Drive or Downloads.</source>
+        <target state="new">Extracted files appear in Files › On My iPhone › RAR Extractor. Or pick any folder, like iCloud Drive or Downloads.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Extracting…" xml:space="preserve">
+        <source>Extracting…</source>
+        <target state="new">Extracting…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Extracting… you can switch apps." xml:space="preserve">
+        <source>Extracting… you can switch apps.</source>
+        <target state="new">Extracting… you can switch apps.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Extraction cancelled." xml:space="preserve">
+        <source>Extraction cancelled.</source>
+        <target state="new">Extraction cancelled.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Extracts a RAR, ZIP, 7z or TAR file into RAR Extractor's folder in the Files app, and returns the extracted files." xml:space="preserve">
+        <source>Extracts a RAR, ZIP, 7z or TAR file into RAR Extractor's folder in the Files app, and returns the extracted files.</source>
+        <target state="new">Extracts a RAR, ZIP, 7z or TAR file into RAR Extractor's folder in the Files app, and returns the extracted files.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Face ID Vault" xml:space="preserve">
+        <source>Face ID Vault</source>
+        <target state="new">Face ID Vault</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="File" xml:space="preserve">
+        <source>File</source>
+        <target state="new">File</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Files" xml:space="preserve">
+        <source>Files</source>
+        <target state="new">Files</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Files are password protected" xml:space="preserve">
+        <source>Files are password protected</source>
+        <target state="new">Files are password protected</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Files go straight into the folder you extract to." xml:space="preserve">
+        <source>Files go straight into the folder you extract to.</source>
+        <target state="new">Files go straight into the folder you extract to.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Files in the Vault are hidden from the Files app and other apps.&#10;Unlock with %@." xml:space="preserve">
+        <source>Files in the Vault are hidden from the Files app and other apps.
+Unlock with %@.</source>
+        <target state="new">Files in the Vault are hidden from the Files app and other apps.
+Unlock with %@.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Find in file" xml:space="preserve">
+        <source>Find in file</source>
+        <target state="new">Find in file</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Folder" xml:space="preserve">
+        <source>Folder</source>
+        <target state="new">Folder</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Folder Order" xml:space="preserve">
+        <source>Folder Order</source>
+        <target state="new">Folder Order</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="For part1.rar, part2.rar… or .001, .002…, select all the parts together. They're combined automatically." xml:space="preserve">
+        <source>For part1.rar, part2.rar… or .001, .002…, select all the parts together. They're combined automatically.</source>
+        <target state="new">For part1.rar, part2.rar… or .001, .002…, select all the parts together. They're combined automatically.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Forget This Folder" xml:space="preserve">
+        <source>Forget This Folder</source>
+        <target state="new">Forget This Folder</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Format" xml:space="preserve">
+        <source>Format</source>
+        <target state="new">Format</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Free. No ads. No tracking." xml:space="preserve">
+        <source>Free. No ads. No tracking.</source>
+        <target state="new">Free. No ads. No tracking.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Get Started" xml:space="preserve">
+        <source>Get Started</source>
+        <target state="new">Get Started</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Help" xml:space="preserve">
+        <source>Help</source>
+        <target state="new">Help</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="If a file already exists" xml:space="preserve">
+        <source>If a file already exists</source>
+        <target state="new">If a file already exists</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Import" xml:space="preserve">
+        <source>Import</source>
+        <target state="new">Import</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Import Comics…" xml:space="preserve">
+        <source>Import Comics…</source>
+        <target state="new">Import Comics…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="In Files, Mail or Safari, tap Share › Extract to unpack without even opening the app." xml:space="preserve">
+        <source>In Files, Mail or Safari, tap Share › Extract to unpack without even opening the app.</source>
+        <target state="new">In Files, Mail or Safari, tap Share › Extract to unpack without even opening the app.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="In the Files App" xml:space="preserve">
+        <source>In the Files App</source>
+        <target state="new">In the Files App</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Join Split Files (.001, .002…)" xml:space="preserve">
+        <source>Join Split Files (.001, .002…)</source>
+        <target state="new">Join Split Files (.001, .002…)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Joined into “%@” in Extracted Files." xml:space="preserve">
+        <source>Joined into “%@” in Extracted Files.</source>
+        <target state="new">Joined into “%@” in Extracted Files.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Keep both" xml:space="preserve">
+        <source>Keep both</source>
+        <target state="new">Keep both</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Kind" xml:space="preserve">
+        <source>Kind</source>
+        <target state="new">Kind</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Last folder I picked" xml:space="preserve">
+        <source>Last folder I picked</source>
+        <target state="new">Last folder I picked</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Library" xml:space="preserve">
+        <source>Library</source>
+        <target state="new">Library</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Licenses" xml:space="preserve">
+        <source>Licenses</source>
+        <target state="new">Licenses</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Loading…" xml:space="preserve">
+        <source>Loading…</source>
+        <target state="new">Loading…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Lock" xml:space="preserve">
+        <source>Lock</source>
+        <target state="new">Lock</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Locked Archive" xml:space="preserve">
+        <source>Locked Archive</source>
+        <target state="new">Locked Archive</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Long-press files or folders elsewhere and choose Move to Vault." xml:space="preserve">
+        <source>Long-press files or folders elsewhere and choose Move to Vault.</source>
+        <target state="new">Long-press files or folders elsewhere and choose Move to Vault.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="More" xml:space="preserve">
+        <source>More</source>
+        <target state="new">More</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Move Out of Vault" xml:space="preserve">
+        <source>Move Out of Vault</source>
+        <target state="new">Move Out of Vault</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Move to Vault" xml:space="preserve">
+        <source>Move to Vault</source>
+        <target state="new">Move to Vault</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Multi-part RAR? Select all the parts together." xml:space="preserve">
+        <source>Multi-part RAR? Select all the parts together.</source>
+        <target state="new">Multi-part RAR? Select all the parts together.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Multi-part RARs are grouped automatically. Protected archives that need a different password are skipped." xml:space="preserve">
+        <source>Multi-part RARs are grouped automatically. Protected archives that need a different password are skipped.</source>
+        <target state="new">Multi-part RARs are grouped automatically. Protected archives that need a different password are skipped.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Multi-part archives" xml:space="preserve">
+        <source>Multi-part archives</source>
+        <target state="new">Multi-part archives</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Name" xml:space="preserve">
+        <source>Name</source>
+        <target state="new">Name</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Needs a password" xml:space="preserve">
+        <source>Needs a password</source>
+        <target state="new">Needs a password</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="New folder for each archive" xml:space="preserve">
+        <source>New folder for each archive</source>
+        <target state="new">New folder for each archive</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Next" xml:space="preserve">
+        <source>Next</source>
+        <target state="new">Next</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No Comics Yet" xml:space="preserve">
+        <source>No Comics Yet</source>
+        <target state="new">No Comics Yet</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No errors found. All %lld files are OK." xml:space="preserve">
+        <source>No errors found. All %lld files are OK.</source>
+        <target state="new">No errors found. All %lld files are OK.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No folder remembered yet. Use “Extract to…” once and it'll appear here." xml:space="preserve">
+        <source>No folder remembered yet. Use “Extract to…” once and it'll appear here.</source>
+        <target state="new">No folder remembered yet. Use “Extract to…” once and it'll appear here.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No previous purchase found." xml:space="preserve">
+        <source>No previous purchase found.</source>
+        <target state="new">No previous purchase found.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not Available in This Install" xml:space="preserve">
+        <source>Not Available in This Install</source>
+        <target state="new">Not Available in This Install</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not Enough Space" xml:space="preserve">
+        <source>Not Enough Space</source>
+        <target state="new">Not Enough Space</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Nothing extracted yet" xml:space="preserve">
+        <source>Nothing extracted yet</source>
+        <target state="new">Nothing extracted yet</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="OK" xml:space="preserve">
+        <source>OK</source>
+        <target state="new">OK</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open Archive" xml:space="preserve">
+        <source>Open Archive</source>
+        <target state="new">Open Archive</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open Archive Picker" xml:space="preserve">
+        <source>Open Archive Picker</source>
+        <target state="new">Open Archive Picker</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open RAR, ZIP, 7z and more. Free, with no ads and no tracking." xml:space="preserve">
+        <source>Open RAR, ZIP, 7z and more. Free, with no ads and no tracking.</source>
+        <target state="new">Open RAR, ZIP, 7z and more. Free, with no ads and no tracking.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open a CBR/CBZ comic and tap Add to Comics, or import some here." xml:space="preserve">
+        <source>Open a CBR/CBZ comic and tap Add to Comics, or import some here.</source>
+        <target state="new">Open a CBR/CBZ comic and tap Add to Comics, or import some here.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open an Archive" xml:space="preserve">
+        <source>Open an Archive</source>
+        <target state="new">Open an Archive</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open an archive and tap “Show in Files App”. It then appears under Files › Browse › RAR Extractor, where any app can open the files inside without extracting." xml:space="preserve">
+        <source>Open an archive and tap “Show in Files App”. It then appears under Files › Browse › RAR Extractor, where any app can open the files inside without extracting.</source>
+        <target state="new">Open an archive and tap “Show in Files App”. It then appears under Files › Browse › RAR Extractor, where any app can open the files inside without extracting.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open as Archive" xml:space="preserve">
+        <source>Open as Archive</source>
+        <target state="new">Open as Archive</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open in Files" xml:space="preserve">
+        <source>Open in Files</source>
+        <target state="new">Open in Files</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open in New Window" xml:space="preserve">
+        <source>Open in New Window</source>
+        <target state="new">Open in New Window</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open the Files App" xml:space="preserve">
+        <source>Open the Files App</source>
+        <target state="new">Open the Files App</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open the folder" xml:space="preserve">
+        <source>Open the folder</source>
+        <target state="new">Open the folder</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open-source licenses" xml:space="preserve">
+        <source>Open-source licenses</source>
+        <target state="new">Open-source licenses</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Opening…" xml:space="preserve">
+        <source>Opening…</source>
+        <target state="new">Opening…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Opens RAR Extractor and shows the file picker." xml:space="preserve">
+        <source>Opens RAR Extractor and shows the file picker.</source>
+        <target state="new">Opens RAR Extractor and shows the file picker.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Opens the file" xml:space="preserve">
+        <source>Opens the file</source>
+        <target state="new">Opens the file</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Opens the folder" xml:space="preserve">
+        <source>Opens the folder</source>
+        <target state="new">Opens the folder</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Original deleted" xml:space="preserve">
+        <source>Original deleted</source>
+        <target state="new">Original deleted</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Other Folder…" xml:space="preserve">
+        <source>Other Folder…</source>
+        <target state="new">Other Folder…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Page %lld" xml:space="preserve">
+        <source>Page %lld</source>
+        <target state="new">Page %lld</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Page %lld of %lld" xml:space="preserve">
+        <source>Page %1$lld of %2$lld</source>
+        <target state="new">Page %1$lld of %2$lld</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Parts added" xml:space="preserve">
+        <source>Parts added</source>
+        <target state="new">Parts added</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Password" xml:space="preserve">
+        <source>Password</source>
+        <target state="new">Password</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Password Required" xml:space="preserve">
+        <source>Password Required</source>
+        <target state="new">Password Required</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Password for protected archives (optional)" xml:space="preserve">
+        <source>Password for protected archives (optional)</source>
+        <target state="new">Password for protected archives (optional)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Password for the ZIP" xml:space="preserve">
+        <source>Password for the ZIP</source>
+        <target state="new">Password for the ZIP</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Password protected" xml:space="preserve">
+        <source>Password protected</source>
+        <target state="new">Password protected</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Password protected. Open it in RAR Extractor to see what's inside." xml:space="preserve">
+        <source>Password protected. Open it in RAR Extractor to see what's inside.</source>
+        <target state="new">Password protected. Open it in RAR Extractor to see what's inside.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Password-protected ZIPs (create &amp; open)" xml:space="preserve">
+        <source>Password-protected ZIPs (create &amp; open)</source>
+        <target state="new">Password-protected ZIPs (create &amp; open)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Paste a direct link to a file. It keeps downloading if you switch apps, and opens when it's done." xml:space="preserve">
+        <source>Paste a direct link to a file. It keeps downloading if you switch apps, and opens when it's done.</source>
+        <target state="new">Paste a direct link to a file. It keeps downloading if you switch apps, and opens when it's done.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pay once, yours forever. No subscription." xml:space="preserve">
+        <source>Pay once, yours forever. No subscription.</source>
+        <target state="new">Pay once, yours forever. No subscription.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pick an archive to open in RAR Extractor." xml:space="preserve">
+        <source>Pick an archive to open in RAR Extractor.</source>
+        <target state="new">Pick an archive to open in RAR Extractor.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pick files named like “movie.mkv.001”, “movie.mkv.002”…" xml:space="preserve">
+        <source>Pick files named like “movie.mkv.001”, “movie.mkv.002”…</source>
+        <target state="new">Pick files named like “movie.mkv.001”, “movie.mkv.002”…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pick where to save: iCloud Drive, Downloads, On My iPhone…" xml:space="preserve">
+        <source>Pick where to save: iCloud Drive, Downloads, On My iPhone…</source>
+        <target state="new">Pick where to save: iCloud Drive, Downloads, On My iPhone…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Preview" xml:space="preserve">
+        <source>Preview</source>
+        <target state="new">Preview</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Preview files without extracting" xml:space="preserve">
+        <source>Preview files without extracting</source>
+        <target state="new">Preview files without extracting</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pro" xml:space="preserve">
+        <source>Pro</source>
+        <target state="new">Pro</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pro features" xml:space="preserve">
+        <source>Pro features</source>
+        <target state="new">Pro features</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pro is unlocked. Thank you!" xml:space="preserve">
+        <source>Pro is unlocked. Thank you!</source>
+        <target state="new">Pro is unlocked. Thank you!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pro restored." xml:space="preserve">
+        <source>Pro restored.</source>
+        <target state="new">Pro restored.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pro unlocked. Thank you!" xml:space="preserve">
+        <source>Pro unlocked. Thank you!</source>
+        <target state="new">Pro unlocked. Thank you!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pro will be available once the app is on the App Store." xml:space="preserve">
+        <source>Pro will be available once the app is on the App Store.</source>
+        <target state="new">Pro will be available once the app is on the App Store.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Problem found: %@" xml:space="preserve">
+        <source>Problem found: %@</source>
+        <target state="new">Problem found: %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="RAR (incl. multi-part &amp; passwords), ZIP, 7z, TAR, GZ, BZ2, XZ" xml:space="preserve">
+        <source>RAR (incl. multi-part &amp; passwords), ZIP, 7z, TAR, GZ, BZ2, XZ</source>
+        <target state="new">RAR (incl. multi-part &amp; passwords), ZIP, 7z, TAR, GZ, BZ2, XZ</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="RAR Extractor" xml:space="preserve">
+        <source>RAR Extractor</source>
+        <target state="new">RAR Extractor</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="RAR Extractor Pro" xml:space="preserve">
+        <source>RAR Extractor Pro</source>
+        <target state="new">RAR Extractor Pro</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="RAR Extractor Pro (unlocked)" xml:space="preserve">
+        <source>RAR Extractor Pro (unlocked)</source>
+        <target state="new">RAR Extractor Pro (unlocked)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="RAR Extractor folder" xml:space="preserve">
+        <source>RAR Extractor folder</source>
+        <target state="new">RAR Extractor folder</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="RAR Extractor is free with no ads. A tip helps cover the developer account that keeps it on the App Store." xml:space="preserve">
+        <source>RAR Extractor is free with no ads. A tip helps cover the developer account that keeps it on the App Store.</source>
+        <target state="new">RAR Extractor is free with no ads. A tip helps cover the developer account that keeps it on the App Store.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="RAR decompression uses the unRAR source code by Alexander Roshal. It may not be used to recreate the RAR compression algorithm." xml:space="preserve">
+        <source>RAR decompression uses the unRAR source code by Alexander Roshal. It may not be used to recreate the RAR compression algorithm.</source>
+        <target state="new">RAR decompression uses the unRAR source code by Alexander Roshal. It may not be used to recreate the RAR compression algorithm.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="RAR, ZIP, 7z, TAR, GZ · comics" xml:space="preserve">
+        <source>RAR, ZIP, 7z, TAR, GZ · comics</source>
+        <target state="new">RAR, ZIP, 7z, TAR, GZ · comics</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Read CBR / CBZ comics" xml:space="preserve">
+        <source>Read CBR / CBZ comics</source>
+        <target state="new">Read CBR / CBZ comics</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Read as Comic (%lld pages)" xml:space="preserve">
+        <source>Read as Comic (%lld pages)</source>
+        <target state="new">Read as Comic (%lld pages)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Reading archive…" xml:space="preserve">
+        <source>Reading archive…</source>
+        <target state="new">Reading archive…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Reading options" xml:space="preserve">
+        <source>Reading options</source>
+        <target state="new">Reading options</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Recent" xml:space="preserve">
+        <source>Recent</source>
+        <target state="new">Recent</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Recent Extractions" xml:space="preserve">
+        <source>Recent Extractions</source>
+        <target state="new">Recent Extractions</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Remembered folder" xml:space="preserve">
+        <source>Remembered folder</source>
+        <target state="new">Remembered folder</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Remove" xml:space="preserve">
+        <source>Remove</source>
+        <target state="new">Remove</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Replace" xml:space="preserve">
+        <source>Replace</source>
+        <target state="new">Replace</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Restore Purchase" xml:space="preserve">
+        <source>Restore Purchase</source>
+        <target state="new">Restore Purchase</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Results" xml:space="preserve">
+        <source>Results</source>
+        <target state="new">Results</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Right to Left (Manga)" xml:space="preserve">
+        <source>Right to Left (Manga)</source>
+        <target state="new">Right to Left (Manga)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Save Photos &amp; Videos to Photos" xml:space="preserve">
+        <source>Save Photos &amp; Videos to Photos</source>
+        <target state="new">Save Photos &amp; Videos to Photos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Save to" xml:space="preserve">
+        <source>Save to</source>
+        <target state="new">Save to</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Save to Photos" xml:space="preserve">
+        <source>Save to Photos</source>
+        <target state="new">Save to Photos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Saved %lld of %lld to Photos." xml:space="preserve">
+        <source>Saved %lld of %lld to Photos.</source>
+        <target state="new">Saved %lld of %lld to Photos.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Saved %lld of %lld. Photos didn't accept the rest." xml:space="preserve">
+        <source>Saved %lld of %lld. Photos didn't accept the rest.</source>
+        <target state="new">Saved %lld of %lld. Photos didn't accept the rest.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Saved to Files › On My iPhone › RAR Extractor › %@" xml:space="preserve">
+        <source>Saved to Files › On My iPhone › RAR Extractor › %@</source>
+        <target state="new">Saved to Files › On My iPhone › RAR Extractor › %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Saved to your Vault › %@" xml:space="preserve">
+        <source>Saved to your Vault › %@</source>
+        <target state="new">Saved to your Vault › %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Saved to “%@”" xml:space="preserve">
+        <source>Saved to “%@”</source>
+        <target state="new">Saved to “%@”</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Saved to “%@” in the folder you picked" xml:space="preserve">
+        <source>Saved to “%@” in the folder you picked</source>
+        <target state="new">Saved to “%@” in the folder you picked</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Saving to Photos…" xml:space="preserve">
+        <source>Saving to Photos…</source>
+        <target state="new">Saving to Photos…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Search" xml:space="preserve">
+        <source>Search</source>
+        <target state="new">Search</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Search files" xml:space="preserve">
+        <source>Search files</source>
+        <target state="new">Search files</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Search this folder" xml:space="preserve">
+        <source>Search this folder</source>
+        <target state="new">Search this folder</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Select" xml:space="preserve">
+        <source>Select</source>
+        <target state="new">Select</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Send Feedback" xml:space="preserve">
+        <source>Send Feedback</source>
+        <target state="new">Send Feedback</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Set a passcode in Settings to use the Vault." xml:space="preserve">
+        <source>Set a passcode in Settings to use the Vault.</source>
+        <target state="new">Set a passcode in Settings to use the Vault.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Settings" xml:space="preserve">
+        <source>Settings</source>
+        <target state="new">Settings</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Share Folder" xml:space="preserve">
+        <source>Share Folder</source>
+        <target state="new">Share Folder</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Share sheet: Extract" xml:space="preserve">
+        <source>Share sheet: Extract</source>
+        <target state="new">Share sheet: Extract</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Shortcuts: Extract Archive" xml:space="preserve">
+        <source>Shortcuts: Extract Archive</source>
+        <target state="new">Shortcuts: Extract Archive</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Show Files" xml:space="preserve">
+        <source>Show Files</source>
+        <target state="new">Show Files</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Show Welcome Tour" xml:space="preserve">
+        <source>Show Welcome Tour</source>
+        <target state="new">Show Welcome Tour</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Show in Files App (browse without extracting)" xml:space="preserve">
+        <source>Show in Files App (browse without extracting)</source>
+        <target state="new">Show in Files App (browse without extracting)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Showing the first 2 MB. Share the file to open it elsewhere." xml:space="preserve">
+        <source>Showing the first 2 MB. Share the file to open it elsewhere.</source>
+        <target state="new">Showing the first 2 MB. Share the file to open it elsewhere.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Shown in Files › Browse › RAR Extractor. Swipe to remove one." xml:space="preserve">
+        <source>Shown in Files › Browse › RAR Extractor. Swipe to remove one.</source>
+        <target state="new">Shown in Files › Browse › RAR Extractor. Swipe to remove one.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Size" xml:space="preserve">
+        <source>Size</source>
+        <target state="new">Size</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Skip" xml:space="preserve">
+        <source>Skip</source>
+        <target state="new">Skip</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Smaller Text" xml:space="preserve">
+        <source>Smaller Text</source>
+        <target state="new">Smaller Text</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Some parts are missing. Select all parts (part1, part2…) together before tapping Share." xml:space="preserve">
+        <source>Some parts are missing. Select all parts (part1, part2…) together before tapping Share.</source>
+        <target state="new">Some parts are missing. Select all parts (part1, part2…) together before tapping Share.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Some parts of this multi-part archive are missing." xml:space="preserve">
+        <source>Some parts of this multi-part archive are missing.</source>
+        <target state="new">Some parts of this multi-part archive are missing.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Something Went Wrong" xml:space="preserve">
+        <source>Something Went Wrong</source>
+        <target state="new">Something Went Wrong</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sort" xml:space="preserve">
+        <source>Sort</source>
+        <target state="new">Sort</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sort By" xml:space="preserve">
+        <source>Sort By</source>
+        <target state="new">Sort By</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Source code on GitHub" xml:space="preserve">
+        <source>Source code on GitHub</source>
+        <target state="new">Source code on GitHub</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start" xml:space="preserve">
+        <source>Start</source>
+        <target state="new">Start</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Stop" xml:space="preserve">
+        <source>Stop</source>
+        <target state="new">Stop</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Support the App" xml:space="preserve">
+        <source>Support the App</source>
+        <target state="new">Support the App</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="TAR.GZ" xml:space="preserve">
+        <source>TAR.GZ</source>
+        <target state="new">TAR.GZ</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tap a file to preview it. Swipe left to extract just that file." xml:space="preserve">
+        <source>Tap a file to preview it. Swipe left to extract just that file.</source>
+        <target state="new">Tap a file to preview it. Swipe left to extract just that file.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Test Archive" xml:space="preserve">
+        <source>Test Archive</source>
+        <target state="new">Test Archive</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Testing…" xml:space="preserve">
+        <source>Testing…</source>
+        <target state="new">Testing…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Thank you for your support! ❤️" xml:space="preserve">
+        <source>Thank you for your support! ❤️</source>
+        <target state="new">Thank you for your support! ❤️</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That password didn't work. Try again." xml:space="preserve">
+        <source>That password didn't work. Try again.</source>
+        <target state="new">That password didn't work. Try again.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The archive couldn't be read. %@" xml:space="preserve">
+        <source>The archive couldn't be read. %@</source>
+        <target state="new">The archive couldn't be read. %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="There are no photos or videos here." xml:space="preserve">
+        <source>There are no photos or videos here.</source>
+        <target state="new">There are no photos or videos here.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="There are no photos or videos in this folder." xml:space="preserve">
+        <source>There are no photos or videos in this folder.</source>
+        <target state="new">There are no photos or videos in this folder.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="There are no pictures in this file." xml:space="preserve">
+        <source>There are no pictures in this file.</source>
+        <target state="new">There are no pictures in this file.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This archive is password protected." xml:space="preserve">
+        <source>This archive is password protected.</source>
+        <target state="new">This archive is password protected.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This doesn't look like an archive this app can open." xml:space="preserve">
+        <source>This doesn't look like an archive this app can open.</source>
+        <target state="new">This doesn't look like an archive this app can open.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This needs about %@, but only %@ is free. Free up space or choose another folder." xml:space="preserve">
+        <source>This needs about %1$@, but only %2$@ is free. Free up space or choose another folder.</source>
+        <target state="new">This needs about %1$@, but only %2$@ is free. Free up space or choose another folder.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tips will appear here once the app is on the App Store." xml:space="preserve">
+        <source>Tips will appear here once the app is on the App Store.</source>
+        <target state="new">Tips will appear here once the app is on the App Store.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="To “%@”" xml:space="preserve">
+        <source>To “%@”</source>
+        <target state="new">To “%@”</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Total size" xml:space="preserve">
+        <source>Total size</source>
+        <target state="new">Total size</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Two Pages in Landscape" xml:space="preserve">
+        <source>Two Pages in Landscape</source>
+        <target state="new">Two Pages in Landscape</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Unlock" xml:space="preserve">
+        <source>Unlock</source>
+        <target state="new">Unlock</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Unlock Pro for %@" xml:space="preserve">
+        <source>Unlock Pro for %@</source>
+        <target state="new">Unlock Pro for %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Vault" xml:space="preserve">
+        <source>Vault</source>
+        <target state="new">Vault</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Vault Is Empty" xml:space="preserve">
+        <source>Vault Is Empty</source>
+        <target state="new">Vault Is Empty</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Vault Locked" xml:space="preserve">
+        <source>Vault Locked</source>
+        <target state="new">Vault Locked</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Version %@" xml:space="preserve">
+        <source>Version %@</source>
+        <target state="new">Version %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="View" xml:space="preserve">
+        <source>View</source>
+        <target state="new">View</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="View all licenses" xml:space="preserve">
+        <source>View all licenses</source>
+        <target state="new">View all licenses</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Waiting" xml:space="preserve">
+        <source>Waiting</source>
+        <target state="new">Waiting</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Welcome to RAR Extractor" xml:space="preserve">
+        <source>Welcome to RAR Extractor</source>
+        <target state="new">Welcome to RAR Extractor</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="What it can do" xml:space="preserve">
+        <source>What it can do</source>
+        <target state="new">What it can do</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Where files go" xml:space="preserve">
+        <source>Where files go</source>
+        <target state="new">Where files go</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Wrap Lines" xml:space="preserve">
+        <source>Wrap Lines</source>
+        <target state="new">Wrap Lines</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You can switch apps. Extraction keeps going." xml:space="preserve">
+        <source>You can switch apps. Extraction keeps going.</source>
+        <target state="new">You can switch apps. Extraction keeps going.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your extracted files are kept. This frees up space by deleting the .%@ file you opened." xml:space="preserve">
+        <source>Your extracted files are kept. This frees up space by deleting the .%@ file you opened.</source>
+        <target state="new">Your extracted files are kept. This frees up space by deleting the .%@ file you opened.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your extracted files are kept. This frees up space by deleting the .%@ files you opened." xml:space="preserve">
+        <source>Your extracted files are kept. This frees up space by deleting the .%@ files you opened.</source>
+        <target state="new">Your extracted files are kept. This frees up space by deleting the .%@ files you opened.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your files are in the folder “%@”." xml:space="preserve">
+        <source>Your files are in the folder “%@”.</source>
+        <target state="new">Your files are in the folder “%@”.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your files, in the Files app" xml:space="preserve">
+        <source>Your files, in the Files app</source>
+        <target state="new">Your files, in the Files app</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your latest extracted archives. Tap one to open it." xml:space="preserve">
+        <source>Your latest extracted archives. Tap one to open it.</source>
+        <target state="new">Your latest extracted archives. Tap one to open it.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="ZIP" xml:space="preserve">
+        <source>ZIP</source>
+        <target state="new">ZIP</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="ZIP with Password…" xml:space="preserve">
+        <source>ZIP with Password…</source>
+        <target state="new">ZIP with Password…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="https://example.com/file.zip" xml:space="preserve">
+        <source>https://example.com/file.zip</source>
+        <target state="new">https://example.com/file.zip</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="“%@” is now in Files › Browse › RAR Extractor." xml:space="preserve">
+        <source>“%@” is now in Files › Browse › RAR Extractor.</source>
+        <target state="new">“%@” is now in Files › Browse › RAR Extractor.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="…and %lld more" xml:space="preserve">
+        <source>…and %lld more</source>
+        <target state="new">…and %lld more</target>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="Localization/Resources 1/InfoPlist.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.3" build-num="17C529"/>
+    </header>
+    <body>
+      <trans-unit id="CFBundleDisplayName" xml:space="preserve">
+        <source>Archive Preview</source>
+        <target state="new">Archive Preview</target>
+        <note>Bundle display name</note>
+      </trans-unit>
+      <trans-unit id="CFBundleName" xml:space="preserve">
+        <source>ArchivePreview</source>
+        <target state="new">ArchivePreview</target>
+        <note>Bundle name</note>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="Localization/Resources/InfoPlist.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.3" build-num="17C529"/>
+    </header>
+    <body>
+      <trans-unit id="CFBundleDisplayName" xml:space="preserve">
+        <source>RAR Extractor</source>
+        <target state="new">RAR Extractor</target>
+        <note>Bundle display name</note>
+      </trans-unit>
+      <trans-unit id="CFBundleName" xml:space="preserve">
+        <source>RarWidgets</source>
+        <target state="new">RarWidgets</target>
+        <note>Bundle name</note>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="RarExtractor/Resources/AppShortcuts.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.3" build-num="17C529"/>
+    </header>
+    <body>
+      <trans-unit id="Extract an archive with ${applicationName}" xml:space="preserve">
+        <source>
+          <mrk mtype="x-set" mid="0">Extract an archive with ${applicationName}</mrk>
+        </source>
+        <target state="new">
+          <mrk mtype="x-set" mid="0">Extract an archive with ${applicationName}</mrk>
+        </target>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="RarExtractor/Resources/InfoPlist.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.3" build-num="17C529"/>
+    </header>
+    <body>
+      <trans-unit id="7-Zip Archive" xml:space="preserve">
+        <source>7-Zip Archive</source>
+        <target state="new">7-Zip Archive</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="CFBundleDisplayName" xml:space="preserve">
+        <source>RAR Extractor</source>
+        <target state="new">RAR Extractor</target>
+        <note>Bundle display name</note>
+      </trans-unit>
+      <trans-unit id="CFBundleName" xml:space="preserve">
+        <source>RarExtractor</source>
+        <target state="new">RarExtractor</target>
+        <note>Bundle name</note>
+      </trans-unit>
+      <trans-unit id="Cabinet Archive" xml:space="preserve">
+        <source>Cabinet Archive</source>
+        <target state="new">Cabinet Archive</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Comic Book (7z)" xml:space="preserve">
+        <source>Comic Book (7z)</source>
+        <target state="new">Comic Book (7z)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Comic Book (RAR)" xml:space="preserve">
+        <source>Comic Book (RAR)</source>
+        <target state="new">Comic Book (RAR)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Comic Book (ZIP)" xml:space="preserve">
+        <source>Comic Book (ZIP)</source>
+        <target state="new">Comic Book (ZIP)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="LZH Archive" xml:space="preserve">
+        <source>LZH Archive</source>
+        <target state="new">LZH Archive</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="NSFaceIDUsageDescription" xml:space="preserve">
+        <source>Face ID unlocks your private Vault.</source>
+        <target state="new">Face ID unlocks your private Vault.</target>
+        <note>Privacy - Face ID Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSPhotoLibraryAddUsageDescription" xml:space="preserve">
+        <source>Save extracted photos and videos to your Photos library.</source>
+        <target state="new">Save extracted photos and videos to your Photos library.</target>
+        <note>Privacy - Photo Library Additions Usage Description</note>
+      </trans-unit>
+      <trans-unit id="RAR Archive" xml:space="preserve">
+        <source>RAR Archive</source>
+        <target state="new">RAR Archive</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="XZ Archive" xml:space="preserve">
+        <source>XZ Archive</source>
+        <target state="new">XZ Archive</target>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

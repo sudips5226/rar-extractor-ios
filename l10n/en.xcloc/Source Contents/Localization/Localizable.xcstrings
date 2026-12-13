@@ -1,0 +1,882 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+
+    },
+    "…and %lld more" : {
+
+    },
+    "“%@” is now in Files › Browse › RAR Extractor." : {
+
+    },
+    "%@ · %lld files · %@" : {
+
+    },
+    "%lld" : {
+
+    },
+    "%lld / %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld / %2$lld"
+          }
+        }
+      }
+    },
+    "%lld files" : {
+
+    },
+    "%lld matches" : {
+
+    },
+    "%lld of %lld extracted" : {
+
+    },
+    "%lld parts · waiting" : {
+
+    },
+    "7z (smaller)" : {
+
+    },
+    "A part of this multi-part archive is missing. Add all the parts (part1, part2…) and try again." : {
+
+    },
+    "About" : {
+
+    },
+    "About & Support the App" : {
+
+    },
+    "Add Archives…" : {
+
+    },
+    "Add Missing Parts…" : {
+
+    },
+    "Add Parts…" : {
+
+    },
+    "Add the other parts (e.g. part1, part2…) to extract everything." : {
+
+    },
+    "Add to Comics Library" : {
+
+    },
+    "Added “%@” to Comics." : {
+
+    },
+    "After extracting" : {
+
+    },
+    "Also unpack archives inside" : {
+
+    },
+    "Also Unpack Archives Inside" : {
+
+    },
+    "Archive" : {
+
+    },
+    "Archives (%lld)" : {
+
+    },
+    "Ask every time" : {
+
+    },
+    "Back to Archive" : {
+
+    },
+    "Back to Files" : {
+
+    },
+    "Batch extract" : {
+
+    },
+    "Batch Extract" : {
+
+    },
+    "Batch Extract…" : {
+
+    },
+    "Bigger Text" : {
+
+    },
+    "Browse Archives in Files" : {
+
+    },
+    "Browse archives in the Files app" : {
+
+    },
+    "Browsing archives in the Files app needs an App Group, which this sideloaded copy doesn't have. It works in App Store and TestFlight builds." : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Choose Folder…" : {
+
+    },
+    "Choose Open Archive, or drop a file on the sidebar." : {
+
+    },
+    "Clear" : {
+
+    },
+    "Clear Done" : {
+
+    },
+    "Close" : {
+
+    },
+    "Comic library, spreads & manga mode" : {
+
+    },
+    "Comics" : {
+
+    },
+    "Compress" : {
+
+    },
+    "Compress files and folders to ZIP" : {
+
+    },
+    "Compress Folder to 7z" : {
+
+    },
+    "Compress Folder to ZIP" : {
+
+    },
+    "Compress with Password…" : {
+
+    },
+    "Compressing…" : {
+
+    },
+    "Contents" : {
+
+    },
+    "Couldn't create the ZIP: %@" : {
+
+    },
+    "Couldn't delete the original: %@" : {
+
+    },
+    "Couldn't Extract" : {
+
+    },
+    "Couldn't join the files: %@" : {
+
+    },
+    "Couldn't load this page" : {
+
+    },
+    "Couldn't Open Archive" : {
+
+    },
+    "Couldn't Open Comic" : {
+
+    },
+    "Create" : {
+
+    },
+    "Creates an AES-256 encrypted ZIP. Anyone opening it will need this password." : {
+
+    },
+    "Delete" : {
+
+    },
+    "Delete Original Archive" : {
+
+    },
+    "Delete the original archive" : {
+
+    },
+    "Delete the original archive?" : {
+
+    },
+    "Done" : {
+
+    },
+    "Download" : {
+
+    },
+    "Download from Link" : {
+
+    },
+    "Download from Link…" : {
+
+    },
+    "Downloaded to Extracted Files › Downloads" : {
+
+    },
+    "Downloads" : {
+
+    },
+    "Drop files here to add them." : {
+
+    },
+    "Each archive gets its own folder, named after it, so nothing is ever overwritten." : {
+
+    },
+    "Empty Folder" : {
+
+    },
+    "Encrypting…" : {
+
+    },
+    "Enter Password" : {
+
+    },
+    "Enter the password first (extract a file to be asked for it)." : {
+
+    },
+    "Enter the password first." : {
+
+    },
+    "Enter the password for “%@”." : {
+
+    },
+    "Even the file list is encrypted. Enter the password to see what's inside." : {
+
+    },
+    "Extract" : {
+
+    },
+    "Extract %lld Selected" : {
+
+    },
+    "Extract ${archive}" : {
+
+    },
+    "Extract All" : {
+
+    },
+    "Extract All saves to" : {
+
+    },
+    "Extract Anyway" : {
+
+    },
+    "Extract Archive" : {
+
+    },
+    "Extract from anywhere" : {
+
+    },
+    "Extract straight into the Files app or any folder" : {
+
+    },
+    "Extract to “%@”" : {
+
+    },
+    "Extract to Folder…" : {
+
+    },
+    "Extract to Vault" : {
+
+    },
+    "Extract to…" : {
+
+    },
+    "Extracted" : {
+
+    },
+    "Extracted Files" : {
+
+    },
+    "Extracted files appear in Files › On My iPhone › RAR Extractor. Or pick any folder, like iCloud Drive or Downloads." : {
+
+    },
+    "Extracting…" : {
+
+    },
+    "Extracting… you can switch apps." : {
+
+    },
+    "Extraction cancelled." : {
+
+    },
+    "Extracts a RAR, ZIP, 7z or TAR file into RAR Extractor's folder in the Files app, and returns the extracted files." : {
+
+    },
+    "Face ID Vault" : {
+
+    },
+    "File" : {
+
+    },
+    "Files" : {
+
+    },
+    "Files are password protected" : {
+
+    },
+    "Files go straight into the folder you extract to." : {
+
+    },
+    "Files in the Vault are hidden from the Files app and other apps.\nUnlock with %@." : {
+
+    },
+    "Find in file" : {
+
+    },
+    "Folder" : {
+
+    },
+    "Folder Order" : {
+      "extractionState" : "stale"
+    },
+    "For part1.rar, part2.rar… or .001, .002…, select all the parts together. They're combined automatically." : {
+
+    },
+    "Forget This Folder" : {
+
+    },
+    "Format" : {
+
+    },
+    "Free. No ads. No tracking." : {
+
+    },
+    "Get Started" : {
+
+    },
+    "Help" : {
+
+    },
+    "https://example.com/file.zip" : {
+
+    },
+    "If a file already exists" : {
+
+    },
+    "Import" : {
+
+    },
+    "Import Comics…" : {
+
+    },
+    "In Files, Mail or Safari, tap Share › Extract to unpack without even opening the app." : {
+
+    },
+    "In the Files App" : {
+
+    },
+    "Join Split Files (.001, .002…)" : {
+
+    },
+    "Joined into “%@” in Extracted Files." : {
+
+    },
+    "Keep both" : {
+
+    },
+    "Kind" : {
+      "extractionState" : "stale"
+    },
+    "Last folder I picked" : {
+
+    },
+    "Library" : {
+
+    },
+    "Licenses" : {
+
+    },
+    "Loading…" : {
+
+    },
+    "Lock" : {
+
+    },
+    "Locked Archive" : {
+
+    },
+    "Long-press files or folders elsewhere and choose Move to Vault." : {
+
+    },
+    "More" : {
+
+    },
+    "Move Out of Vault" : {
+
+    },
+    "Move to Vault" : {
+
+    },
+    "Multi-part archives" : {
+
+    },
+    "Multi-part RAR? Select all the parts together." : {
+
+    },
+    "Multi-part RARs are grouped automatically. Protected archives that need a different password are skipped." : {
+
+    },
+    "Name" : {
+      "extractionState" : "stale"
+    },
+    "Needs a password" : {
+
+    },
+    "New folder for each archive" : {
+
+    },
+    "Next" : {
+
+    },
+    "No Comics Yet" : {
+
+    },
+    "No errors found. All %lld files are OK." : {
+
+    },
+    "No folder remembered yet. Use “Extract to…” once and it'll appear here." : {
+
+    },
+    "No previous purchase found." : {
+
+    },
+    "Not Available in This Install" : {
+
+    },
+    "Not Enough Space" : {
+
+    },
+    "Nothing extracted yet" : {
+
+    },
+    "OK" : {
+
+    },
+    "Open a CBR/CBZ comic and tap Add to Comics, or import some here." : {
+
+    },
+    "Open an Archive" : {
+
+    },
+    "Open an archive and tap “Show in Files App”. It then appears under Files › Browse › RAR Extractor, where any app can open the files inside without extracting." : {
+
+    },
+    "Open Archive" : {
+
+    },
+    "Open Archive Picker" : {
+
+    },
+    "Open as Archive" : {
+
+    },
+    "Open in Files" : {
+
+    },
+    "Open in New Window" : {
+
+    },
+    "Open RAR, ZIP, 7z and more. Free, with no ads and no tracking." : {
+
+    },
+    "Open the Files App" : {
+
+    },
+    "Open the folder" : {
+
+    },
+    "Open-source licenses" : {
+
+    },
+    "Opening…" : {
+
+    },
+    "Opens RAR Extractor and shows the file picker." : {
+
+    },
+    "Opens the file" : {
+
+    },
+    "Opens the folder" : {
+
+    },
+    "Original deleted" : {
+
+    },
+    "Other Folder…" : {
+
+    },
+    "Page %lld" : {
+
+    },
+    "Page %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Page %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Parts added" : {
+
+    },
+    "Password" : {
+
+    },
+    "Password for protected archives (optional)" : {
+
+    },
+    "Password for the ZIP" : {
+
+    },
+    "Password protected" : {
+
+    },
+    "Password protected. Open it in RAR Extractor to see what's inside." : {
+
+    },
+    "Password Required" : {
+
+    },
+    "Password-protected ZIPs (create & open)" : {
+
+    },
+    "Paste a direct link to a file. It keeps downloading if you switch apps, and opens when it's done." : {
+
+    },
+    "Pay once, yours forever. No subscription." : {
+
+    },
+    "Pick an archive to open in RAR Extractor." : {
+
+    },
+    "Pick files named like “movie.mkv.001”, “movie.mkv.002”…" : {
+
+    },
+    "Pick where to save: iCloud Drive, Downloads, On My iPhone…" : {
+
+    },
+    "Preview" : {
+
+    },
+    "Preview files without extracting" : {
+
+    },
+    "Pro" : {
+
+    },
+    "Pro features" : {
+
+    },
+    "Pro is unlocked. Thank you!" : {
+
+    },
+    "Pro restored." : {
+
+    },
+    "Pro unlocked. Thank you!" : {
+
+    },
+    "Pro will be available once the app is on the App Store." : {
+
+    },
+    "Problem found: %@" : {
+
+    },
+    "RAR (incl. multi-part & passwords), ZIP, 7z, TAR, GZ, BZ2, XZ" : {
+
+    },
+    "RAR decompression uses the unRAR source code by Alexander Roshal. It may not be used to recreate the RAR compression algorithm." : {
+
+    },
+    "RAR Extractor" : {
+
+    },
+    "RAR Extractor folder" : {
+
+    },
+    "RAR Extractor is free with no ads. A tip helps cover the developer account that keeps it on the App Store." : {
+
+    },
+    "RAR Extractor Pro" : {
+
+    },
+    "RAR Extractor Pro (unlocked)" : {
+
+    },
+    "RAR, ZIP, 7z, TAR, GZ · comics" : {
+
+    },
+    "Read as Comic (%lld pages)" : {
+
+    },
+    "Read CBR / CBZ comics" : {
+
+    },
+    "Reading archive…" : {
+
+    },
+    "Reading options" : {
+
+    },
+    "Recent" : {
+
+    },
+    "Recent Extractions" : {
+
+    },
+    "Remembered folder" : {
+
+    },
+    "Remove" : {
+
+    },
+    "Replace" : {
+
+    },
+    "Restore Purchase" : {
+
+    },
+    "Results" : {
+
+    },
+    "Right to Left (Manga)" : {
+
+    },
+    "Save Photos & Videos to Photos" : {
+
+    },
+    "Save to" : {
+
+    },
+    "Save to Photos" : {
+
+    },
+    "Saved %lld of %lld to Photos." : {
+
+    },
+    "Saved %lld of %lld. Photos didn't accept the rest." : {
+
+    },
+    "Saved to “%@”" : {
+
+    },
+    "Saved to “%@” in the folder you picked" : {
+
+    },
+    "Saved to Files › On My iPhone › RAR Extractor › %@" : {
+
+    },
+    "Saved to your Vault › %@" : {
+
+    },
+    "Saving to Photos…" : {
+
+    },
+    "Search" : {
+
+    },
+    "Search files" : {
+
+    },
+    "Search this folder" : {
+
+    },
+    "Select" : {
+
+    },
+    "Send Feedback" : {
+
+    },
+    "Set a passcode in Settings to use the Vault." : {
+
+    },
+    "Settings" : {
+
+    },
+    "Share Folder" : {
+
+    },
+    "Share sheet: Extract" : {
+
+    },
+    "Shortcuts: Extract Archive" : {
+
+    },
+    "Show Files" : {
+
+    },
+    "Show in Files App (browse without extracting)" : {
+
+    },
+    "Show Welcome Tour" : {
+
+    },
+    "Showing the first 2 MB. Share the file to open it elsewhere." : {
+
+    },
+    "Shown in Files › Browse › RAR Extractor. Swipe to remove one." : {
+
+    },
+    "Size" : {
+      "extractionState" : "stale"
+    },
+    "Skip" : {
+
+    },
+    "Smaller Text" : {
+
+    },
+    "Some parts are missing. Select all parts (part1, part2…) together before tapping Share." : {
+
+    },
+    "Some parts of this multi-part archive are missing." : {
+
+    },
+    "Something Went Wrong" : {
+
+    },
+    "Sort" : {
+
+    },
+    "Sort By" : {
+
+    },
+    "Source code on GitHub" : {
+
+    },
+    "Start" : {
+
+    },
+    "Stop" : {
+
+    },
+    "Support the App" : {
+
+    },
+    "Tap a file to preview it. Swipe left to extract just that file." : {
+
+    },
+    "TAR.GZ" : {
+
+    },
+    "Test Archive" : {
+
+    },
+    "Testing…" : {
+
+    },
+    "Thank you for your support! ❤️" : {
+
+    },
+    "That password didn't work. Try again." : {
+
+    },
+    "The archive couldn't be read. %@" : {
+
+    },
+    "There are no photos or videos here." : {
+
+    },
+    "There are no photos or videos in this folder." : {
+
+    },
+    "There are no pictures in this file." : {
+
+    },
+    "This archive is password protected." : {
+
+    },
+    "This doesn't look like an archive this app can open." : {
+
+    },
+    "This needs about %@, but only %@ is free. Free up space or choose another folder." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "This needs about %1$@, but only %2$@ is free. Free up space or choose another folder."
+          }
+        }
+      }
+    },
+    "Tips will appear here once the app is on the App Store." : {
+
+    },
+    "To “%@”" : {
+
+    },
+    "Total size" : {
+
+    },
+    "Two Pages in Landscape" : {
+
+    },
+    "Unlock" : {
+
+    },
+    "Unlock Pro for %@" : {
+
+    },
+    "Vault" : {
+
+    },
+    "Vault Is Empty" : {
+
+    },
+    "Vault Locked" : {
+
+    },
+    "Version %@" : {
+
+    },
+    "View" : {
+
+    },
+    "View all licenses" : {
+
+    },
+    "Waiting" : {
+
+    },
+    "Welcome to RAR Extractor" : {
+
+    },
+    "What it can do" : {
+
+    },
+    "Where files go" : {
+
+    },
+    "Wrap Lines" : {
+
+    },
+    "You can switch apps. Extraction keeps going." : {
+
+    },
+    "Your extracted files are kept. This frees up space by deleting the .%@ file you opened." : {
+
+    },
+    "Your extracted files are kept. This frees up space by deleting the .%@ files you opened." : {
+
+    },
+    "Your files are in the folder “%@”." : {
+
+    },
+    "Your files, in the Files app" : {
+
+    },
+    "Your latest extracted archives. Tap one to open it." : {
+
+    },
+    "ZIP" : {
+
+    },
+    "ZIP with Password…" : {
+
+    }
+  },
+  "version" : "1.0"
+}
