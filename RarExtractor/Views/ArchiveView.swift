@@ -119,7 +119,7 @@ struct ArchiveView: View {
             ToolbarItemGroup(placement: .primaryAction) {
                 Menu {
                     Picker("Sort By", selection: $sort) {
-                        ForEach(SortOrder.allCases) { Text($0.rawValue).tag($0) }
+                        ForEach(SortOrder.allCases) { Text(LocalizedStringKey($0.rawValue)).tag($0) }
                     }
                 } label: {
                     Label("Sort", systemImage: "arrow.up.arrow.down")
@@ -457,7 +457,12 @@ struct ArchiveView: View {
                         .confirmationDialog("Delete the original archive?", isPresented: $confirmDelete, titleVisibility: .visible) {
                             Button("Delete", role: .destructive) { model.deleteOriginals() }
                         } message: {
-                            Text("Your extracted files are kept. This frees up space by deleting the .\(model.summary?.format.localExtension ?? "rar") file\(model.partCount > 1 ? "s" : "") you opened.")
+                            let ext = model.summary?.format.localExtension ?? "rar"
+                            if model.partCount > 1 {
+                                Text("Your extracted files are kept. This frees up space by deleting the .\(ext) files you opened.")
+                            } else {
+                                Text("Your extracted files are kept. This frees up space by deleting the .\(ext) file you opened.")
+                            }
                         }
                     } else if model.originalDeleted {
                         Label("Original deleted", systemImage: "checkmark")
