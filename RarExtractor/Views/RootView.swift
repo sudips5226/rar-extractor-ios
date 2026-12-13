@@ -132,6 +132,9 @@ struct SidebarView: View {
     @Binding var selection: SidebarItem?
     @Environment(AppRouter.self) private var router
     @State private var importer: Importer?
+    /// Which picker is showing. Kept separately because SwiftUI can clear
+    /// `importer` (on dismiss) before the picker hands back its result.
+    @State private var importerMode: Importer?
     @State private var showSettings = false
     @AppStorage(AppSettings.Key.hasSeenWelcome) private var hasSeenWelcome = false
     @State private var recent: [URL] = []
@@ -151,6 +154,7 @@ struct SidebarView: View {
         List(selection: $selection) {
             Section {
                 Button {
+                    importerMode = .open
                     importer = .open
                 } label: {
                     HStack(spacing: 14) {
@@ -173,6 +177,7 @@ struct SidebarView: View {
                 .keyboardShortcut("o", modifiers: .command)
 
                 Button {
+                    importerMode = .batch
                     importer = .batch
                 } label: {
                     Label("Batch Extract…", systemImage: "square.stack.3d.down.right")
@@ -187,6 +192,7 @@ struct SidebarView: View {
                 .keyboardShortcut("l", modifiers: [.command, .shift])
 
                 Button {
+                    importerMode = .join
                     importer = .join
                 } label: {
                     Label("Join Split Files (.001, .002…)", systemImage: "rectangle.stack.badge.plus")
@@ -232,6 +238,7 @@ struct SidebarView: View {
                 .onMove { folders.move(from: $0, to: $1) }
 
                 Button {
+                    importerMode = .addFolder
                     importer = .addFolder
                 } label: {
                     Label("Add Folder…", systemImage: "plus.circle")
@@ -240,7 +247,7 @@ struct SidebarView: View {
                 Text("Folders")
             } footer: {
                 if folders.folders.isEmpty {
-                    Text("Add a folder from Google Drive, OneDrive or iCloud Drive to browse it here and extract into it in one tap.")
+                    Text("Add a folder from iCloud Drive, On My iPhone, a USB drive or a cloud app that allows it, to browse it here and extract into it in one tap. Google Drive doesn't let apps pick its folders: open Drive files with Open Archive.")
                 }
             }
 
@@ -282,10 +289,10 @@ struct SidebarView: View {
         }
         .fileImporter(
             isPresented: Binding(get: { importer != nil }, set: { if !$0 { importer = nil } }),
-            allowedContentTypes: importer == .addFolder ? [.folder] : [.data],
-            allowsMultipleSelection: importer != .addFolder
+            allowedContentTypes: importerMode == .addFolder ? [.folder] : [.data],
+            allowsMultipleSelection: importerMode != .addFolder
         ) { result in
-            let mode = importer
+            let mode = importerMode
             importer = nil
             guard case .success(let urls) = result, !urls.isEmpty else { return }
             switch mode {
@@ -296,7 +303,10 @@ struct SidebarView: View {
                     message = String(localized: "iOS didn't allow access to “\(url.lastPathComponent)”. Try a different folder.")
                 }
                 if let added = folders.folders.last { selection = .connected(added.id) }
-            default: router.open(urls)
+            default:
+                // Never hand a folder to the archive screen.
+                let files = urls.filter { !$0.hasDirectoryPath }
+                if !files.isEmpty { router.open(files) }
             }
         }
         .alert("Rename Folder",
@@ -332,6 +342,7 @@ struct SidebarView: View {
             // Control Center › Open Archive
             if command == .openPicker {
                 commands.pending = nil
+                importerMode = .open
                 importer = .open
             }
         }

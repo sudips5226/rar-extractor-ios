@@ -13,6 +13,9 @@ struct ArchiveView: View {
     @State private var query = ""
     @State private var sort: SortOrder = .path
     @State private var importer: ImporterMode?
+    /// Which picker is showing. Kept separately because SwiftUI can clear
+    /// `importer` (on dismiss) before the picker hands back its result.
+    @State private var importerMode: ImporterMode?
     @State private var idsForFolderPicker: Set<String>?
     @State private var confirmDelete = false
     @State private var searchPresented = false
@@ -55,10 +58,10 @@ struct ArchiveView: View {
                 }
                 .fileImporter(
                     isPresented: Binding(get: { importer != nil }, set: { if !$0 { importer = nil } }),
-                    allowedContentTypes: importer == .folder ? [.folder] : [.data],
-                    allowsMultipleSelection: importer == .parts
+                    allowedContentTypes: importerMode == .folder ? [.folder] : [.data],
+                    allowsMultipleSelection: importerMode == .parts
                 ) { result in
-                    let mode = importer
+                    let mode = importerMode
                     importer = nil
                     guard case .success(let picked) = result, !picked.isEmpty else { return }
                     switch mode {
@@ -199,7 +202,7 @@ struct ArchiveView: View {
                         .buttonStyle(.borderedProminent)
                 }
                 if model.summary?.missingParts == true || model.summary?.isMultiVolume == true {
-                    Button("Add Missing Parts…") { importer = .parts }
+                    Button("Add Missing Parts…") { importerMode = .parts; importer = .parts }
                         .buttonStyle(.borderedProminent)
                 }
                 if model.summary != nil {
@@ -257,7 +260,7 @@ struct ArchiveView: View {
                         Text("Add the other parts (e.g. part1, part2…) to extract everything.")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
-                        Button("Add Parts…", systemImage: "plus.circle.fill") { importer = .parts }
+                        Button("Add Parts…", systemImage: "plus.circle.fill") { importerMode = .parts; importer = .parts }
                             .buttonStyle(.bordered)
                     }
                     .padding(.vertical, 4)
@@ -372,6 +375,7 @@ struct ArchiveView: View {
                     Button {
                         model.extractUsingDefaultLocation(ids) {
                             idsForFolderPicker = ids
+                            importerMode = .folder
                             importer = .folder
                         }
                         resetSelection()
@@ -404,6 +408,7 @@ struct ArchiveView: View {
                             Button {
                                 idsForFolderPicker = ids
                                 resetSelection()
+                                importerMode = .folder
                                 importer = .folder
                             } label: {
                                 Label(model.lastFolder == nil ? "Extract to…" : "Other Folder…", systemImage: "folder.badge.plus")
@@ -424,6 +429,7 @@ struct ArchiveView: View {
                                 Button("Choose Folder…", systemImage: "folder.badge.plus") {
                                     idsForFolderPicker = ids
                                     resetSelection()
+                                    importerMode = .folder
                                     importer = .folder
                                 }
                             } label: {

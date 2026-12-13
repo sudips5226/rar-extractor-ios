@@ -74,7 +74,7 @@ struct SettingsView: View {
                     Text("Sidebar folders")
                 } footer: {
                     Text(connected.folders.isEmpty
-                         ? "Use “Add Folder…” in the sidebar to add a Google Drive, OneDrive or iCloud Drive folder. No sign-in needed: the Google Drive or OneDrive app must be installed and signed in."
+                         ? "Use “Add Folder…” in the sidebar to add a folder from iCloud Drive, On My iPhone, a USB drive or a cloud app that allows it. Google Drive doesn't let apps pick its folders."
                          : "Swipe to remove. Removing only takes it off the sidebar; nothing is deleted.")
                 }
 

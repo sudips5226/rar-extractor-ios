@@ -210,18 +210,18 @@
         }
       }
     },
-    "Add a folder from Google Drive, OneDrive or iCloud Drive to browse it here and extract into it in one tap.": {
+    "Add a folder from iCloud Drive, On My iPhone, a USB drive or a cloud app that allows it, to browse it here and extract into it in one tap. Google Drive doesn't let apps pick its folders: open Drive files with Open Archive.": {
       "localizations": {
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Google Drive, OneDrive या iCloud Drive का कोई फ़ोल्डर जोड़ें, ताकि उसे यहीं देख सकें और एक टैप में उसमें निकाल सकें।"
+            "value": "iCloud Drive, On My iPhone, USB ड्राइव या ऐसी क्लाउड ऐप से फ़ोल्डर जोड़ें जो इसकी अनुमति देती हो, ताकि उसे यहीं देख सकें और एक टैप में उसमें निकाल सकें। Google Drive दूसरे ऐप्स को अपने फ़ोल्डर चुनने नहीं देता: Drive की फ़ाइलें “आर्काइव खोलें” से खोलें।"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Añade una carpeta de Google Drive, OneDrive o iCloud Drive para explorarla aquí y extraer en ella con un toque."
+            "value": "Añade una carpeta de iCloud Drive, En mi iPhone, una unidad USB o una app en la nube que lo permita, para explorarla aquí y extraer en ella con un toque. Google Drive no deja que las apps elijan sus carpetas: abre los archivos de Drive con Abrir archivo."
           }
         }
       }
@@ -4498,18 +4498,18 @@
         }
       }
     },
-    "Use “Add Folder…” in the sidebar to add a Google Drive, OneDrive or iCloud Drive folder. No sign-in needed: the Google Drive or OneDrive app must be installed and signed in.": {
+    "Use “Add Folder…” in the sidebar to add a folder from iCloud Drive, On My iPhone, a USB drive or a cloud app that allows it. Google Drive doesn't let apps pick its folders.": {
       "localizations": {
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Google Drive, OneDrive या iCloud Drive का फ़ोल्डर जोड़ने के लिए साइडबार में “फ़ोल्डर जोड़ें…” का इस्तेमाल करें। यहाँ साइन-इन की ज़रूरत नहीं: बस Google Drive या OneDrive ऐप इंस्टॉल और साइन-इन होना चाहिए।"
+            "value": "iCloud Drive, On My iPhone, USB ड्राइव या ऐसी क्लाउड ऐप का फ़ोल्डर जोड़ने के लिए साइडबार में “फ़ोल्डर जोड़ें…” का इस्तेमाल करें जो इसकी अनुमति देती हो। Google Drive दूसरे ऐप्स को अपने फ़ोल्डर चुनने नहीं देता।"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usa «Añadir carpeta…» en la barra lateral para añadir una carpeta de Google Drive, OneDrive o iCloud Drive. No hace falta iniciar sesión aquí: solo debe estar instalada la app de Google Drive u OneDrive con tu sesión iniciada."
+            "value": "Usa «Añadir carpeta…» en la barra lateral para añadir una carpeta de iCloud Drive, En mi iPhone, una unidad USB o una app en la nube que lo permita. Google Drive no deja que las apps elijan sus carpetas."
           }
         }
       }
