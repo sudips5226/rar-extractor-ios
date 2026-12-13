@@ -1890,6 +1890,22 @@
         }
       }
     },
+    "Google Drive or OneDrive didn't hand over “%@”. Open the Google Drive or OneDrive app once (that wakes up its Files connection), then tap Try Again. If it still fails, mark the file “Available offline” in that app first.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Drive या OneDrive ने “%@” नहीं दिया। Google Drive या OneDrive ऐप एक बार खोलें (इससे उसका Files कनेक्शन चालू हो जाता है), फिर “फिर से कोशिश करें” दबाएँ। फिर भी न चले, तो पहले उस ऐप में फ़ाइल को “ऑफ़लाइन उपलब्ध” करें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Drive u OneDrive no entregó «%@». Abre una vez la app de Google Drive u OneDrive (así se activa su conexión con Archivos) y toca Reintentar. Si sigue fallando, marca antes el archivo como «Disponible sin conexión» en esa app."
+          }
+        }
+      }
+    },
     "Help": {
       "localizations": {
         "hi": {

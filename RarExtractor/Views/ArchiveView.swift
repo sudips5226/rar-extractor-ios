@@ -194,6 +194,10 @@ struct ArchiveView: View {
             } description: {
                 Text(message)
             } actions: {
+                if model.canRetryLoad {
+                    Button("Try Again") { model.retryLoad() }
+                        .buttonStyle(.borderedProminent)
+                }
                 if model.summary?.missingParts == true || model.summary?.isMultiVolume == true {
                     Button("Add Missing Parts…") { importer = .parts }
                         .buttonStyle(.borderedProminent)

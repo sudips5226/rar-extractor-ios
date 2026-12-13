@@ -85,13 +85,35 @@ enum ExtractionStore {
     static func copyCoordinated(from url: URL, to destination: URL, download: CloudDownload? = nil) throws {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-
-        let coordinator = NSFileCoordinator()
-        if let download {
-            if download.isCancelled { throw CocoaError(.userCancelled) }
-            download.begin(url: url, coordinator: coordinator)
-        }
         defer { download?.finish() }
+
+        // Google Drive's and OneDrive's Files connection is sometimes asleep or
+        // drops mid-way ("Couldn't communicate with a helper application").
+        // Nudge it to download and try again a couple of times before giving up.
+        let waits: [TimeInterval] = [0, 2, 5]
+        var lastError: Error?
+        for (attempt, wait) in waits.enumerated() {
+            if attempt > 0 {
+                try? FileManager.default.removeItem(at: destination)
+                try? FileManager.default.startDownloadingUbiquitousItem(at: url)
+                try sleep(wait, cancelledBy: download)
+            }
+            if download?.isCancelled == true { throw CocoaError(.userCancelled) }
+            do {
+                try copyOnce(from: url, to: destination, download: download)
+                return
+            } catch {
+                if download?.isCancelled == true { throw CocoaError(.userCancelled) }
+                guard CloudReadError.isProviderHiccup(error) else { throw error }
+                lastError = error
+            }
+        }
+        throw CloudReadError.providerNotResponding(fileName: url.lastPathComponent, underlying: lastError)
+    }
+
+    private static func copyOnce(from url: URL, to destination: URL, download: CloudDownload?) throws {
+        let coordinator = NSFileCoordinator()
+        download?.begin(url: url, coordinator: coordinator)
 
         var coordinatorError: NSError?
         var copyError: Error?
@@ -102,9 +124,17 @@ enum ExtractionStore {
                 copyError = error
             }
         }
-        if download?.isCancelled == true { throw CocoaError(.userCancelled) }
         if let coordinatorError { throw coordinatorError }
         if let copyError { throw copyError }
+    }
+
+    /// Waits in small steps so Cancel still works.
+    private static func sleep(_ seconds: TimeInterval, cancelledBy download: CloudDownload?) throws {
+        let end = Date().addingTimeInterval(seconds)
+        while Date() < end {
+            if download?.isCancelled == true { throw CocoaError(.userCancelled) }
+            Thread.sleep(forTimeInterval: 0.2)
+        }
     }
 
     /// Deletes the user's original archive file(s) wherever they live.

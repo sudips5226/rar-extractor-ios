@@ -91,12 +91,23 @@ final class ArchiveViewModel {
     @ObservationIgnored private var cancelFlag = CancelFlag()
     @ObservationIgnored private var hasLoaded = false
     @ObservationIgnored private var cloudDownload: CloudDownload?
+    @ObservationIgnored private var openedURLs: [URL] = []
 
     // MARK: - Opening
+
+    /// After a failed open (Google Drive asleep, no internet…): start over.
+    func retryLoad() {
+        guard source == nil, !openedURLs.isEmpty else { return }
+        hasLoaded = false
+        load(openedURLs)
+    }
+
+    var canRetryLoad: Bool { source == nil && !openedURLs.isEmpty }
 
     func load(_ urls: [URL]) {
         guard !hasLoaded, !urls.isEmpty else { return }
         hasLoaded = true
+        openedURLs = urls
         archiveName = ArchiveFormat.baseName(of: urls[0].lastPathComponent)
         phase = .loading
 

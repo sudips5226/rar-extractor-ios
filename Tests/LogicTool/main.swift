@@ -109,5 +109,9 @@ check(gotCancel && !FileManager.default.fileExists(atPath: browse.appendingPathC
 check(ExtractionStore.isInsideApp(URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Documents/x")), "home is inside app")
 check(!ExtractionStore.isInsideApp(URL(fileURLWithPath: "/Volumes/Drive/x")), "elsewhere is outside")
 
+check(CloudReadError.isProviderHiccup(NSError(domain: NSCocoaErrorDomain, code: 4099)), "helper-app error is retried")
+check(CloudReadError.isProviderHiccup(NSError(domain: "X", code: 1, userInfo: [NSUnderlyingErrorKey: NSError(domain: NSCocoaErrorDomain, code: 4097)])), "nested helper-app error is retried")
+check(!CloudReadError.isProviderHiccup(CocoaError(.fileNoSuchFile)), "missing file is not retried")
+
 print(failures == 0 ? "All logic checks passed" : "\(failures) logic check(s) FAILED")
 exit(failures == 0 ? 0 : 1)
