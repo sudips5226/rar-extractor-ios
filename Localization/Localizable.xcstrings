@@ -82,6 +82,22 @@
         }
       }
     },
+    "%lld selected": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld चुने गए"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld seleccionados"
+          }
+        }
+      }
+    },
     "7z (smaller)": {
       "localizations": {
         "hi": {
@@ -1026,6 +1042,22 @@
         }
       }
     },
+    "Delete %lld items?": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld आइटम डिलीट करें?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar %lld elementos?"
+          }
+        }
+      }
+    },
     "Delete Original Archive": {
       "localizations": {
         "hi": {
@@ -1070,6 +1102,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "¿Eliminar el archivo original?"
+          }
+        }
+      }
+    },
+    "Deselect All": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सभी हटाएँ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anular selección"
           }
         }
       }
@@ -3842,6 +3890,22 @@
         }
       }
     },
+    "Select All": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सभी चुनें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccionar todo"
+          }
+        }
+      }
+    },
     "Send Feedback": {
       "localizations": {
         "hi": {
@@ -3886,6 +3950,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajustes"
+          }
+        }
+      }
+    },
+    "Share": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शेयर करें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartir"
           }
         }
       }
@@ -4418,6 +4498,22 @@
         }
       }
     },
+    "They'll be deleted from the cloud too.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ये क्लाउड से भी डिलीट हो जाएँगे।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "También se eliminarán de la nube."
+          }
+        }
+      }
+    },
     "This archive is password protected.": {
       "localizations": {
         "hi": {
@@ -4430,6 +4526,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Este archivo está protegido con contraseña."
+          }
+        }
+      }
+    },
+    "This can't be undone.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसे वापस नहीं किया जा सकता।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede deshacer."
           }
         }
       }

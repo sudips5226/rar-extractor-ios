@@ -20,7 +20,10 @@ struct FolderBrowserView: View {
     @State private var busyMessage: String?
     @State private var errorMessage: String?
     @State private var dropTargeted = false
-    @State private var passwordTarget: URL?
+    @State private var passwordTarget: [URL]?
+    @State private var isSelecting = false
+    @State private var selection = Set<URL>()
+    @State private var confirmDeleteSelection = false
     @State private var zipPassword = ""
     @State private var infoMessage: String?
     @State private var renameTarget: URL?
@@ -70,9 +73,15 @@ struct FolderBrowserView: View {
     }
 
     private var listWithOverlays: some View {
-        List {
+        List(selection: $selection) {
             ForEach(filtered, id: \.self) { url in
-                row(for: url)
+                Group {
+                    if isSelecting {
+                        FileRow(url: url)   // plain rows so a tap ticks instead of opening
+                    } else {
+                        row(for: url)
+                    }
+                }
                     .onDrag {
                         let provider = NSItemProvider(contentsOf: url) ?? NSItemProvider()
                         provider.suggestedName = url.lastPathComponent
@@ -81,6 +90,7 @@ struct FolderBrowserView: View {
             }
             .onDelete(perform: delete)
         }
+        .environment(\.editMode, .constant(isSelecting ? .active : .inactive))
         .overlay { stateOverlay }
         .overlay {
             if dropTargeted {
@@ -122,6 +132,53 @@ struct FolderBrowserView: View {
 
     @ToolbarContentBuilder
     private var toolbarContent: some ToolbarContent {
+            ToolbarItem(placement: .topBarTrailing) {
+                if !contents.isEmpty {
+                    Button(isSelecting ? "Done" : "Select") {
+                        withAnimation {
+                            isSelecting.toggle()
+                            selection.removeAll()
+                        }
+                    }
+                    .fontWeight(isSelecting ? .semibold : .regular)
+                }
+            }
+            if isSelecting {
+                ToolbarItemGroup(placement: .bottomBar) {
+                    Button(selection.count == filtered.count ? "Deselect All" : "Select All") {
+                        if selection.count == filtered.count {
+                            selection.removeAll()
+                        } else {
+                            selection = Set(filtered)
+                        }
+                    }
+                    Spacer()
+                    Text("\(selection.count) selected")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .monospacedDigit()
+                    Spacer()
+                    Menu {
+                        Button("ZIP", systemImage: "doc.zipper") { compress(selectedItems) }
+                        if ZipCreator.canCreate7zAndTar {
+                            Button("7z (smaller)", systemImage: "doc.zipper") { compress(selectedItems, as: .sevenZip) }
+                            Button("TAR.GZ", systemImage: "doc.zipper") { compress(selectedItems, as: .tarGz) }
+                        }
+                        Button("ZIP with Password…", systemImage: "lock.doc") { askPassword(for: selectedItems) }
+                    } label: {
+                        Label("Compress", systemImage: "doc.zipper")
+                    }
+                    .disabled(selection.isEmpty)
+                    ShareLink(items: selectedItems) {
+                        Label("Share", systemImage: "square.and.arrow.up")
+                    }
+                    .disabled(selection.isEmpty)
+                    Button("Delete", systemImage: "trash", role: .destructive) {
+                        confirmDeleteSelection = true
+                    }
+                    .disabled(selection.isEmpty)
+                }
+            }
             ToolbarItem(placement: .primaryAction) {
                 Menu {
                     Button("New Folder", systemImage: "folder.badge.plus") {
@@ -132,20 +189,34 @@ struct FolderBrowserView: View {
                         Button("Open in Files", systemImage: "folder") { openInFilesApp() }
                     }
                     ShareLink(item: folder) { Label("Share Folder", systemImage: "square.and.arrow.up") }
-                    Button("Compress Folder to ZIP", systemImage: "doc.zipper") { compress(folder) }
+                    Button("Compress Folder to ZIP", systemImage: "doc.zipper") { compress([folder]) }
                     if ZipCreator.canCreate7zAndTar {
-                        Button("Compress Folder to 7z", systemImage: "doc.zipper") { compress(folder, as: .sevenZip) }
+                        Button("Compress Folder to 7z", systemImage: "doc.zipper") { compress([folder], as: .sevenZip) }
                     }
                     Button("Save Photos & Videos to Photos", systemImage: "photo.on.rectangle") { saveToPhotos(folder) }
-                    Button("Compress with Password…", systemImage: "lock.doc") { askPassword(for: folder) }
+                    Button("Compress with Password…", systemImage: "lock.doc") { askPassword(for: [folder]) }
                 } label: {
                     Label("More", systemImage: "ellipsis.circle")
                 }
             }
     }
 
+    /// Selected items in the order they're listed.
+    private var selectedItems: [URL] {
+        filtered.filter { selection.contains($0) }
+    }
+
     private func withAlerts(_ content: some View) -> some View {
         content
+        .confirmationDialog("Delete \(selection.count) items?", isPresented: $confirmDeleteSelection, titleVisibility: .visible) {
+            Button("Delete", role: .destructive) {
+                deleteItems(selectedItems)
+                selection.removeAll()
+                isSelecting = false
+            }
+        } message: {
+            Text(isExternal ? "They'll be deleted from the cloud too." : "This can't be undone.")
+        }
         .alert("Password for the ZIP",
                isPresented: Binding(get: { passwordTarget != nil }, set: { if !$0 { passwordTarget = nil } })) {
             SecureField("Password", text: $zipPassword)
@@ -228,11 +299,11 @@ struct FolderBrowserView: View {
             }
         }
         Menu("Compress", systemImage: "doc.zipper") {
-            Button("ZIP") { compress(url) }
-            Button("ZIP with Password…") { askPassword(for: url) }
+            Button("ZIP") { compress([url]) }
+            Button("ZIP with Password…") { askPassword(for: [url]) }
             if ZipCreator.canCreate7zAndTar {
-                Button("7z (smaller)") { compress(url, as: .sevenZip) }
-                Button("TAR.GZ") { compress(url, as: .tarGz) }
+                Button("7z (smaller)") { compress([url], as: .sevenZip) }
+                Button("TAR.GZ") { compress([url], as: .tarGz) }
             }
         }
         if isVault {
@@ -379,34 +450,40 @@ struct FolderBrowserView: View {
         }
     }
 
-    private func askPassword(for url: URL) {
+    private func askPassword(for urls: [URL]) {
+        guard !urls.isEmpty else { return }
         zipPassword = ""
-        passwordTarget = url
+        passwordTarget = urls
     }
 
     enum CompressFormat { case zip, sevenZip, tarGz }
 
-    private func compress(_ url: URL, as format: CompressFormat = .zip) {
+    private func compress(_ urls: [URL], as format: CompressFormat = .zip) {
         let target: ZipCreator.Format
         switch format {
         case .zip: target = .zip
         case .sevenZip: target = .sevenZip
         case .tarGz: target = .tarGz
         }
-        runCompression(url, format: target, busy: String(localized: "Compressing…"))
+        runCompression(urls, format: target, busy: String(localized: "Compressing…"))
     }
 
-    private func compressWithPassword(_ url: URL, password: String) {
+    private func compressWithPassword(_ urls: [URL], password: String) {
         guard !password.isEmpty else { return }
-        runCompression(url, format: .encryptedZip(password: password), busy: String(localized: "Encrypting…"))
+        runCompression(urls, format: .encryptedZip(password: password), busy: String(localized: "Encrypting…"))
     }
 
-    private func runCompression(_ url: URL, format: ZipCreator.Format, busy: String) {
+    private func runCompression(_ urls: [URL], format: ZipCreator.Format, busy: String) {
+        guard let url = urls.first else { return }
         busyMessage = busy
+        if isSelecting {
+            isSelecting = false
+            selection.removeAll()
+        }
         Task {
             do {
                 let result = try await Task.detached(priority: .userInitiated) {
-                    try ZipCreator.compress(url, as: format)
+                    try ZipCreator.compress(urls, as: format)
                 }.value
                 if result.movedElsewhere {
                     let parent = result.archive.deletingLastPathComponent().standardizedFileURL

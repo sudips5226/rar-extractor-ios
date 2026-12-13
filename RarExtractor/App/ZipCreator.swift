@@ -20,7 +20,31 @@ enum ZipCreator {
         let movedElsewhere: Bool
     }
 
+    /// Several items → one archive named "Archive" (or "Archive 2"…) holding
+    /// them all. The items are cloned into a scratch folder first; on the same
+    /// disk that's instant and uses no extra space.
+    static func compress(_ items: [URL], as format: Format) throws -> Result {
+        guard let first = items.first else { throw CocoaError(.fileNoSuchFile) }
+        if items.count == 1 { return try compress(first, as: format) }
+
+        let stageRoot = FileManager.default.temporaryDirectory
+            .appendingPathComponent("stage-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: stageRoot) }
+        let stage = stageRoot.appendingPathComponent(String(localized: "Archive"), isDirectory: true)
+        try FileManager.default.createDirectory(at: stage, withIntermediateDirectories: true)
+        for item in items {
+            let target = ExtractionStore.uniqueURL(for: item.lastPathComponent, in: stage)
+            try ExtractionStore.copyCoordinated(from: item, to: target)
+        }
+        return try compress(stage, as: format, savingNextTo: first)
+    }
+
     static func compress(_ item: URL, as format: Format) throws -> Result {
+        try compress(item, as: format, savingNextTo: item)
+    }
+
+    /// Builds the archive from `item`; saves it beside `anchor` if allowed.
+    private static func compress(_ item: URL, as format: Format, savingNextTo anchor: URL) throws -> Result {
         let scratch = FileManager.default.temporaryDirectory
             .appendingPathComponent("compress-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
@@ -30,8 +54,8 @@ enum ZipCreator {
         let built = scratch.appendingPathComponent(name)
         try build(item, into: built, format: format)
 
-        var destinations = [item.deletingLastPathComponent()]
-        if item.isDirectory { destinations.append(item) }
+        var destinations = [anchor.deletingLastPathComponent()]
+        if anchor.isDirectory && anchor == item { destinations.append(anchor) }
         destinations.append(ExtractionStore.documents)
 
         var lastError: Error?
