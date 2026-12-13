@@ -72,7 +72,8 @@ final class ArchiveKitTests: XCTestCase {
         let out = work.appendingPathComponent("out.7z")
         try LibArchive.create(.sevenZip, from: source, to: out)
         assertMatchesOriginals(try readAll(out))
-        XCTAssertTrue(try LibArchive.entries(of: out).contains { $0.isDirectory && $0.path.hasSuffix("sub/empty") })
+        let folders = try LibArchive.entries(of: out).filter(\.isDirectory).map { $0.path.trimmingCharacters(in: CharacterSet(charactersIn: "/")) }
+        XCTAssertTrue(folders.contains { $0.hasSuffix("sub/empty") }, "folders: \(folders)")
         if let sevenZip { XCTAssertTrue(run(sevenZip, ["t", out.path]), "7-Zip rejected our 7z") }
     }
 
