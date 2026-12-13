@@ -113,7 +113,15 @@ jobs:
           sudo xcode-select -s "$LATEST"
 
       - name: RarKit tests
-        run: swift test --package-path Packages/RarKit 2>&1 | tail -40
+        run: |
+          set -o pipefail
+          swift test --package-path Packages/RarKit 2>&1 | tail -40
+
+      - name: ArchiveKit tests (7z, TAR, ISO, CPIO… via libarchive)
+        run: |
+          set -o pipefail
+          command -v 7zz >/dev/null || command -v 7z >/dev/null || brew install sevenzip
+          swift test --package-path Packages/ArchiveKit 2>&1 | tail -60
 
       - name: Password ZIP round-trips with 7-Zip
         run: |

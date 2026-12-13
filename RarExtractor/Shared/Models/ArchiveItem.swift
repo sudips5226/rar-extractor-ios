@@ -39,6 +39,8 @@ struct ArchiveSummary: Sendable {
     let missingParts: Bool
     /// True when file contents are encrypted and no password has been supplied yet.
     let needsPassword: Bool
+    /// Opened with the older in-memory engine because libarchive couldn't read it.
+    var usesFallbackEngine: Bool = false
 
     var files: [ArchiveItem] { items.filter { !$0.isDirectory } }
     var fileCount: Int { files.count }

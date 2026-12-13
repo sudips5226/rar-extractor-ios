@@ -87,6 +87,7 @@ struct FolderBrowserView: View {
                     }
                     ShareLink(item: folder) { Label("Share Folder", systemImage: "square.and.arrow.up") }
                     Button("Compress Folder to ZIP", systemImage: "doc.zipper") { compress(folder) }
+                    Button("Compress Folder to 7z", systemImage: "doc.zipper") { compress(folder, as: .sevenZip) }
                     Button("Save Photos & Videos to Photos", systemImage: "photo.on.rectangle") { saveToPhotos(folder) }
                     Button("Compress with Password…", systemImage: "lock.doc") { askPassword(for: folder) }
                 } label: {
@@ -159,8 +160,12 @@ struct FolderBrowserView: View {
                 saveToPhotos(url)
             }
         }
-        Button("Compress to ZIP", systemImage: "doc.zipper") { compress(url) }
-        Button("Compress with Password…", systemImage: "lock.doc") { askPassword(for: url) }
+        Menu("Compress", systemImage: "doc.zipper") {
+            Button("ZIP") { compress(url) }
+            Button("ZIP with Password…") { askPassword(for: url) }
+            Button("7z (smaller)") { compress(url, as: .sevenZip) }
+            Button("TAR.GZ") { compress(url, as: .tarGz) }
+        }
         if isVault {
             Button("Move Out of Vault", systemImage: "lock.open") { moveOutOfVault(url) }
         } else {
@@ -229,11 +234,19 @@ struct FolderBrowserView: View {
         passwordTarget = url
     }
 
-    private func compress(_ url: URL) {
+    enum CompressFormat { case zip, sevenZip, tarGz }
+
+    private func compress(_ url: URL, as format: CompressFormat = .zip) {
         busyMessage = "Compressing…"
         Task {
             do {
-                _ = try await Task.detached(priority: .userInitiated) { try ZipCreator.zip(url) }.value
+                _ = try await Task.detached(priority: .userInitiated) { () -> URL in
+                    switch format {
+                    case .zip: return try ZipCreator.zip(url)
+                    case .sevenZip: return try ZipCreator.sevenZip(url)
+                    case .tarGz: return try ZipCreator.tarGz(url)
+                    }
+                }.value
             } catch {
                 errorMessage = "Couldn't create the ZIP: \(error.localizedDescription)"
             }

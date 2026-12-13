@@ -21,6 +21,10 @@ enum CompressedEngine {
     private static var cachedURL: URL?
     private static var cachedEntries: [LoadedEntry] = []
 
+    static func canHandle(_ format: ArchiveFormat) -> Bool {
+        [.sevenZip, .tar, .tarGz, .tarBz2, .tarXz, .gzip, .bzip2, .xz].contains(format)
+    }
+
     // MARK: - Open
 
     static func open(_ source: ArchiveSource) throws -> ArchiveSummary {
@@ -37,7 +41,7 @@ enum CompressedEngine {
             case .gzip, .bzip2, .xz:
                 items = [ArchiveItem(id: source.displayName, path: PathSanitizer.folderName(from: source.displayName),
                                      size: nil, isDirectory: false, isEncrypted: false, modified: nil)]
-            case .rar, .zip:
+            default:
                 throw ArchiveError.notAnArchive
             }
         } catch let error as ArchiveError {
@@ -128,7 +132,7 @@ enum CompressedEngine {
             case .xz:
                 entries = [LoadedEntry(name: source.displayName, type: .regular,
                                        data: try XZArchive.unarchive(archive: mapped(source)), modified: nil)]
-            case .rar, .zip:
+            default:
                 throw ArchiveError.notAnArchive
             }
         } catch let error as ArchiveError {

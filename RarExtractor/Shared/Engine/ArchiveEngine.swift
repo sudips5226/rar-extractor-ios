@@ -8,7 +8,18 @@ enum ArchiveEngine {
         switch source.format {
         case .rar: return try RarEngine.open(source, password: password)
         case .zip: return try ZipEngine.open(source, password: password)
-        default: return try CompressedEngine.open(source)
+        default:
+            do {
+                return try LibArchiveEngine.open(source)
+            } catch ArchiveError.unreadable(let message) {
+                // Rare variants libarchive can't read: try the older in-memory engine.
+                guard CompressedEngine.canHandle(source.format),
+                      var summary = try? CompressedEngine.open(source) else {
+                    throw ArchiveError.unreadable(message)
+                }
+                summary.usesFallbackEngine = true
+                return summary
+            }
         }
     }
 
@@ -33,7 +44,12 @@ enum ArchiveEngine {
         switch source.format {
         case .rar: try RarEngine.extract(source, password: password, ids: ids, writer: writer)
         case .zip: try ZipEngine.extract(source, password: password, ids: ids, writer: writer)
-        default: try CompressedEngine.extract(source, ids: ids, writer: writer)
+        default:
+            if summary.usesFallbackEngine {
+                try CompressedEngine.extract(source, ids: ids, writer: writer)
+            } else {
+                try LibArchiveEngine.extract(source, ids: ids, writer: writer)
+            }
         }
         writer.finish()
     }
@@ -57,7 +73,12 @@ enum ArchiveEngine {
         switch source.format {
         case .rar: try RarEngine.extract(source, password: password, ids: nil, writer: writer)
         case .zip: try ZipEngine.extract(source, password: password, ids: nil, writer: writer)
-        default: try CompressedEngine.extract(source, ids: nil, writer: writer)
+        default:
+            if summary.usesFallbackEngine {
+                try CompressedEngine.extract(source, ids: nil, writer: writer)
+            } else {
+                try LibArchiveEngine.extract(source, ids: nil, writer: writer)
+            }
         }
         writer.finish()
     }
@@ -67,7 +88,16 @@ enum ArchiveEngine {
         switch source.format {
         case .rar: return try RarEngine.data(source, password: password, id: id)
         case .zip: return try ZipEngine.data(source, password: password, id: id)
-        default: return try CompressedEngine.data(source, id: id)
+        default:
+            do {
+                return try LibArchiveEngine.data(source, id: id)
+            } catch ArchiveError.unreadable(let message) {
+                guard CompressedEngine.canHandle(source.format),
+                      let data = try? CompressedEngine.data(source, id: id) else {
+                    throw ArchiveError.unreadable(message)
+                }
+                return data
+            }
         }
     }
 

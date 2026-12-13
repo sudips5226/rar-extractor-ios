@@ -77,7 +77,7 @@ extension UTType {
 /// File extensions the app can open.
 enum ArchiveExtensions {
     static let all: Set<String> = ["rar", "zip", "7z", "tar", "gz", "tgz", "bz2", "tbz", "tbz2", "xz", "txz",
-                                   "cbr", "cbz", "cb7", "cbt"]
+                                   "cbr", "cbz", "cb7", "cbt", "iso", "cab", "lzh", "lha", "xar", "cpio", "deb"]
 
     static func isArchive(_ url: URL) -> Bool {
         let ext = url.pathExtension.lowercased()

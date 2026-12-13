@@ -3,6 +3,7 @@ import Foundation
 /// The archive types the app understands.
 enum ArchiveFormat: String, Sendable, CaseIterable {
     case rar, zip, sevenZip, tar, tarGz, tarBz2, tarXz, gzip, bzip2, xz
+    case iso, cab, lha, xar, cpio, ar
 
     var displayName: String {
         switch self {
@@ -16,6 +17,12 @@ enum ArchiveFormat: String, Sendable, CaseIterable {
         case .gzip: return "GZIP"
         case .bzip2: return "BZIP2"
         case .xz: return "XZ"
+        case .iso: return "ISO"
+        case .cab: return "CAB"
+        case .lha: return "LZH"
+        case .xar: return "XAR"
+        case .cpio: return "CPIO"
+        case .ar: return "AR"
         }
     }
 
@@ -32,15 +39,22 @@ enum ArchiveFormat: String, Sendable, CaseIterable {
         case .gzip: return "gz"
         case .bzip2: return "bz2"
         case .xz: return "xz"
+        case .iso: return "iso"
+        case .cab: return "cab"
+        case .lha: return "lzh"
+        case .xar: return "xar"
+        case .cpio: return "cpio"
+        case .ar: return "ar"
         }
     }
 
-    /// Formats that are decompressed fully in memory (no streaming support).
-    var loadsIntoMemory: Bool {
-        switch self {
-        case .rar, .zip: return false
-        default: return true
-        }
+    /// Formats that are decompressed fully in memory. Everything streams now
+    /// (RAR via unrar, ZIP via ZIPFoundation, the rest via libarchive).
+    var loadsIntoMemory: Bool { false }
+
+    /// A single compressed file rather than a container of files.
+    var isSingleCompressedFile: Bool {
+        self == .gzip || self == .bzip2 || self == .xz
     }
 
     // MARK: - Detection
@@ -48,7 +62,7 @@ enum ArchiveFormat: String, Sendable, CaseIterable {
     /// Works out the format from the file's first bytes, falling back to its name.
     static func detect(fileAt url: URL, originalName: String) -> ArchiveFormat? {
         let name = originalName.lowercased()
-        let head = readHead(of: url, count: 512)
+        let head = readHead(of: url, count: 32_774)
 
         func starts(_ bytes: [UInt8]) -> Bool {
             head.count >= bytes.count && Array(head.prefix(bytes.count)) == bytes
@@ -68,6 +82,15 @@ enum ArchiveFormat: String, Sendable, CaseIterable {
             return name.hasSuffix(".tar.xz") || name.hasSuffix(".txz") ? .tarXz : .xz
         }
         if head.count >= 262, Array(head[257..<262]) == Array("ustar".utf8) { return .tar }
+        if starts(Array("MSCF".utf8)) { return .cab }
+        if starts(Array("xar!".utf8)) { return .xar }
+        if starts(Array("!<arch>\n".utf8)) { return .ar }
+        if starts(Array("070701".utf8)) || starts(Array("070702".utf8)) || starts(Array("070707".utf8))
+            || starts([0xC7, 0x71]) || starts([0x71, 0xC7]) { return .cpio }
+        if head.count >= 7, head[2] == 0x2D, head[3] == 0x6C, (head[4] == 0x68 || head[4] == 0x7A), head[6] == 0x2D {
+            return .lha                                                             // "-lh5-", "-lzs-"…
+        }
+        if head.count >= 32_774, Array(head[32_769..<32_774]) == Array("CD001".utf8) { return .iso }
 
         // Old-style RAR parts (.r00, .r01…) start with a continuation header that
         // still begins with "Rar!", so they're caught above. Fall back on names:
@@ -76,6 +99,12 @@ enum ArchiveFormat: String, Sendable, CaseIterable {
         case "zip", "cbz": return .zip
         case "7z", "cb7": return .sevenZip
         case "tar", "cbt": return .tar
+        case "iso": return .iso
+        case "cab": return .cab
+        case "lzh", "lha": return .lha
+        case "xar": return .xar
+        case "cpio": return .cpio
+        case "deb", "ar": return .ar
         default: return nil
         }
     }
@@ -94,7 +123,7 @@ enum ArchiveFormat: String, Sendable, CaseIterable {
         let patterns = [
             #"(?i)\.part\d+\.rar$"#, #"(?i)\.r\d{2,3}$"#,
             #"(?i)\.tar\.(gz|bz2|xz)$"#, #"(?i)\.(tgz|tbz2?|txz)$"#,
-            #"(?i)\.(rar|zip|7z|tar|gz|bz2|xz|cbr|cbz|cb7|cbt)$"#,
+            #"(?i)\.(rar|zip|7z|tar|gz|bz2|xz|cbr|cbz|cb7|cbt|iso|cab|lzh|lha|xar|cpio|deb)$"#,
         ]
         for pattern in patterns {
             if let range = name.range(of: pattern, options: .regularExpression) {

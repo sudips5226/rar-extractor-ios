@@ -34,6 +34,10 @@
 				<string>com.rarextractor.cbz</string>
 				<string>public.archive</string>
 				<string>com.rarextractor.cb7</string>
+				<string>public.iso-image</string>
+				<string>com.microsoft.cab</string>
+				<string>com.rarextractor.lzh</string>
+				<string>public.cpio-archive</string>
 			</array>
 		</dict>
 	</array>
@@ -225,6 +229,43 @@
 				<key>public.filename-extension</key>
 				<array>
 					<string>cb7</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+				<string>public.archive</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Cabinet Archive</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.microsoft.cab</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>cab</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+				<string>public.archive</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>LZH Archive</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.rarextractor.lzh</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>lzh</string>
+					<string>lha</string>
 				</array>
 			</dict>
 		</dict>
