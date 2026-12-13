@@ -292,7 +292,7 @@ final class ArchiveViewModel {
     func testArchive() {
         guard let source, let summary else { return }
         if summary.needsPassword && !hasPassword {
-            errorMessage = "Enter the password first (extract a file to be asked for it)."
+            errorMessage = String(localized: "Enter the password first (extract a file to be asked for it).")
             return
         }
         let pwd = password
@@ -312,12 +312,12 @@ final class ArchiveViewModel {
                                            isCancelled: { flag.isCancelled })
                 }.value
                 phase = .ready
-                infoMessage = "No errors found. All \(summary.fileCount) files are OK."
+                infoMessage = String(localized: "No errors found. All \(summary.fileCount) files are OK.")
             } catch ArchiveError.cancelled {
                 phase = .ready
             } catch {
                 phase = .ready
-                errorMessage = "Problem found: \(error.localizedDescription)"
+                errorMessage = String(localized: "Problem found: \(error.localizedDescription)")
             }
         }
     }
@@ -330,12 +330,12 @@ final class ArchiveViewModel {
             defer { isSavingToPhotos = false }
             let files = await Task.detached { PhotoSaver.mediaFiles(in: folder) }.value
             guard !files.isEmpty else {
-                infoMessage = "There are no photos or videos in this folder."
+                infoMessage = String(localized: "There are no photos or videos in this folder.")
                 return
             }
             do {
                 let saved = try await PhotoSaver.save(files)
-                infoMessage = "Saved \(saved) of \(files.count) to Photos."
+                infoMessage = String(localized: "Saved \(saved) of \(files.count) to Photos.")
             } catch {
                 errorMessage = error.localizedDescription
             }
@@ -448,7 +448,7 @@ final class ArchiveViewModel {
         Task {
             do {
                 let url = try await Task.detached(priority: .userInitiated) { try ComicLibrary.add(source) }.value
-                infoMessage = "Added “\(url.deletingPathExtension().lastPathComponent)” to Comics."
+                infoMessage = String(localized: "Added “\(url.deletingPathExtension().lastPathComponent)” to Comics.")
             } catch {
                 errorMessage = error.localizedDescription
             }
@@ -461,7 +461,7 @@ final class ArchiveViewModel {
         Task {
             do {
                 let name = try await Task.detached(priority: .userInitiated) { try FileProviderBridge.add(source) }.value
-                infoMessage = "“\(name)” is now in Files › Browse › RAR Extractor."
+                infoMessage = String(localized: "“\(name)” is now in Files › Browse › RAR Extractor.")
             } catch {
                 errorMessage = error.localizedDescription
             }
@@ -478,7 +478,7 @@ final class ArchiveViewModel {
                 }.value
                 originalDeleted = true
             } catch {
-                errorMessage = "Couldn't delete the original: \(error.localizedDescription)"
+                errorMessage = String(localized: "Couldn't delete the original: \(error.localizedDescription)")
             }
         }
     }

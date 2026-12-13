@@ -119,7 +119,7 @@ struct FolderBrowserView: View {
                isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text(errorMessage ?? "")
+            Text(errorMessage ?? String(localized: ""))
         }
         .onAppear(perform: reload)
         .onChange(of: router.refreshToken) { _, _ in reload() }
@@ -217,16 +217,16 @@ struct FolderBrowserView: View {
     }
 
     private func saveToPhotos(_ url: URL) {
-        busyMessage = "Saving to Photos…"
+        busyMessage = String(localized: "Saving to Photos…")
         Task {
             let files = await Task.detached { PhotoSaver.mediaFiles(in: url) }.value
             do {
                 if files.isEmpty {
-                    errorMessage = "There are no photos or videos here."
+                    errorMessage = String(localized: "There are no photos or videos here.")
                 } else {
                     let saved = try await PhotoSaver.save(files)
                     if saved < files.count {
-                        errorMessage = "Saved \(saved) of \(files.count). Photos didn't accept the rest."
+                        errorMessage = String(localized: "Saved \(saved) of \(files.count). Photos didn't accept the rest.")
                     }
                 }
             } catch {
@@ -244,7 +244,7 @@ struct FolderBrowserView: View {
     enum CompressFormat { case zip, sevenZip, tarGz }
 
     private func compress(_ url: URL, as format: CompressFormat = .zip) {
-        busyMessage = "Compressing…"
+        busyMessage = String(localized: "Compressing…")
         Task {
             do {
                 _ = try await Task.detached(priority: .userInitiated) { () -> URL in
@@ -255,7 +255,7 @@ struct FolderBrowserView: View {
                     }
                 }.value
             } catch {
-                errorMessage = "Couldn't create the ZIP: \(error.localizedDescription)"
+                errorMessage = String(localized: "Couldn't create the ZIP: \(error.localizedDescription)")
             }
             busyMessage = nil
             reload()
@@ -264,7 +264,7 @@ struct FolderBrowserView: View {
 
     private func compressWithPassword(_ url: URL, password: String) {
         guard !password.isEmpty else { return }
-        busyMessage = "Encrypting…"
+        busyMessage = String(localized: "Encrypting…")
         let base = url.isDirectory ? url.lastPathComponent : url.deletingPathExtension().lastPathComponent
         let target = ExtractionStore.uniqueURL(for: base + ".zip", in: url.deletingLastPathComponent())
         Task {
@@ -273,7 +273,7 @@ struct FolderBrowserView: View {
                     try SecureZipWriter.create(from: url, to: target, password: password)
                 }.value
             } catch {
-                errorMessage = "Couldn't create the ZIP: \(error.localizedDescription)"
+                errorMessage = String(localized: "Couldn't create the ZIP: \(error.localizedDescription)")
             }
             busyMessage = nil
             reload()

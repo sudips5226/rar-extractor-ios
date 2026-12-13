@@ -53,7 +53,7 @@ final class VaultLock {
         var error: NSError?
         guard context.canEvaluatePolicy(.deviceOwnerAuthentication, error: &error) else {
             // No passcode set on the device: nothing to protect with.
-            errorMessage = "Set a passcode in Settings to use the Vault."
+            errorMessage = String(localized: "Set a passcode in Settings to use the Vault.")
             return
         }
         do {

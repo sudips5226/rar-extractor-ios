@@ -135,7 +135,7 @@ final class ExtractActionModel {
     private func extract(into parent: URL) {
         guard let source, let summary else { return }
         if summary.needsPassword && password.isEmpty {
-            passwordError = "Enter the password first."
+            passwordError = String(localized: "Enter the password first.")
             return
         }
 

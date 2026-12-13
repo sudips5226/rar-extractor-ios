@@ -38,7 +38,7 @@ struct ArchiveView: View {
                     Button("Cancel", role: .cancel) { model.cancelPasswordPrompt() }
                     Button("Unlock") { model.submitPassword() }
                 } message: {
-                    Text(model.passwordError ?? "Enter the password for “\(model.archiveName)”.")
+                    Text(model.passwordError ?? String(localized: "Enter the password for “\(model.archiveName)”."))
                 }
                 .fileImporter(
                     isPresented: Binding(get: { importer != nil }, set: { if !$0 { importer = nil } }),
@@ -99,7 +99,7 @@ struct ArchiveView: View {
                isPresented: Binding(get: { model.errorMessage != nil }, set: { if !$0 { model.errorMessage = nil } })) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text(model.errorMessage ?? "")
+            Text(model.errorMessage ?? String(localized: ""))
         }
         .interactiveDismissDisabled(model.isExtracting)
         .task { model.load(urls) }

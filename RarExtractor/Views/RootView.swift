@@ -267,7 +267,7 @@ struct SidebarView: View {
                isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text(message ?? "")
+            Text(message ?? String(localized: ""))
         }
         .onChange(of: commands.pending, initial: true) { _, command in
             // Control Center › Open Archive
@@ -298,7 +298,7 @@ struct SidebarView: View {
     private func join(_ urls: [URL]) {
         let groups = SplitJoiner.group(urls.map { ($0, $0.lastPathComponent) })
         guard let first = groups.first else {
-            message = "Pick files named like “movie.mkv.001”, “movie.mkv.002”…"
+            message = String(localized: "Pick files named like “movie.mkv.001”, “movie.mkv.002”…")
             return
         }
         let base = first.key
@@ -318,10 +318,10 @@ struct SidebarView: View {
                 if ArchiveExtensions.isArchive(target) {
                     router.open([target])
                 } else {
-                    message = "Joined into “\(target.lastPathComponent)” in Extracted Files."
+                    message = String(localized: "Joined into “\(target.lastPathComponent)” in Extracted Files.")
                 }
             } catch {
-                message = "Couldn't join the files: \(error.localizedDescription)"
+                message = String(localized: "Couldn't join the files: \(error.localizedDescription)")
             }
         }
     }

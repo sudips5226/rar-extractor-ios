@@ -76,7 +76,7 @@ struct ComicLibraryView: View {
                isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text(errorMessage ?? "")
+            Text(errorMessage ?? String(localized: ""))
         }
         .onAppear(perform: reload)
         .onChange(of: router.refreshToken) { _, _ in reload() }
@@ -98,7 +98,7 @@ struct ComicLibraryView: View {
                 }.value
                 guard !summary.imagePages.isEmpty else {
                     source.discard()
-                    errorMessage = "There are no pictures in this file."
+                    errorMessage = String(localized: "There are no pictures in this file.")
                     return
                 }
                 reader = ReaderSession(

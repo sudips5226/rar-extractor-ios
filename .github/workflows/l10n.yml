@@ -1,0 +1,34 @@
+name: Export strings for translation
+
+# Run by hand: collects every user-facing string (XLIFF) into the "l10n-export" branch.
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use the newest stable Xcode
+        run: |
+          LATEST=$(ls -d /Applications/Xcode_*.app | grep -viE "beta|rc|release_candidate" | sort -V | tail -1)
+          sudo xcode-select -s "$LATEST"
+      - run: brew install xcodegen && xcodegen generate
+      - name: Export
+        run: |
+          xcodebuild -exportLocalizations -project RarExtractor.xcodeproj -localizationPath l10n \
+            -exportLanguage en -sdk iphoneos -skipPackagePluginValidation -skipMacroValidation \
+            CODE_SIGNING_ALLOWED=NO > export.log 2>&1 || { grep -E "error:" export.log | head -50; tail -60 export.log; exit 1; }
+          find l10n -name "*.xliff" | head
+      - name: Save to the "l10n-export" branch
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan l10n-tmp
+          git rm -rf --cached . -q
+          git add l10n
+          git commit -qm "Strings for translation"
+          git push -f origin HEAD:refs/heads/l10n-export

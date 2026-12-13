@@ -74,13 +74,13 @@ enum ArchiveError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .passwordRequired: return "This archive is password protected."
-        case .wrongPassword: return "That password didn't work. Try again."
-        case .cancelled: return "Extraction cancelled."
-        case .missingParts: return "A part of this multi-part archive is missing. Add all the parts (part1, part2…) and try again."
-        case .notAnArchive: return "This doesn't look like a RAR, ZIP, 7z or TAR archive."
+        case .passwordRequired: return String(localized: "This archive is password protected.")
+        case .wrongPassword: return String(localized: "That password didn't work. Try again.")
+        case .cancelled: return String(localized: "Extraction cancelled.")
+        case .missingParts: return String(localized: "A part of this multi-part archive is missing. Add all the parts (part1, part2…) and try again.")
+        case .notAnArchive: return String(localized: "This doesn't look like an archive this app can open.")
         case .unsupported(let detail): return detail
-        case .unreadable(let detail): return "The archive couldn't be read. \(detail)"
+        case .unreadable(let detail): return String(localized: "The archive couldn't be read. \(detail)")
         }
     }
 }
