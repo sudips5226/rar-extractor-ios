@@ -23,9 +23,17 @@ enum ZipCreator {
     /// Several items → one archive named "Archive" (or "Archive 2"…) holding
     /// them all. The items are cloned into a scratch folder first; on the same
     /// disk that's instant and uses no extra space.
-    static func compress(_ items: [URL], as format: Format) throws -> Result {
+    ///
+    /// `control` can pause or stop the work; `progress` gets the share done
+    /// (0…1) and the file being added, from the worker thread.
+    static func compress(
+        _ items: [URL],
+        as format: Format,
+        control: CompressionControl? = nil,
+        progress: @escaping @Sendable (Double, String) -> Void = { _, _ in }
+    ) throws -> Result {
         guard let first = items.first else { throw CocoaError(.fileNoSuchFile) }
-        if items.count == 1 { return try compress(first, as: format) }
+        if items.count == 1 { return try compress(first, as: format, savingNextTo: first, control: control, progress: progress) }
 
         let stageRoot = FileManager.default.temporaryDirectory
             .appendingPathComponent("stage-\(UUID().uuidString)", isDirectory: true)
@@ -33,18 +41,25 @@ enum ZipCreator {
         let stage = stageRoot.appendingPathComponent(String(localized: "Archive"), isDirectory: true)
         try FileManager.default.createDirectory(at: stage, withIntermediateDirectories: true)
         for item in items {
+            if control?.checkpoint() == true { throw ArchiveError.cancelled }
             let target = ExtractionStore.uniqueURL(for: item.lastPathComponent, in: stage)
             try ExtractionStore.copyCoordinated(from: item, to: target)
         }
-        return try compress(stage, as: format, savingNextTo: first)
+        return try compress(stage, as: format, savingNextTo: first, control: control, progress: progress)
     }
 
     static func compress(_ item: URL, as format: Format) throws -> Result {
-        try compress(item, as: format, savingNextTo: item)
+        try compress(item, as: format, savingNextTo: item, control: nil, progress: { _, _ in })
     }
 
     /// Builds the archive from `item`; saves it beside `anchor` if allowed.
-    private static func compress(_ item: URL, as format: Format, savingNextTo anchor: URL) throws -> Result {
+    private static func compress(
+        _ item: URL,
+        as format: Format,
+        savingNextTo anchor: URL,
+        control: CompressionControl?,
+        progress: @escaping @Sendable (Double, String) -> Void
+    ) throws -> Result {
         let scratch = FileManager.default.temporaryDirectory
             .appendingPathComponent("compress-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
@@ -52,7 +67,8 @@ enum ZipCreator {
 
         let name = baseName(item) + "." + fileExtension(format)
         let built = scratch.appendingPathComponent(name)
-        try build(item, into: built, format: format)
+        try build(item, into: built, format: format, control: control, progress: progress)
+        if control?.checkpoint() == true { throw ArchiveError.cancelled }
 
         var destinations = [anchor.deletingLastPathComponent()]
         if anchor.isDirectory && anchor == item { destinations.append(anchor) }
@@ -85,23 +101,59 @@ enum ZipCreator {
         #endif
     }
 
-    private static func build(_ item: URL, into target: URL, format: Format) throws {
+    private static func build(
+        _ item: URL,
+        into target: URL,
+        format: Format,
+        control: CompressionControl?,
+        progress: @escaping @Sendable (Double, String) -> Void
+    ) throws {
+        let stop: () -> Bool = { control?.checkpoint() ?? false }
         switch format {
         case .zip:
-            try FileManager().zipItem(at: item, to: target, shouldKeepParent: true, compressionMethod: .deflate)
+            // ZIPFoundation reports through a Progress object. Its updates arrive
+            // on this (worker) thread, so pausing there pauses the zipping.
+            let tracker = Progress()
+            let observation = tracker.observe(\.fractionCompleted) { tracker, _ in
+                if control?.checkpoint() == true {
+                    tracker.cancel()
+                    return
+                }
+                progress(min(tracker.fractionCompleted, 0.99), "")
+            }
+            defer { observation.invalidate() }
+            do {
+                try FileManager().zipItem(at: item, to: target, shouldKeepParent: true,
+                                          compressionMethod: .deflate, progress: tracker)
+            } catch {
+                if control?.isCancelled == true { throw ArchiveError.cancelled }
+                throw error
+            }
+            progress(1, "")
         case .encryptedZip(let password):
-            try SecureZipWriter.create(from: item, to: target, password: password)
+            try SecureZipWriter.create(from: item, to: target, password: password,
+                                       isCancelled: stop, progress: { progress($0, $1) })
         case .sevenZip:
             #if NO_LIBARCHIVE
             throw ArchiveError.unsupported(String(localized: "7z creation isn't available."))
             #else
-            try LibArchive.create(.sevenZip, from: item, to: target)
+            do {
+                try LibArchive.create(.sevenZip, from: item, to: target,
+                                      isCancelled: stop, progress: { progress($0, $1) })
+            } catch LibArchiveError.cancelled {
+                throw ArchiveError.cancelled
+            }
             #endif
         case .tarGz:
             #if NO_LIBARCHIVE
             throw ArchiveError.unsupported(String(localized: "TAR.GZ creation isn't available."))
             #else
-            try LibArchive.create(.tarGz, from: item, to: target)
+            do {
+                try LibArchive.create(.tarGz, from: item, to: target,
+                                      isCancelled: stop, progress: { progress($0, $1) })
+            } catch LibArchiveError.cancelled {
+                throw ArchiveError.cancelled
+            }
             #endif
         }
     }

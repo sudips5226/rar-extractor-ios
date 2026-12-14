@@ -2,6 +2,38 @@
   "sourceLanguage": "en",
   "version": "1.0",
   "strings": {
+    "%@ left": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ बाकी"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "quedan %@"
+          }
+        }
+      }
+    },
+    "%@ to %@. It should take %@.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ को %2$@ में। इसमें %3$@ लगने चाहिए।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ a %2$@. Debería tardar %3$@."
+          }
+        }
+      }
+    },
     "%@ · %lld files · %@": {
       "localizations": {
         "hi": {
@@ -14,6 +46,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ · %2$lld archivos · %3$@"
+          }
+        }
+      }
+    },
+    "%@. It should take %@.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@। इसमें %2$@ लगने चाहिए।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. Debería tardar %2$@."
           }
         }
       }
@@ -34,6 +82,22 @@
         }
       }
     },
+    "%lld items": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld आइटम"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld elementos"
+          }
+        }
+      }
+    },
     "%lld matches": {
       "localizations": {
         "hi": {
@@ -46,6 +110,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld coincidencias"
+          }
+        }
+      }
+    },
+    "%lld more waiting": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld और बाकी"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld más en espera"
           }
         }
       }
@@ -386,6 +466,22 @@
         }
       }
     },
+    "Archive Saved": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आर्काइव सेव हो गया"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivo guardado"
+          }
+        }
+      }
+    },
     "Archives (%lld)": {
       "localizations": {
         "hi": {
@@ -498,6 +594,22 @@
         }
       }
     },
+    "Before you start": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शुरू करने से पहले"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antes de empezar"
+          }
+        }
+      }
+    },
     "Bigger Text": {
       "localizations": {
         "hi": {
@@ -574,6 +686,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancelar"
+          }
+        }
+      }
+    },
+    "Checking size…": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साइज़ देखा जा रहा है…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobando el tamaño…"
           }
         }
       }
@@ -770,6 +898,86 @@
         }
       }
     },
+    "Compressing": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कंप्रेस करना"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compresión"
+          }
+        }
+      }
+    },
+    "Compressing %@": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ कंप्रेस हो रहा है"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprimiendo %@"
+          }
+        }
+      }
+    },
+    "Compressing keeps going when you switch to another app.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दूसरा ऐप खोलने पर भी कंप्रेस करना चलता रहता है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La compresión continúa cuando cambias a otra app."
+          }
+        }
+      }
+    },
+    "Compressing pauses if you switch apps. Change this in Settings.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दूसरा ऐप खोलने पर कंप्रेस करना रुक जाएगा। इसे सेटिंग्स में बदलें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La compresión se pausa si cambias de app. Puedes cambiarlo en Ajustes."
+          }
+        }
+      }
+    },
+    "Compressing pauses when you switch to another app and picks up again when you come back.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दूसरा ऐप खोलने पर कंप्रेस करना रुक जाता है और वापस आने पर फिर से शुरू हो जाता है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La compresión se pausa cuando cambias a otra app y continúa cuando vuelves."
+          }
+        }
+      }
+    },
     "Compressing…": {
       "localizations": {
         "hi": {
@@ -798,6 +1006,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Contenido"
+          }
+        }
+      }
+    },
+    "Couldn't Compress": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कंप्रेस नहीं हो सका"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo comprimir"
           }
         }
       }
@@ -2158,6 +2382,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Conservar ambos"
+          }
+        }
+      }
+    },
+    "Keep compressing in the background": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बैकग्राउंड में कंप्रेस करना जारी रखें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguir comprimiendo en segundo plano"
           }
         }
       }
@@ -4210,6 +4450,22 @@
         }
       }
     },
+    "Start Compressing?": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कंप्रेस करना शुरू करें?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Empezar a comprimir?"
+          }
+        }
+      }
+    },
     "Stop": {
       "localizations": {
         "hi": {
@@ -4882,6 +5138,38 @@
         }
       }
     },
+    "You can change this any time in Settings.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आप इसे कभी भी सेटिंग्स में बदल सकते हैं।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puedes cambiarlo cuando quieras en Ajustes."
+          }
+        }
+      }
+    },
+    "You can switch apps. Compressing keeps going.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आप दूसरा ऐप खोल सकते हैं। कंप्रेस करना चलता रहेगा।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puedes cambiar de app. La compresión continúa."
+          }
+        }
+      }
+    },
     "You can switch apps. Extraction keeps going.": {
       "localizations": {
         "hi": {
@@ -5010,6 +5298,86 @@
         }
       }
     },
+    "ZIP would take %@, but the file would be bigger.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP में %@ लगेंगे, लेकिन फ़ाइल बड़ी बनेगी।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP tardaría %@, pero el archivo sería más grande."
+          }
+        }
+      }
+    },
+    "about %@ hours": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लगभग %@ घंटे"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unas %@ horas"
+          }
+        }
+      }
+    },
+    "about %lld minutes": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लगभग %lld मिनट"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unos %lld minutos"
+          }
+        }
+      }
+    },
+    "about %lld seconds": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लगभग %lld सेकंड"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unos %lld segundos"
+          }
+        }
+      }
+    },
+    "about 1 minute": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लगभग 1 मिनट"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alrededor de 1 minuto"
+          }
+        }
+      }
+    },
     "iOS didn't allow access to “%@”. Try a different folder.": {
       "localizations": {
         "hi": {
@@ -5022,6 +5390,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "iOS no permitió el acceso a «%@». Prueba con otra carpeta."
+          }
+        }
+      }
+    },
+    "less than 10 seconds": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 सेकंड से कम"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "menos de 10 segundos"
+          }
+        }
+      }
+    },
+    "password ZIP": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पासवर्ड वाली ZIP"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP con contraseña"
           }
         }
       }

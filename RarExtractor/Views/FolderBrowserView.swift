@@ -34,6 +34,18 @@ struct FolderBrowserView: View {
     @State private var newFolderName = ""
     @State private var download: CloudDownload.Status?
     @State private var downloadTracker: CloudDownload?
+    @State private var pendingCompress: PendingCompress?
+    @State private var passwordEstimate: String?
+    @State private var passwordSize: CompressionEstimate.Size?
+
+    /// A compression waiting for the user to confirm, after seeing the time estimate.
+    struct PendingCompress {
+        let urls: [URL]
+        let format: ZipCreator.Format
+        let title: String
+        let size: CompressionEstimate.Size
+        let seconds: Double
+    }
 
     private var isVault: Bool { VaultStore.contains(folder) }
     /// Google Drive, OneDrive, iCloud Drive… rather than the app's own folder.
@@ -225,11 +237,24 @@ struct FolderBrowserView: View {
             SecureField("Password", text: $zipPassword)
             Button("Cancel", role: .cancel) { zipPassword = "" }
             Button("Create") {
-                if let target = passwordTarget { compressWithPassword(target, password: zipPassword) }
+                if let target = passwordTarget { compressWithPassword(target, password: zipPassword, size: passwordSize) }
                 zipPassword = ""
             }
         } message: {
             Text("Creates an AES-256 encrypted ZIP. Anyone opening it will need this password.")
+                + Text(passwordEstimate.map { "\n\n" + $0 } ?? "")
+        }
+        .alert("Start Compressing?",
+               isPresented: Binding(get: { pendingCompress != nil }, set: { if !$0 { pendingCompress = nil } })) {
+            Button("Cancel", role: .cancel) {}
+            Button("Start") {
+                if let job = pendingCompress {
+                    runCompression(job.urls, format: job.format, busy: job.title, size: job.size)
+                }
+                pendingCompress = nil
+            }
+        } message: {
+            Text(pendingCompress.map { estimateMessage($0) } ?? "")
         }
         .alert("Archive Created",
                isPresented: Binding(get: { infoMessage != nil }, set: { if !$0 { infoMessage = nil } })) {
@@ -481,7 +506,17 @@ struct FolderBrowserView: View {
         guard !urls.isEmpty else { return }
         guard store.isPro else { showPro = true; return }
         zipPassword = ""
+        passwordEstimate = nil
+        passwordSize = nil
         passwordTarget = urls
+        // Fill in the time estimate while the user types the password.
+        Task {
+            let size = await Task.detached(priority: .userInitiated) { CompressionEstimate.measure(urls) }.value
+            guard passwordTarget == urls else { return }
+            passwordSize = size
+            let seconds = CompressionEstimate.seconds(for: size, format: .encryptedZip(password: ""))
+            passwordEstimate = String(localized: "\(StorageCheck.format(size.bytes)). It should take \(CompressionEstimate.describe(seconds)).")
+        }
     }
 
     enum CompressFormat { case zip, sevenZip, tarGz }
@@ -493,45 +528,50 @@ struct FolderBrowserView: View {
         case .sevenZip: target = .sevenZip
         case .tarGz: target = .tarGz
         }
-        runCompression(urls, format: target, busy: String(localized: "Compressing…"))
+        confirmThenCompress(urls, format: target, title: String(localized: "Compressing…"))
     }
 
-    private func compressWithPassword(_ urls: [URL], password: String) {
+    /// Measures the items and shows how long compressing should take before it
+    /// starts. Quick jobs (under about 5 seconds) start straight away.
+    private func confirmThenCompress(_ urls: [URL], format: ZipCreator.Format, title: String) {
+        guard !urls.isEmpty else { return }
+        busyMessage = String(localized: "Checking size…")
+        Task {
+            let size = await Task.detached(priority: .userInitiated) { CompressionEstimate.measure(urls) }.value
+            busyMessage = nil
+            let seconds = CompressionEstimate.seconds(for: size, format: format)
+            if seconds < 5 {
+                runCompression(urls, format: format, busy: title, size: size)
+            } else {
+                pendingCompress = PendingCompress(urls: urls, format: format, title: title, size: size, seconds: seconds)
+            }
+        }
+    }
+
+    private func estimateMessage(_ job: PendingCompress) -> String {
+        var text = String(localized: "\(StorageCheck.format(job.size.bytes)) to \(CompressionEstimate.formatName(job.format)). It should take \(CompressionEstimate.describe(job.seconds)).")
+        if case .sevenZip = job.format {
+            let zipSeconds = CompressionEstimate.seconds(for: job.size, format: .zip)
+            text += "\n\n" + String(localized: "ZIP would take \(CompressionEstimate.describe(zipSeconds)), but the file would be bigger.")
+        }
+        return text
+    }
+
+    private func compressWithPassword(_ urls: [URL], password: String, size: CompressionEstimate.Size?) {
         guard !password.isEmpty else { return }
-        runCompression(urls, format: .encryptedZip(password: password), busy: String(localized: "Encrypting…"))
+        runCompression(urls, format: .encryptedZip(password: password), busy: String(localized: "Encrypting…"), size: size)
     }
 
-    private func runCompression(_ urls: [URL], format: ZipCreator.Format, busy: String) {
-        guard let url = urls.first else { return }
-        busyMessage = busy
+    /// Hands the work to the app-wide queue, so this screen stays usable
+    /// (and you can leave it) while compressing runs.
+    private func runCompression(_ urls: [URL], format: ZipCreator.Format, busy: String,
+                                size: CompressionEstimate.Size? = nil) {
+        guard !urls.isEmpty else { return }
         if isSelecting {
             isSelecting = false
             selection.removeAll()
         }
-        Task {
-            do {
-                let result = try await Task.detached(priority: .userInitiated) {
-                    try ZipCreator.compress(urls, as: format)
-                }.value
-                if result.movedElsewhere {
-                    let parent = result.archive.deletingLastPathComponent().standardizedFileURL
-                    let place: String
-                    if parent == folder.standardizedFileURL {
-                        place = String(localized: "this folder")
-                    } else if parent == ExtractionStore.documents.standardizedFileURL {
-                        place = String(localized: "Extracted Files")
-                    } else {
-                        place = parent.lastPathComponent
-                    }
-                    infoMessage = String(localized: "Saved “\(result.archive.lastPathComponent)” in \(place), because iOS doesn't let the app save next to “\(url.lastPathComponent)”.")
-                }
-            } catch {
-                errorMessage = String(localized: "Couldn't create the archive: \(error.localizedDescription)")
-            }
-            busyMessage = nil
-            reload()
-            router.refresh()
-        }
+        CompressionManager.shared.enqueue(urls, as: format, title: busy, from: folder, size: size)
     }
 
     /// Jumps to this folder in Apple's Files app (uses the shareddocuments:// scheme).
