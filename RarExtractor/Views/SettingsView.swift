@@ -8,6 +8,7 @@ struct SettingsView: View {
     @AppStorage(AppSettings.Key.deleteAfterExtract) private var deleteAfterExtract = false
     @AppStorage(AppSettings.Key.openWhenDone) private var openWhenDone = false
     @AppStorage(AppSettings.Key.hasSeenWelcome) private var hasSeenWelcome = true
+    @AppStorage(AppSettings.Key.compressInBackground) private var compressInBackground = true
     @State private var rememberedFolder = FolderBookmark.load()
     @State private var connected = ConnectedFolders.shared
     @Environment(\.dismiss) private var dismiss
@@ -42,6 +43,16 @@ struct SettingsView: View {
                     Toggle("Also unpack archives inside", isOn: $unpackNested)
                     Toggle("Open the folder", isOn: $openWhenDone)
                     Toggle("Delete the original archive", isOn: $deleteAfterExtract)
+                }
+
+                Section {
+                    Toggle("Keep compressing in the background", isOn: $compressInBackground)
+                } header: {
+                    Text("Compressing")
+                } footer: {
+                    Text(compressInBackground
+                         ? "Compressing keeps going when you switch to another app."
+                         : "Compressing pauses when you switch to another app and picks up again when you come back.")
                 }
 
                 Section {

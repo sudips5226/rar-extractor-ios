@@ -34,6 +34,22 @@
         }
       }
     },
+    "%lld items": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld आइटम"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld elementos"
+          }
+        }
+      }
+    },
     "%lld matches": {
       "localizations": {
         "hi": {
@@ -498,6 +514,22 @@
         }
       }
     },
+    "Before you start": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शुरू करने से पहले"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antes de empezar"
+          }
+        }
+      }
+    },
     "Bigger Text": {
       "localizations": {
         "hi": {
@@ -766,6 +798,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comprimir con contraseña…"
+          }
+        }
+      }
+    },
+    "Compressing": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कंप्रेस करना"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compresión"
+          }
+        }
+      }
+    },
+    "Compressing %@": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ कंप्रेस हो रहा है"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprimiendo %@"
+          }
+        }
+      }
+    },
+    "Compressing keeps going when you switch to another app.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दूसरा ऐप खोलने पर भी कंप्रेस करना चलता रहता है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La compresión continúa cuando cambias a otra app."
+          }
+        }
+      }
+    },
+    "Compressing pauses if you switch apps. Change this in Settings.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दूसरा ऐप खोलने पर कंप्रेस करना रुक जाएगा। इसे सेटिंग्स में बदलें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La compresión se pausa si cambias de app. Puedes cambiarlo en Ajustes."
+          }
+        }
+      }
+    },
+    "Compressing pauses when you switch to another app and picks up again when you come back.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दूसरा ऐप खोलने पर कंप्रेस करना रुक जाता है और वापस आने पर फिर से शुरू हो जाता है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La compresión se pausa cuando cambias a otra app y continúa cuando vuelves."
           }
         }
       }
@@ -2158,6 +2270,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Conservar ambos"
+          }
+        }
+      }
+    },
+    "Keep compressing in the background": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बैकग्राउंड में कंप्रेस करना जारी रखें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguir comprimiendo en segundo plano"
           }
         }
       }
@@ -4878,6 +5006,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajustar líneas"
+          }
+        }
+      }
+    },
+    "You can change this any time in Settings.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आप इसे कभी भी सेटिंग्स में बदल सकते हैं।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puedes cambiarlo cuando quieras en Ajustes."
+          }
+        }
+      }
+    },
+    "You can switch apps. Compressing keeps going.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आप दूसरा ऐप खोल सकते हैं। कंप्रेस करना चलता रहेगा।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puedes cambiar de app. La compresión continúa."
           }
         }
       }

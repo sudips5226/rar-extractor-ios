@@ -32,6 +32,16 @@ struct FolderBrowserView: View {
     @State private var newFolderName = ""
     @State private var download: CloudDownload.Status?
     @State private var downloadTracker: CloudDownload?
+    @State private var compressJob: CompressJob?
+
+    /// A compression in progress: what the progress card shows.
+    struct CompressJob {
+        var title: String
+        var progress: Double = 0
+        var file = ""
+        let inBackground: Bool
+        let control: CompressionControl
+    }
 
     private var isVault: Bool { VaultStore.contains(folder) }
     /// Google Drive, OneDrive, iCloud Drive… rather than the app's own folder.
@@ -123,6 +133,8 @@ struct FolderBrowserView: View {
                 CloudDownloadView(status: download) { downloadTracker?.cancel() }
                     .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20))
                     .padding()
+            } else if let compressJob {
+                compressCard(compressJob)
             } else if let busyMessage {
                 ProgressView(busyMessage)
                     .padding(24)
@@ -474,17 +486,40 @@ struct FolderBrowserView: View {
     }
 
     private func runCompression(_ urls: [URL], format: ZipCreator.Format, busy: String) {
-        guard let url = urls.first else { return }
-        busyMessage = busy
+        guard let url = urls.first, compressJob == nil else { return }
         if isSelecting {
             isSelecting = false
             selection.removeAll()
         }
+
+        let inBackground = AppSettings.compressInBackground
+        let control = CompressionControl(pauseInBackground: !inBackground)
+        let name = urls.count == 1 ? url.lastPathComponent : String(localized: "\(urls.count) items")
+        compressJob = CompressJob(title: busy, inBackground: inBackground, control: control)
+        if inBackground {
+            BackgroundActivity.shared.begin(title: String(localized: "Compressing \(name)")) {
+                control.cancel()
+            }
+        }
+
+        let throttle = ProgressThrottle()
+        let report: @Sendable (Double, String) -> Void = { value, file in
+            guard throttle.shouldSend(value) else { return }
+            Task { @MainActor in
+                guard compressJob?.control === control else { return }
+                compressJob?.progress = value
+                if !file.isEmpty { compressJob?.file = file }
+                if inBackground { BackgroundActivity.shared.update(progress: value, file: file) }
+            }
+        }
+
         Task {
+            var succeeded = false
             do {
                 let result = try await Task.detached(priority: .userInitiated) {
-                    try ZipCreator.compress(urls, as: format)
+                    try ZipCreator.compress(urls, as: format, control: control, progress: report)
                 }.value
+                succeeded = true
                 if result.movedElsewhere {
                     let parent = result.archive.deletingLastPathComponent().standardizedFileURL
                     let place: String
@@ -498,12 +533,45 @@ struct FolderBrowserView: View {
                     infoMessage = String(localized: "Saved “\(result.archive.lastPathComponent)” in \(place), because iOS doesn't let the app save next to “\(url.lastPathComponent)”.")
                 }
             } catch {
-                errorMessage = String(localized: "Couldn't create the archive: \(error.localizedDescription)")
+                if !control.isCancelled {
+                    errorMessage = String(localized: "Couldn't create the archive: \(error.localizedDescription)")
+                }
             }
-            busyMessage = nil
+            control.finish()
+            if inBackground { BackgroundActivity.shared.end(success: succeeded) }
+            compressJob = nil
             reload()
             router.refresh()
         }
+    }
+
+    private func compressCard(_ job: CompressJob) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            ProgressView(value: job.progress) {
+                HStack {
+                    Text(job.title)
+                    Spacer()
+                    Text(job.progress, format: .percent.precision(.fractionLength(0)))
+                        .monospacedDigit()
+                }
+                .font(.subheadline.weight(.semibold))
+            } currentValueLabel: {
+                Text(job.file)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+            }
+            Text(job.inBackground
+                 ? "You can switch apps. Compressing keeps going."
+                 : "Compressing pauses if you switch apps. Change this in Settings.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            Button("Cancel", role: .destructive) { job.control.cancel() }
+                .frame(maxWidth: .infinity)
+        }
+        .padding(20)
+        .frame(maxWidth: 360)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+        .padding()
     }
 
     /// Jumps to this folder in Apple's Files app (uses the shareddocuments:// scheme).

@@ -16,6 +16,7 @@ enum AppSettings {
         static let openWhenDone = "settings.openWhenDone"
         static let unpackNested = "unpackNested"
         static let hasSeenWelcome = "hasSeenWelcome"
+        static let compressInBackground = "settings.compressInBackground"
     }
 
     private static var defaults: UserDefaults { .standard }
@@ -35,6 +36,12 @@ enum AppSettings {
 
     static var deleteAfterExtract: Bool { defaults.bool(forKey: Key.deleteAfterExtract) }
     static var openWhenDone: Bool { defaults.bool(forKey: Key.openWhenDone) }
+
+    /// Keep compressing after the user switches apps (on by default). When off,
+    /// compressing pauses in the background and picks up again on return.
+    static var compressInBackground: Bool {
+        defaults.object(forKey: Key.compressInBackground) as? Bool ?? true
+    }
 }
 
 /// Asks for an App Store rating at good moments: after a few successful

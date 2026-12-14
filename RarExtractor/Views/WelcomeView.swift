@@ -4,6 +4,7 @@ import SwiftUI
 struct WelcomeView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var page = 0
+    @AppStorage(AppSettings.Key.compressInBackground) private var compressInBackground = true
 
     private struct Page: Identifiable {
         let id: Int
@@ -48,28 +49,66 @@ struct WelcomeView: View {
                     }
                     .tag(item.id)
                 }
+                setupPage
+                    .tag(setupPageID)
             }
             .tabViewStyle(.page(indexDisplayMode: .always))
             .indexViewStyle(.page(backgroundDisplayMode: .always))
 
             Button {
-                if page < pages.count - 1 {
+                if page < setupPageID {
                     withAnimation { page += 1 }
                 } else {
                     dismiss()
                 }
             } label: {
-                Text(page < pages.count - 1 ? "Next" : "Get Started")
+                Text(page < setupPageID ? "Next" : "Get Started")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
             .padding(.horizontal, 24)
 
-            Button("Skip") { dismiss() }
+            // Skip goes to the setup page, so everyone sees the choice there.
+            Button("Skip") { withAnimation { page = setupPageID } }
                 .padding(.vertical, 14)
-                .opacity(page < pages.count - 1 ? 1 : 0)
+                .opacity(page < setupPageID ? 1 : 0)
         }
         .interactiveDismissDisabled()
+    }
+
+    /// The last page: a choice the user makes once, changeable later in Settings.
+    private var setupPageID: Int { pages.count }
+
+    private var setupPage: some View {
+        VStack(spacing: 22) {
+            Spacer()
+            Image(systemName: "gearshape.fill")
+                .font(.system(size: 64))
+                .foregroundStyle(.white)
+                .frame(width: 128, height: 128)
+                .background(Color.accentColor.gradient, in: RoundedRectangle(cornerRadius: 30))
+                .accessibilityHidden(true)
+            Text("Before you start")
+                .font(.title.bold())
+                .multilineTextAlignment(.center)
+            VStack(alignment: .leading, spacing: 10) {
+                Toggle("Keep compressing in the background", isOn: $compressInBackground)
+                    .font(.headline)
+                Text(compressInBackground
+                     ? "Compressing keeps going when you switch to another app."
+                     : "Compressing pauses when you switch to another app and picks up again when you come back.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            .padding(18)
+            .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16))
+            .padding(.horizontal, 24)
+            Text("You can change this any time in Settings.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            Spacer()
+            Spacer()
+        }
     }
 }
