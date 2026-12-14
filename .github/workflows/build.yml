@@ -62,6 +62,8 @@ jobs:
               codesign --force --sign - --entitlements ArchiveFileProvider/ArchiveFileProvider.entitlements "$EXT"
             elif [ "$NAME" = "RarWidgets" ]; then
               codesign --force --sign - --entitlements RarWidgets/RarWidgets.entitlements "$EXT"
+            elif [ "$NAME" = "VaultShare" ]; then
+              codesign --force --sign - --entitlements VaultShare/VaultShare.entitlements "$EXT"
             else
               codesign --force --sign - "$EXT"
             fi

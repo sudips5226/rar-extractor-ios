@@ -311,7 +311,8 @@ struct FolderBrowserView: View {
         }
         if isVault {
             Button("Move Out of Vault", systemImage: "lock.open") { moveOutOfVault(url) }
-        } else if !isExternal {
+        } else {
+            // Also offered in connected folders (iCloud Drive, On My iPhone, …).
             Button("Move to Vault", systemImage: "lock.shield") { moveToVault(url) }
         }
         Button("Delete", systemImage: "trash", role: .destructive) { deleteItems([url]) }
@@ -424,9 +425,30 @@ struct FolderBrowserView: View {
     private func moveToVault(_ url: URL) {
         // Moving into the Vault is Pro; moving out never is.
         guard store.isPro else { showPro = true; return }
-        do { try VaultStore.moveIn(url) } catch { errorMessage = error.localizedDescription }
-        reload()
-        router.refresh()
+        guard isExternal else {
+            do { try VaultStore.moveIn(url) } catch { errorMessage = error.localizedDescription }
+            reload()
+            router.refresh()
+            return
+        }
+        // A connected folder: coordinated move (cloud-aware), copying if the original can't be removed.
+        busyMessage = String(localized: "Moving to Vault…")
+        Task {
+            let outcome = await Task.detached(priority: .userInitiated) { () -> Result<VaultStore.AddResult, Error> in
+                Result { try VaultStore.add(from: url) }
+            }.value
+            busyMessage = nil
+            switch outcome {
+            case .success(.moved):
+                break
+            case .success(.copied):
+                infoMessage = String(localized: "Added to the Vault. This location doesn't allow removing files, so the original is still here too.")
+            case .failure(let error):
+                errorMessage = error.localizedDescription
+            }
+            reload()
+            router.refresh()
+        }
     }
 
     private func moveOutOfVault(_ url: URL) {
