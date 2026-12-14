@@ -103,6 +103,11 @@ struct FolderBrowserView: View {
             }
         }
         .onDrop(of: [.item], isTargeted: $dropTargeted) { providers in
+            // Adding files to the Vault is Pro, including by drag and drop.
+            if isVault && !store.isPro {
+                showPro = true
+                return false
+            }
             DropHelper.loadFiles(from: providers, into: folder) { _ in reload() }
             return true
         }

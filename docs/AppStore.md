@@ -11,7 +11,7 @@ Everything you'll paste into App Store Connect. Character limits are Apple's.
 | **Primary category** | Utilities |
 | **Secondary category** | Productivity |
 | **Age rating** | 4+ (answer "None" to every content question) |
-| **Price** | Free, with in-app purchases (Pro unlock, 7-day Pro trial, tips) |
+| **Price** | Free, with in-app purchases (Pro unlock and a free 7-day Pro trial) |
 | **Support URL** | https://sudips5226.github.io/rar-extractor-ios/ |
 | **Privacy Policy URL** | https://sudips5226.github.io/rar-extractor-ios/privacy.html |
 | **Copyright** | 2026 Sudip Sinha (change to the company name later if you like) |
@@ -123,13 +123,14 @@ Product IDs start with the app's bundle ID. Step-by-step setup: [`Release.md`](R
 
 | Product ID | Type | Display name | Price |
 |---|---|---|---|
-| `app.unboxr.pro.unlock` | Non-consumable | UnboxR Pro | ₹299 / $3.99 |
+| `app.unboxr.pro.unlock` | Non-consumable | UnboxR Pro | ₹199 (base: India; Apple sets other countries) |
 | `app.unboxr.pro.trial` | Non-consumable | 7-day Trial | Free |
 | `app.unboxr.tip.small` | Consumable | Small Tip | ₹99 / $0.99 |
 | `app.unboxr.tip.medium` | Consumable | Medium Tip | ₹249 / $2.99 |
 | `app.unboxr.tip.large` | Consumable | Large Tip | ₹499 / $5.99 |
 
-The switch is `Store.paywallEnabled` in `App/Store.swift` (on).
+The switch is `Store.paywallEnabled` in `App/Store.swift` (on). Tips are hidden for launch
+(`Store.tipsEnabled = false`): create only Pro and the trial for version 1.0.
 
 ## Screenshot headlines
 

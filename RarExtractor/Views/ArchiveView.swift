@@ -325,7 +325,10 @@ struct ArchiveView: View {
                                     model.extractToLastFolder([item.id])
                                 }
                             }
-                            Button("Extract to Vault", systemImage: "lock.shield") { model.extractToVault([item.id]) }
+                            Button("Extract to Vault", systemImage: "lock.shield") {
+                                guard store.isPro else { showPro = true; return }
+                                model.extractToVault([item.id])
+                            }
                         }
                 }
             } header: {
@@ -446,6 +449,8 @@ struct ArchiveView: View {
                         }
 
                         Button {
+                            // Putting files in the Vault is Pro.
+                            guard store.isPro else { showPro = true; return }
                             model.extractToVault(ids)
                             resetSelection()
                         } label: {

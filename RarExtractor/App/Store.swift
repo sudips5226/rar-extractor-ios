@@ -18,6 +18,10 @@ final class Store {
     /// Master switch. Off = no feature is locked and the Pro screen is hidden.
     static let paywallEnabled = true
 
+    /// Shows the tip jar in About. Off for launch: no tip products exist in App Store Connect yet.
+    /// To turn on, create the three tip products (see docs/Release.md) and set this to true.
+    static let tipsEnabled = false
+
     /// How long the free trial lasts.
     static let trialLength: TimeInterval = 7 * 24 * 60 * 60
     static let trialDays = 7
