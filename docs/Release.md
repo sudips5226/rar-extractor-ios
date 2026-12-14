@@ -53,6 +53,9 @@ App Store Connect > your app > Monetization > In-App Purchases. Product IDs star
 | `app.unboxr.tip.medium` | Consumable | Medium Tip | ₹249 / $2.99 |
 | `app.unboxr.tip.large` | Consumable | Large Tip | ₹499 / $5.99 |
 
+**Tips are off for launch** (`Store.tipsEnabled = false`), so only create Pro and the trial for now.
+To add tips later: create the three tip products, set `tipsEnabled` to true, and ship an update.
+
 The trial must be named in the form "7-day Trial" (App Store Review Guideline 3.1.1).
 For each one add a screenshot of the Pro screen (review screenshot) and a short description.
 **Submit the Pro unlock and the trial together with the first app version** so the reviewer can test them.
