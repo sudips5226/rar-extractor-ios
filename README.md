@@ -1,6 +1,6 @@
 # UnboxR for iPhone & iPad
 
-A free, ad-free archive extractor that saves straight into the **Files** app.
+An ad-free archive extractor that saves straight into the **Files** app. Extracting is free; an optional one-time Pro unlock adds extras.
 
 ## Features
 
@@ -88,8 +88,8 @@ xcodegen generate
 open RarExtractor.xcodeproj
 ```
 
-Choose your Team under **Signing & Capabilities** for every target, and create the App Group
-`group.com.example.RarExtractor` (or change it in the entitlements and Info.plists).
+Set the real bundle ID first with `sh scripts/set-bundle-id.sh com.yourcompany.unboxr`, then choose your Team
+under **Signing & Capabilities** for every target. The App Group is `group.` + the bundle ID.
 
 ## Project layout
 
@@ -122,8 +122,13 @@ scripts/             simulator screenshot automation
 Everything for the listing is in [`docs/AppStore.md`](docs/AppStore.md): name, subtitle, keywords,
 description (English, Hindi, Spanish), privacy answers, review notes and in-app purchase IDs.
 The privacy policy and support pages live in `docs/` and are served by GitHub Pages.
-A tip jar and a "Pro" unlock are built in. Pro is switched off (everything free) until
-`Store.paywallEnabled` is set to `true`.
+Releasing without a Mac (bundle ID, signing, TestFlight upload, in-app purchases, encryption questions):
+[`docs/Release.md`](docs/Release.md). The **Upload to TestFlight** workflow builds, signs and uploads.
+
+**Pro:** extracting is always free. A one-time Pro unlock (with a free 7-day trial) adds the Vault, batch
+extract, Files-app browsing, password-ZIP creation and the comics library with spreads and manga mode.
+Things people already put in the Vault, Comics or Files stay reachable without Pro.
+The switch is `Store.paywallEnabled` in `App/Store.swift`.
 
 ## Limitations
 

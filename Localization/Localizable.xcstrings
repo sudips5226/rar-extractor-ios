@@ -5489,6 +5489,288 @@
           }
         }
       }
+    },
+    "Pay once, yours forever. No subscription, no ads.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक बार भुगतान करें, हमेशा के लिए आपका। कोई सदस्यता नहीं, कोई विज्ञापन नहीं।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paga una vez y es tuyo para siempre. Sin suscripción ni anuncios."
+          }
+        }
+      }
+    },
+    "Face ID Vault for private files": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "निजी फ़ाइलों के लिए Face ID वॉल्ट"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bóveda con Face ID para archivos privados"
+          }
+        }
+      }
+    },
+    "Batch extract many archives at once": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक साथ कई आर्काइव निकालें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extrae muchos archivos comprimidos a la vez"
+          }
+        }
+      }
+    },
+    "Create password-protected ZIPs": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पासवर्ड वाली ZIP बनाएँ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea ZIP protegidos con contraseña"
+          }
+        }
+      }
+    },
+    "Comics library, two-page spreads & manga mode": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कॉमिक्स लाइब्रेरी, दो-पेज व्यू और मंगा मोड"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biblioteca de cómics, doble página y modo manga"
+          }
+        }
+      }
+    },
+    "Opening and extracting archives, including password-protected RAR and ZIP files, is always free. Anything you put in the Vault, the Comics library or the Files app stays yours to open and move out, even without Pro.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आर्काइव खोलना और निकालना, पासवर्ड वाली RAR और ZIP फ़ाइलों सहित, हमेशा मुफ़्त है। वॉल्ट, कॉमिक्स लाइब्रेरी या Files ऐप में रखी कोई भी चीज़ Pro के बिना भी खोली और बाहर निकाली जा सकती है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir y extraer archivos comprimidos, incluidos los RAR y ZIP con contraseña, siempre es gratis. Lo que guardes en la bóveda, la biblioteca de cómics o la app Archivos podrás abrirlo y sacarlo, incluso sin Pro."
+          }
+        }
+      }
+    },
+    "Pro trial: %lld days left": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pro trial: %lld day left"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pro trial: %lld days left"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pro ट्रायल: %lld दिन बाकी"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pro ट्रायल: %lld दिन बाकी"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Prueba de Pro: queda %lld día"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Prueba de Pro: quedan %lld días"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Start %lld-Day Free Trial": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld दिन का मुफ़्त ट्रायल शुरू करें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empezar prueba gratis de %lld días"
+          }
+        }
+      }
+    },
+    "Your free trial has ended.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका मुफ़्त ट्रायल समाप्त हो गया है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu prueba gratis ha terminado."
+          }
+        }
+      }
+    },
+    "The free trial gives you every Pro feature for %lld days. It costs nothing and doesn't renew. When it ends, you can't add new files to the Pro features above unless you unlock Pro with a one-time payment of %@. Files you already added stay available, and extracting archives stays free.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मुफ़्त ट्रायल में आपको %lld दिनों तक सभी Pro सुविधाएँ मिलती हैं। इसकी कोई कीमत नहीं है और यह अपने आप नवीनीकृत नहीं होता। इसके खत्म होने पर, ऊपर दी गई Pro सुविधाओं में नई फ़ाइलें जोड़ने के लिए %@ का एक बार भुगतान करके Pro अनलॉक करना होगा। पहले से जोड़ी गई फ़ाइलें उपलब्ध रहेंगी, और आर्काइव निकालना मुफ़्त रहेगा।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La prueba gratis te da todas las funciones Pro durante %lld días. No cuesta nada y no se renueva. Cuando termine, no podrás añadir archivos nuevos a las funciones Pro de arriba a menos que desbloquees Pro con un pago único de %@. Lo que ya hayas añadido seguirá disponible y extraer archivos seguirá siendo gratis."
+          }
+        }
+      }
+    },
+    "The free trial gives you every Pro feature for %lld days. It costs nothing and doesn't renew. When it ends, you can't add new files to the Pro features above unless you unlock Pro with a one-time payment. Files you already added stay available, and extracting archives stays free.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मुफ़्त ट्रायल में आपको %lld दिनों तक सभी Pro सुविधाएँ मिलती हैं। इसकी कोई कीमत नहीं है और यह अपने आप नवीनीकृत नहीं होता। इसके खत्म होने पर, ऊपर दी गई Pro सुविधाओं में नई फ़ाइलें जोड़ने के लिए एक बार भुगतान करके Pro अनलॉक करना होगा। पहले से जोड़ी गई फ़ाइलें उपलब्ध रहेंगी, और आर्काइव निकालना मुफ़्त रहेगा।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La prueba gratis te da todas las funciones Pro durante %lld días. No cuesta nada y no se renueva. Cuando termine, no podrás añadir archivos nuevos a las funciones Pro de arriba a menos que desbloquees Pro con un pago único. Lo que ya hayas añadido seguirá disponible y extraer archivos seguirá siendo gratis."
+          }
+        }
+      }
+    },
+    "Manga Mode & Two-Page Spreads (Pro)": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मंगा मोड और दो-पेज व्यू (Pro)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo manga y doble página (Pro)"
+          }
+        }
+      }
+    },
+    "Your 7-day Pro trial has started.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका 7 दिन का Pro ट्रायल शुरू हो गया है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu prueba de Pro de 7 días ha empezado."
+          }
+        }
+      }
+    },
+    "Your Pro trial is active.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका Pro ट्रायल चालू है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu prueba de Pro está activa."
+          }
+        }
+      }
+    },
+    "Extracting archives in UnboxR is free, with no ads. A tip helps cover the developer account that keeps it on the App Store.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UnboxR में आर्काइव निकालना मुफ़्त है, बिना विज्ञापन के। एक टिप उस डेवलपर अकाउंट का खर्च उठाने में मदद करती है जिससे यह App Store पर बना रहता है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extraer archivos en UnboxR es gratis y sin anuncios. Una propina ayuda a pagar la cuenta de desarrollador que lo mantiene en el App Store."
+          }
+        }
+      }
     }
   }
 }

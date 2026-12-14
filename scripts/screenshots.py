@@ -4,7 +4,7 @@ import json, os, subprocess, sys, time, shutil, urllib.parse
 APP = sys.argv[1]           # path to RarExtractor.app (simulator build)
 SAMPLES = sys.argv[2]       # folder with sample files
 OUT = sys.argv[3]           # where to save PNGs
-BUNDLE = "com.example.RarExtractor"
+BUNDLE = "app.unboxr"
 os.makedirs(OUT, exist_ok=True)
 
 def run(*args, check=True):
@@ -64,26 +64,26 @@ for tag, choice in devices:
         time.sleep(wait)
         run("xcrun", "simctl", "io", udid, "screenshot", os.path.join(OUT, f"{tag}-{name}.png"))
 
-    run("xcrun", "simctl", "launch", udid, BUNDLE)
+    run("xcrun", "simctl", "launch", udid, BUNDLE, "-screenshotPro", "YES")
     shot("0-welcome", 10)
     run("xcrun", "simctl", "terminate", udid, BUNDLE, check=False)
-    run("xcrun", "simctl", "launch", udid, BUNDLE, "-hasSeenWelcome", "YES")
+    run("xcrun", "simctl", "launch", udid, BUNDLE, "-screenshotPro", "YES", "-hasSeenWelcome", "YES")
     shot("1-home", 8)
     run("xcrun", "simctl", "terminate", udid, BUNDLE, check=False)
-    run("xcrun", "simctl", "launch", udid, BUNDLE, "-screenshotOpen", "Project Files.zip")
+    run("xcrun", "simctl", "launch", udid, BUNDLE, "-screenshotPro", "YES", "-screenshotOpen", "Project Files.zip")
     shot("2-archive", 8)
     run("xcrun", "simctl", "terminate", udid, BUNDLE, check=False)
-    run("xcrun", "simctl", "launch", udid, BUNDLE, "-screenshotOpen", "Space Cats Issue 1.cbz",
+    run("xcrun", "simctl", "launch", udid, BUNDLE, "-screenshotPro", "YES", "-screenshotOpen", "Space Cats Issue 1.cbz",
         "-screenshotReadComic", "YES")
     shot("3-comic-reader", 10)
     if tag == "iphone":
         # Hindi, to check the translations.
         hindi = ["-AppleLanguages", "(hi)", "-AppleLocale", "hi_IN"]
         run("xcrun", "simctl", "terminate", udid, BUNDLE, check=False)
-        run("xcrun", "simctl", "launch", udid, BUNDLE, *hindi, "-hasSeenWelcome", "YES")
+        run("xcrun", "simctl", "launch", udid, BUNDLE, "-screenshotPro", "YES", *hindi, "-hasSeenWelcome", "YES")
         shot("4-hindi-home", 8)
         run("xcrun", "simctl", "terminate", udid, BUNDLE, check=False)
-        run("xcrun", "simctl", "launch", udid, BUNDLE, *hindi, "-screenshotOpen", "Project Files.zip")
+        run("xcrun", "simctl", "launch", udid, BUNDLE, "-screenshotPro", "YES", *hindi, "-screenshotOpen", "Project Files.zip")
         shot("5-hindi-archive", 8)
     run("xcrun", "simctl", "shutdown", udid, check=False)
 
