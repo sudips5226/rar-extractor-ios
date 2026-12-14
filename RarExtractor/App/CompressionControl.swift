@@ -13,6 +13,7 @@ final class CompressionControl: @unchecked Sendable {
     private let condition = NSCondition()
     private var cancelled = false
     private var paused = false
+    private var everPaused = false
     private var observers: [NSObjectProtocol] = []
 
     init(pauseInBackground: Bool) {
@@ -41,7 +42,13 @@ final class CompressionControl: @unchecked Sendable {
     }
 
     func pause() {
-        condition.lock(); paused = true; condition.unlock()
+        condition.lock(); paused = true; everPaused = true; condition.unlock()
+    }
+
+    /// True if the job was paused at some point (its timing isn't a fair speed sample).
+    var wasPaused: Bool {
+        condition.lock(); defer { condition.unlock() }
+        return everPaused
     }
 
     func resume() {

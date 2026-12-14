@@ -20,6 +20,8 @@ final class CompressionManager {
         let name: String
         /// The folder the user was in, to say where the archive went.
         let sourceFolder: URL
+        /// Total size, measured before starting (for the time estimate).
+        let size: CompressionEstimate.Size?
     }
 
     /// A note for the user once a job ends (saved elsewhere, or failed).
@@ -35,6 +37,9 @@ final class CompressionManager {
     private(set) var waiting: [Job] = []
     /// Whether the running job keeps going after switching apps.
     private(set) var runsInBackground = true
+    private(set) var startedAt = Date()
+    /// Seconds the running job was expected to take, from its size.
+    private(set) var expectedSeconds: Double?
     var message: Message?
     /// Bumped when a job finishes, so folder lists reload.
     private(set) var finishedCount = 0
@@ -43,10 +48,11 @@ final class CompressionManager {
 
     var isBusy: Bool { current != nil }
 
-    func enqueue(_ urls: [URL], as format: ZipCreator.Format, title: String, from folder: URL) {
+    func enqueue(_ urls: [URL], as format: ZipCreator.Format, title: String, from folder: URL,
+                 size: CompressionEstimate.Size? = nil) {
         guard let first = urls.first else { return }
         let name = urls.count == 1 ? first.lastPathComponent : String(localized: "\(urls.count) items")
-        waiting.append(Job(urls: urls, format: format, title: title, name: name, sourceFolder: folder))
+        waiting.append(Job(urls: urls, format: format, title: title, name: name, sourceFolder: folder, size: size))
         startNext()
     }
 
@@ -65,6 +71,8 @@ final class CompressionManager {
         progress = 0
         currentFile = ""
         runsInBackground = inBackground
+        startedAt = Date()
+        expectedSeconds = job.size.map { CompressionEstimate.seconds(for: $0, format: job.format) }
 
         if inBackground {
             BackgroundActivity.shared.begin(title: String(localized: "Compressing \(job.name)")) {
@@ -93,6 +101,11 @@ final class CompressionManager {
                     try ZipCreator.compress(urls, as: format, control: control, progress: report)
                 }.value
                 succeeded = true
+                // Learn this device's real speed (only from runs that weren't paused).
+                if let size = job.size, !control.wasPaused {
+                    CompressionEstimate.record(format: format, bytes: size.bytes,
+                                               seconds: Date().timeIntervalSince(startedAt))
+                }
                 if result.movedElsewhere {
                     message = Message(text: savedElsewhereText(result.archive, job: job), isError: false)
                 }
@@ -178,6 +191,7 @@ struct CompressionBar: View {
 
     private var caption: String {
         var parts: [String] = []
+        if let remaining { parts.append(String(localized: "\(CompressionEstimate.describe(remaining)) left")) }
         if !manager.currentFile.isEmpty { parts.append(manager.currentFile) }
         if !manager.waiting.isEmpty { parts.append(String(localized: "\(manager.waiting.count) more waiting")) }
         if parts.isEmpty {
@@ -186,5 +200,16 @@ struct CompressionBar: View {
                          : String(localized: "Compressing pauses if you switch apps. Change this in Settings."))
         }
         return parts.joined(separator: " · ")
+    }
+
+    /// Time left: from the real speed once there's enough progress to judge,
+    /// from the size-based estimate before that.
+    private var remaining: Double? {
+        let elapsed = Date().timeIntervalSince(manager.startedAt)
+        let done = manager.progress
+        if done >= 0.03 && elapsed >= 3 {
+            return elapsed * (1 - done) / done
+        }
+        return manager.expectedSeconds.map { max($0 - elapsed, 0) }
     }
 }

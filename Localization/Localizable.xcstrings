@@ -2,6 +2,38 @@
   "sourceLanguage": "en",
   "version": "1.0",
   "strings": {
+    "%@ left": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ बाकी"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "quedan %@"
+          }
+        }
+      }
+    },
+    "%@ to %@. It should take %@.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ को %2$@ में। इसमें %3$@ लगने चाहिए।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ a %2$@. Debería tardar %3$@."
+          }
+        }
+      }
+    },
     "%@ · %lld files · %@": {
       "localizations": {
         "hi": {
@@ -14,6 +46,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ · %2$lld archivos · %3$@"
+          }
+        }
+      }
+    },
+    "%@. It should take %@.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@। इसमें %2$@ लगने चाहिए।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. Debería tardar %2$@."
           }
         }
       }
@@ -638,6 +686,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancelar"
+          }
+        }
+      }
+    },
+    "Checking size…": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साइज़ देखा जा रहा है…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobando el tamaño…"
           }
         }
       }
@@ -4386,6 +4450,22 @@
         }
       }
     },
+    "Start Compressing?": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कंप्रेस करना शुरू करें?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Empezar a comprimir?"
+          }
+        }
+      }
+    },
     "Stop": {
       "localizations": {
         "hi": {
@@ -5218,6 +5298,86 @@
         }
       }
     },
+    "ZIP would take %@, but the file would be bigger.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP में %@ लगेंगे, लेकिन फ़ाइल बड़ी बनेगी।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP tardaría %@, pero el archivo sería más grande."
+          }
+        }
+      }
+    },
+    "about %@ hours": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लगभग %@ घंटे"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unas %@ horas"
+          }
+        }
+      }
+    },
+    "about %lld minutes": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लगभग %lld मिनट"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unos %lld minutos"
+          }
+        }
+      }
+    },
+    "about %lld seconds": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लगभग %lld सेकंड"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unos %lld segundos"
+          }
+        }
+      }
+    },
+    "about 1 minute": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लगभग 1 मिनट"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alrededor de 1 minuto"
+          }
+        }
+      }
+    },
     "iOS didn't allow access to “%@”. Try a different folder.": {
       "localizations": {
         "hi": {
@@ -5230,6 +5390,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "iOS no permitió el acceso a «%@». Prueba con otra carpeta."
+          }
+        }
+      }
+    },
+    "less than 10 seconds": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 सेकंड से कम"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "menos de 10 segundos"
+          }
+        }
+      }
+    },
+    "password ZIP": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पासवर्ड वाली ZIP"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP con contraseña"
           }
         }
       }
