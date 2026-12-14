@@ -27,6 +27,10 @@ on:
           - macos-15
           - macos-15-intel
           - macos-26
+      include_vault_share:
+        description: "Include the Share › UnboxR Vault extension (needs app.unboxr.VaultShare registered with the App Group)."
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -69,7 +73,12 @@ jobs:
           xcodebuild -version
 
       - name: Generate Xcode project
-        run: brew install xcodegen && xcodegen generate
+        run: |
+          if [ "${{ inputs.include_vault_share }}" = "false" ]; then
+            echo "Leaving out the VaultShare extension for this build"
+            sed -i '' '/      - target: VaultShare/d' project.yml
+          fi
+          brew install xcodegen && xcodegen generate
 
       - name: Save the API key
         run: |
