@@ -47,7 +47,7 @@ App Store Connect > your app > Monetization > In-App Purchases. Product IDs star
 
 | Product ID | Type | Reference name / display name | Price |
 |---|---|---|---|
-| `app.unboxr.pro.unlock` | Non-Consumable | UnboxR Pro | ₹299 / $3.99 |
+| `app.unboxr.pro.unlock` | Non-Consumable | UnboxR Pro | ₹199 (base: India; Apple sets other countries) |
 | `app.unboxr.pro.trial` | Non-Consumable | **7-day Trial** | Free |
 | `app.unboxr.tip.small` | Consumable | Small Tip | ₹99 / $0.99 |
 | `app.unboxr.tip.medium` | Consumable | Medium Tip | ₹249 / $2.99 |

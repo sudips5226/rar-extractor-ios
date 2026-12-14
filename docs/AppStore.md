@@ -123,7 +123,7 @@ Product IDs start with the app's bundle ID. Step-by-step setup: [`Release.md`](R
 
 | Product ID | Type | Display name | Price |
 |---|---|---|---|
-| `app.unboxr.pro.unlock` | Non-consumable | UnboxR Pro | ₹299 / $3.99 |
+| `app.unboxr.pro.unlock` | Non-consumable | UnboxR Pro | ₹199 (base: India; Apple sets other countries) |
 | `app.unboxr.pro.trial` | Non-consumable | 7-day Trial | Free |
 | `app.unboxr.tip.small` | Consumable | Small Tip | ₹99 / $0.99 |
 | `app.unboxr.tip.medium` | Consumable | Medium Tip | ₹249 / $2.99 |
