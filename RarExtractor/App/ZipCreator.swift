@@ -114,13 +114,12 @@ enum ZipCreator {
             // ZIPFoundation reports through a Progress object. Its updates arrive
             // on this (worker) thread, so pausing there pauses the zipping.
             let tracker = Progress()
-            let name = item.lastPathComponent
             let observation = tracker.observe(\.fractionCompleted) { tracker, _ in
                 if control?.checkpoint() == true {
                     tracker.cancel()
                     return
                 }
-                progress(min(tracker.fractionCompleted, 0.99), name)
+                progress(min(tracker.fractionCompleted, 0.99), "")
             }
             defer { observation.invalidate() }
             do {

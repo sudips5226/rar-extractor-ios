@@ -66,6 +66,22 @@
         }
       }
     },
+    "%lld more waiting": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld और बाकी"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld más en espera"
+          }
+        }
+      }
+    },
     "%lld of %lld extracted": {
       "localizations": {
         "hi": {
@@ -398,6 +414,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Archivo creado"
+          }
+        }
+      }
+    },
+    "Archive Saved": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आर्काइव सेव हो गया"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivo guardado"
           }
         }
       }
@@ -910,6 +942,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Contenido"
+          }
+        }
+      }
+    },
+    "Couldn't Compress": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कंप्रेस नहीं हो सका"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo comprimir"
           }
         }
       }
