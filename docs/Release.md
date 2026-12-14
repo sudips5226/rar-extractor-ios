@@ -2,16 +2,11 @@
 
 Everything here can be done from a Windows PC and an iPhone. No Mac needed.
 
-## 1. Choose the bundle ID (once, permanent)
+## 1. Bundle ID: `app.unboxr` (done)
 
-A bundle ID can never change after the first build is uploaded. Customers never see it.
-
-```sh
-sh scripts/set-bundle-id.sh com.yourcompany.unboxr
-```
-
-This updates all 6 targets, the App Group, the in-app purchase IDs and the screenshot script.
-Commit and push the change.
+The bundle ID is `app.unboxr` (registered 14 Dec 2026) and is set throughout the repo.
+It can never change after the first build is uploaded. Customers never see it.
+`scripts/set-bundle-id.sh` exists only in case it ever has to be set again before that.
 
 ## 2. Register the IDs at developer.apple.com
 
@@ -19,13 +14,13 @@ Certificates, Identifiers & Profiles > Identifiers > **+**
 
 | Type | Identifier | Capabilities |
 |---|---|---|
-| App Groups | `group.com.yourcompany.unboxr` | |
-| App ID (App) | `com.yourcompany.unboxr` | App Groups (select the group above) |
-| App ID (App) | `com.yourcompany.unboxr.ExtractAction` | none |
-| App ID (App) | `com.yourcompany.unboxr.FileProvider` | App Groups |
-| App ID (App) | `com.yourcompany.unboxr.Preview` | none |
-| App ID (App) | `com.yourcompany.unboxr.Thumbnail` | none |
-| App ID (App) | `com.yourcompany.unboxr.Widgets` | App Groups |
+| App Groups | `group.app.unboxr` | |
+| App ID (App) | `app.unboxr` | App Groups (select the group above) |
+| App ID (App) | `app.unboxr.ExtractAction` | none |
+| App ID (App) | `app.unboxr.FileProvider` | App Groups |
+| App ID (App) | `app.unboxr.Preview` | none |
+| App ID (App) | `app.unboxr.Thumbnail` | none |
+| App ID (App) | `app.unboxr.Widgets` | App Groups |
 
 Automatic signing can also create the App IDs on the first upload, but registering them yourself
 avoids surprises with the App Group.
@@ -36,7 +31,7 @@ Apps > **+** > New App
 
 - Name: `UnboxR: Unzip RAR, ZIP & 7z`
 - Primary language: English (U.S.)
-- Bundle ID: `com.yourcompany.unboxr`
+- Bundle ID: `app.unboxr`
 - SKU: `UNBOXR001`
 - User access: Full Access
 
@@ -52,11 +47,11 @@ App Store Connect > your app > Monetization > In-App Purchases. Product IDs star
 
 | Product ID | Type | Reference name / display name | Price |
 |---|---|---|---|
-| `com.yourcompany.unboxr.pro.unlock` | Non-Consumable | UnboxR Pro | ₹299 / $3.99 |
-| `com.yourcompany.unboxr.pro.trial` | Non-Consumable | **7-day Trial** | Free |
-| `com.yourcompany.unboxr.tip.small` | Consumable | Small Tip | ₹99 / $0.99 |
-| `com.yourcompany.unboxr.tip.medium` | Consumable | Medium Tip | ₹249 / $2.99 |
-| `com.yourcompany.unboxr.tip.large` | Consumable | Large Tip | ₹499 / $5.99 |
+| `app.unboxr.pro.unlock` | Non-Consumable | UnboxR Pro | ₹299 / $3.99 |
+| `app.unboxr.pro.trial` | Non-Consumable | **7-day Trial** | Free |
+| `app.unboxr.tip.small` | Consumable | Small Tip | ₹99 / $0.99 |
+| `app.unboxr.tip.medium` | Consumable | Medium Tip | ₹249 / $2.99 |
+| `app.unboxr.tip.large` | Consumable | Large Tip | ₹499 / $5.99 |
 
 The trial must be named in the form "7-day Trial" (App Store Review Guideline 3.1.1).
 For each one add a screenshot of the Pro screen (review screenshot) and a short description.

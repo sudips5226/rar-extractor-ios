@@ -27,7 +27,7 @@ final class Store {
     static let trialID = prefixed("pro.trial")
 
     private static func prefixed(_ id: String) -> String {
-        (Bundle.main.bundleIdentifier ?? "com.example.RarExtractor") + "." + id
+        (Bundle.main.bundleIdentifier ?? "app.unboxr") + "." + id
     }
 
     var tips: [Product] = []

@@ -4,7 +4,7 @@ import json, os, subprocess, sys, time, shutil, urllib.parse
 APP = sys.argv[1]           # path to RarExtractor.app (simulator build)
 SAMPLES = sys.argv[2]       # folder with sample files
 OUT = sys.argv[3]           # where to save PNGs
-BUNDLE = "com.example.RarExtractor"
+BUNDLE = "app.unboxr"
 os.makedirs(OUT, exist_ok=True)
 
 def run(*args, check=True):
