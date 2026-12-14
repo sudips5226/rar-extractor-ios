@@ -5771,6 +5771,570 @@
           }
         }
       }
+    },
+    "%lld of %lld": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lld में से %1$lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld de %2$lld"
+          }
+        }
+      }
+    },
+    "20 MB (email)": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 MB (ईमेल)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 MB (correo)"
+          }
+        }
+      }
+    },
+    "4 GB (USB drives)": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4 GB (USB ड्राइव)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4 GB (memorias USB)"
+          }
+        }
+      }
+    },
+    "Add Files": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ाइलें जोड़ें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir archivos"
+          }
+        }
+      }
+    },
+    "Added %lld items from the Share sheet.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Added %lld item from the Share sheet."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Added %lld items from the Share sheet."
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "शेयर शीट से %lld चीज़ जोड़ी गई।"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "शेयर शीट से %lld चीज़ें जोड़ी गईं।"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Se añadió %lld elemento desde el menú Compartir."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Se añadieron %lld elementos desde el menú Compartir."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Added %lld items to your Vault": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Added %lld item to your Vault"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Added %lld items to your Vault"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "आपके वॉल्ट में %lld चीज़ जोड़ी गई"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "आपके वॉल्ट में %lld चीज़ें जोड़ी गईं"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Se añadió %lld elemento a tu bóveda"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Se añadieron %lld elementos a tu bóveda"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Added to the Vault. That location doesn't allow removing files, so the originals are still there too.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वॉल्ट में जोड़ दिया गया। उस जगह से फ़ाइलें हटाई नहीं जा सकतीं, इसलिए मूल फ़ाइलें भी वहीं हैं।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadido a la bóveda. Esa ubicación no permite borrar archivos, así que los originales siguen ahí."
+          }
+        }
+      }
+    },
+    "Added to the Vault. This location doesn't allow removing files, so the original is still here too.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वॉल्ट में जोड़ दिया गया। इस जगह से फ़ाइलें हटाई नहीं जा सकतीं, इसलिए मूल फ़ाइल भी यहीं है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadido a la bóveda. Esta ubicación no permite borrar archivos, así que el original sigue aquí."
+          }
+        }
+      }
+    },
+    "Adding to Vault…": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वॉल्ट में जोड़ा जा रहा है…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadiendo a la bóveda…"
+          }
+        }
+      }
+    },
+    "Adding to your Vault…": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके वॉल्ट में जोड़ा जा रहा है…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadiendo a tu bóveda…"
+          }
+        }
+      }
+    },
+    "Couldn't add: %@": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नहीं जोड़ सके: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo añadir: %@"
+          }
+        }
+      }
+    },
+    "Custom Size…": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपना आकार…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamaño personalizado…"
+          }
+        }
+      }
+    },
+    "How big should each part be? For example 50 for 50 MB.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हर हिस्सा कितना बड़ा हो? उदाहरण: 50 MB के लिए 50।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿De qué tamaño debe ser cada parte? Por ejemplo, 50 para 50 MB."
+          }
+        }
+      }
+    },
+    "Moving to Vault…": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वॉल्ट में ले जाया जा रहा है…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moviendo a la bóveda…"
+          }
+        }
+      }
+    },
+    "Open UnboxR › About › UnboxR Pro to start your free 7-day trial or unlock Pro.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपना 7 दिन का मुफ़्त ट्रायल शुरू करने या Pro अनलॉक करने के लिए UnboxR › About › UnboxR Pro खोलें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre UnboxR › Acerca de › UnboxR Pro para empezar tu prueba gratis de 7 días o desbloquear Pro."
+          }
+        }
+      }
+    },
+    "Open the Vault in UnboxR to see them. The originals are still where they were, so delete them there if you want them only in the Vault.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इन्हें देखने के लिए UnboxR में वॉल्ट खोलें। मूल फ़ाइलें अपनी जगह पर ही हैं, अगर आप इन्हें सिर्फ़ वॉल्ट में रखना चाहते हैं तो वहाँ से हटा दें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre la bóveda en UnboxR para verlos. Los originales siguen donde estaban; bórralos allí si los quieres solo en la bóveda."
+          }
+        }
+      }
+    },
+    "Part Size": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हिस्से का आकार"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamaño de cada parte"
+          }
+        }
+      }
+    },
+    "Size in MB": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MB में आकार"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamaño en MB"
+          }
+        }
+      }
+    },
+    "Split": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बाँटें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dividir"
+          }
+        }
+      }
+    },
+    "Split big files into parts": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बड़ी फ़ाइलों को हिस्सों में बाँटें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Divide archivos grandes en partes"
+          }
+        }
+      }
+    },
+    "Split into %lld parts in “%@”. To put them back together, open the .001 part in 7-Zip or WinRAR, or use Join Split Files in UnboxR.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%2$@” में %1$lld हिस्सों में बाँटा गया। इन्हें फिर से जोड़ने के लिए .001 हिस्से को 7-Zip या WinRAR में खोलें, या UnboxR में Join Split Files इस्तेमाल करें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dividido en %1$lld partes en “%2$@”. Para volver a unirlas, abre la parte .001 en 7-Zip o WinRAR, o usa Unir archivos divididos en UnboxR."
+          }
+        }
+      }
+    },
+    "Split into Parts": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हिस्सों में बाँटें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dividir en partes"
+          }
+        }
+      }
+    },
+    "Splitting…": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बाँटा जा रहा है…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dividiendo…"
+          }
+        }
+      }
+    },
+    "Splitting… %lld%%": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बाँटा जा रहा है… %lld%%"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dividiendo… %lld%%"
+          }
+        }
+      }
+    },
+    "That would make more than %lld parts. Choose a bigger part size.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इससे %lld से ज़्यादा हिस्से बनेंगे। बड़ा आकार चुनें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eso daría más de %lld partes. Elige un tamaño mayor."
+          }
+        }
+      }
+    },
+    "The Vault is part of UnboxR Pro": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वॉल्ट UnboxR Pro का हिस्सा है"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La bóveda forma parte de UnboxR Pro"
+          }
+        }
+      }
+    },
+    "The Vault isn't available. Open UnboxR once, then try again.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वॉल्ट उपलब्ध नहीं है। एक बार UnboxR खोलें, फिर दोबारा कोशिश करें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La bóveda no está disponible. Abre UnboxR una vez y vuelve a intentarlo."
+          }
+        }
+      }
+    },
+    "There was nothing to add.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जोड़ने के लिए कुछ नहीं था।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No había nada que añadir."
+          }
+        }
+      }
+    },
+    "These items couldn't be added to the Vault.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ये चीज़ें वॉल्ट में नहीं जोड़ी जा सकीं।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron añadir estos elementos a la bóveda."
+          }
+        }
+      }
+    },
+    "UnboxR Vault": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UnboxR वॉल्ट"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bóveda de UnboxR"
+          }
+        }
+      }
     }
   }
 }

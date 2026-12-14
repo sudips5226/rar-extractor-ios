@@ -33,6 +33,7 @@ struct ProView: View {
                 Label("Browse archives in the Files app", systemImage: "externaldrive.connected.to.line.below")
                 Label("Create password-protected ZIPs", systemImage: "lock.doc")
                 Label("Comics library, two-page spreads & manga mode", systemImage: "books.vertical")
+                Label("Split big files into parts", systemImage: "square.split.2x1")
             } header: {
                 Text("Pro features")
             } footer: {

@@ -59,3 +59,68 @@ enum SplitJoiner {
         }
     }
 }
+
+/// Splits a file into numbered parts: "movie.7z" → "movie.7z.001", "movie.7z.002"…
+///
+/// This is the same layout 7-Zip's "split to volumes" makes, so 7-Zip, WinRAR, The Unarchiver
+/// and UnboxR (Join Split Files) can put the parts back together; for a .zip or .7z, 7-Zip opens
+/// the .001 part directly. (Making multi-part *RAR* archives isn't possible: only RARLAB's own
+/// software may create RAR files.)
+enum FileSplitter {
+    /// At most 999 parts, so names stay ".001"–".999".
+    static let maxParts = 999
+
+    static func partCount(fileSize: Int64, partSize: Int64) -> Int {
+        guard partSize > 0 else { return 0 }
+        return Int((fileSize + partSize - 1) / partSize)
+    }
+
+    /// Writes the parts into a new folder "<name> parts" next to the file and returns that folder.
+    static func split(_ source: URL, partSize: Int64,
+                      progress: (Double) -> Void = { _ in },
+                      isCancelled: () -> Bool = { false }) throws -> URL {
+        let fm = FileManager.default
+        let size = Int64((try? fm.attributesOfItem(atPath: source.path)[.size] as? NSNumber)?.int64Value ?? 0)
+        let parts = partCount(fileSize: size, partSize: partSize)
+        guard size > 0 else { throw ArchiveError.unreadable("“\(source.lastPathComponent)” is empty.") }
+        guard parts >= 2 else {
+            throw ArchiveError.unsupported("The file is smaller than one part. Choose a smaller part size.")
+        }
+        guard parts <= maxParts else {
+            throw ArchiveError.unsupported("That would make more than \(maxParts) parts. Choose a bigger part size.")
+        }
+
+        let name = source.lastPathComponent
+        let folder = ExtractionStore.uniqueURL(for: "\(name) parts", in: source.deletingLastPathComponent())
+        try fm.createDirectory(at: folder, withIntermediateDirectories: true)
+
+        do {
+            let input = try FileHandle(forReadingFrom: source)
+            defer { try? input.close() }
+            var written: Int64 = 0
+            let chunkSize = 4 << 20
+            for index in 1...parts {
+                let partURL = folder.appendingPathComponent(String(format: "%@.%03d", name, index))
+                guard fm.createFile(atPath: partURL.path, contents: nil) else {
+                    throw ArchiveError.unreadable("Couldn't create \(partURL.lastPathComponent).")
+                }
+                let out = try FileHandle(forWritingTo: partURL)
+                defer { try? out.close() }
+                var remaining = min(partSize, size - written)
+                while remaining > 0 {
+                    if isCancelled() { throw ArchiveError.cancelled }
+                    guard let chunk = try input.read(upToCount: Int(min(Int64(chunkSize), remaining))),
+                          !chunk.isEmpty else { break }
+                    try out.write(contentsOf: chunk)
+                    remaining -= Int64(chunk.count)
+                    written += Int64(chunk.count)
+                    progress(Double(written) / Double(size))
+                }
+            }
+        } catch {
+            try? fm.removeItem(at: folder)
+            throw error
+        }
+        return folder
+    }
+}

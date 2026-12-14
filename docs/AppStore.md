@@ -75,7 +75,7 @@ unrar,unarchiver,cbr,cbz,comic,manga,reader,iso,tar,gz,password,decompress,file,
 > **UNBOXR PRO: PAY ONCE, NO SUBSCRIPTION**
 > Opening and extracting archives is always free. An optional one-time Pro unlock adds the Face ID
 > Vault, batch extract, browsing archives in the Files app, creating password-protected ZIPs, and the
-> comics library with two-page spreads and manga mode. Try every Pro feature free for 7 days first:
+> comics library with two-page spreads and manga mode, and splitting big files into parts. Try every Pro feature free for 7 days first:
 > the trial costs nothing and doesn't renew.
 >
 > Available in English, Hindi and Spanish.

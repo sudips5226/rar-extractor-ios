@@ -21,6 +21,7 @@ Certificates, Identifiers & Profiles > Identifiers > **+**
 | App ID (App) | `app.unboxr.Preview` | none |
 | App ID (App) | `app.unboxr.Thumbnail` | none |
 | App ID (App) | `app.unboxr.Widgets` | App Groups |
+| App ID (App) | `app.unboxr.VaultShare` | App Groups (Share › UnboxR Vault) |
 
 Automatic signing can also create the App IDs on the first upload, but registering them yourself
 avoids surprises with the App Group.

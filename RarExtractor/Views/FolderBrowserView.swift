@@ -27,6 +27,9 @@ struct FolderBrowserView: View {
     @State private var zipPassword = ""
     @State private var store = Store.shared
     @State private var showPro = false
+    /// Split into Parts: the file waiting for a custom part size.
+    @State private var customSplitTarget: URL?
+    @State private var customSplitMB = ""
     @State private var infoMessage: String?
     @State private var renameTarget: URL?
     @State private var renameText = ""
@@ -270,6 +273,20 @@ struct FolderBrowserView: View {
                 if let target = renameTarget { rename(target, to: renameText) }
             }
         }
+        .alert("Part Size",
+               isPresented: Binding(get: { customSplitTarget != nil }, set: { if !$0 { customSplitTarget = nil } })) {
+            TextField("Size in MB", text: $customSplitMB)
+                .keyboardType(.numberPad)
+            Button("Split") {
+                if let url = customSplitTarget, let mb = Int64(customSplitMB.trimmingCharacters(in: .whitespaces)), mb > 0 {
+                    split(url, partSize: mb * 1_000_000)
+                }
+                customSplitTarget = nil
+            }
+            Button("Cancel", role: .cancel) { customSplitTarget = nil }
+        } message: {
+            Text("How big should each part be? For example 50 for 50 MB.")
+        }
         .alert("New Folder", isPresented: $showNewFolder) {
             TextField("Name", text: $newFolderName)
             Button("Cancel", role: .cancel) {}
@@ -332,6 +349,18 @@ struct FolderBrowserView: View {
             if ZipCreator.canCreate7zAndTar {
                 Button("7z (smaller)") { compress([url], as: .sevenZip) }
                 Button("TAR.GZ") { compress([url], as: .tarGz) }
+            }
+        }
+        if !url.isDirectory, url.fileSize > FolderBrowserView.splitPresets[0].bytes {
+            Menu("Split into Parts", systemImage: "square.split.2x1") {
+                ForEach(FolderBrowserView.splitPresets.filter { $0.bytes < url.fileSize }) { preset in
+                    Button(preset.label) { split(url, partSize: preset.bytes) }
+                }
+                Button("Custom Size…") {
+                    guard store.isPro else { showPro = true; return }
+                    customSplitMB = ""
+                    customSplitTarget = url
+                }
             }
         }
         if isVault {
@@ -468,6 +497,57 @@ struct FolderBrowserView: View {
                 break
             case .success(.copied):
                 infoMessage = String(localized: "Added to the Vault. This location doesn't allow removing files, so the original is still here too.")
+            case .failure(let error):
+                errorMessage = error.localizedDescription
+            }
+            reload()
+            router.refresh()
+        }
+    }
+
+    /// Part sizes offered in Split into Parts (decimal MB/GB, like file sizes in the Files app).
+    struct SplitPreset: Identifiable {
+        let label: LocalizedStringKey
+        let bytes: Int64
+        var id: Int64 { bytes }
+    }
+
+    static let splitPresets: [SplitPreset] = [
+        SplitPreset(label: "20 MB (email)", bytes: 20_000_000),
+        SplitPreset(label: "100 MB", bytes: 100_000_000),
+        SplitPreset(label: "500 MB", bytes: 500_000_000),
+        SplitPreset(label: "1 GB", bytes: 1_000_000_000),
+        SplitPreset(label: "4 GB (USB drives)", bytes: 4_000_000_000),
+    ]
+
+    /// Splits a file into "name.001", "name.002"… in a new "name parts" folder next to it.
+    private func split(_ url: URL, partSize: Int64) {
+        // Split into Parts is Pro.
+        guard store.isPro else { showPro = true; return }
+        let parts = FileSplitter.partCount(fileSize: url.fileSize, partSize: partSize)
+        guard parts <= FileSplitter.maxParts else {
+            errorMessage = String(localized: "That would make more than \(FileSplitter.maxParts) parts. Choose a bigger part size.")
+            return
+        }
+        busyMessage = String(localized: "Splitting…")
+        Task {
+            let result = await Task.detached(priority: .userInitiated) { () -> Result<URL, Error> in
+                let scoped = url.startAccessingSecurityScopedResource()
+                defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+                var lastShown = -1
+                return Result {
+                    try FileSplitter.split(url, partSize: partSize, progress: { fraction in
+                        let percent = Int(fraction * 100)
+                        guard percent != lastShown else { return }
+                        lastShown = percent
+                        Task { @MainActor in busyMessage = String(localized: "Splitting… \(percent)%") }
+                    })
+                }
+            }.value
+            busyMessage = nil
+            switch result {
+            case .success(let folder):
+                infoMessage = String(localized: "Split into \(parts) parts in “\(folder.lastPathComponent)”. To put them back together, open the .001 part in 7-Zip or WinRAR, or use Join Split Files in UnboxR.")
             case .failure(let error):
                 errorMessage = error.localizedDescription
             }
