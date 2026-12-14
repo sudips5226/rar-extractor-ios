@@ -18,13 +18,22 @@ name: Upload to TestFlight
 
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: "Mac to build on. Try Intel if Apple Silicon jobs get cancelled for lack of capacity."
+        type: choice
+        default: macos-15
+        options:
+          - macos-15
+          - macos-15-intel
+          - macos-26
 
 permissions:
   contents: read
 
 jobs:
   upload:
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 90
     env:
       TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
