@@ -1,9 +1,10 @@
 name: Build iOS app
 
-# Runs on every push, or by hand from the Actions tab ("Run workflow").
+# Runs on every push to main, on pull requests, or by hand from the Actions tab ("Run workflow").
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -244,6 +245,11 @@ jobs:
         run: |
           python3 scripts/make_samples.py samples
           python3 scripts/screenshots.py build-sim/Build/Products/Debug-iphonesimulator/RarExtractor.app samples shots
+
+      - name: Add App Store headlines
+        run: |
+          python3 -m pip install --quiet --user --break-system-packages pillow || python3 -m pip install --quiet pillow
+          python3 scripts/frame_screenshots.py shots shots/appstore
 
       - name: Save screenshots to the "screenshots" branch
         run: |

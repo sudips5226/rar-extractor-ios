@@ -22,6 +22,8 @@ struct ArchiveView: View {
     @State private var displayed: [ArchiveItem] = []
     @State private var showFinishedFolder = false
     @State private var connected = ConnectedFolders.shared
+    @State private var store = Store.shared
+    @State private var showPro = false
     @Environment(\.requestReview) private var requestReview
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
@@ -111,6 +113,7 @@ struct ArchiveView: View {
                     }
                 }
         }
+        .proSheet(isPresented: $showPro)
         .alert("Something Went Wrong",
                isPresented: Binding(get: { model.errorMessage != nil }, set: { if !$0 { model.errorMessage = nil } })) {
             Button("OK", role: .cancel) {}
@@ -272,6 +275,7 @@ struct ArchiveView: View {
                         Label("Read as Comic (\(summary.imagePages.count) pages)", systemImage: "book.fill")
                     }
                     Button {
+                        guard store.isPro else { showPro = true; return }
                         model.addToComics()
                     } label: {
                         Label("Add to Comics Library", systemImage: "books.vertical")
@@ -279,6 +283,7 @@ struct ArchiveView: View {
                 }
                 if FileProviderBridge.isAvailable && !summary.needsPassword && !summary.missingParts {
                     Button {
+                        guard store.isPro else { showPro = true; return }
                         model.showInFilesApp()
                     } label: {
                         Label("Show in Files App (browse without extracting)", systemImage: "externaldrive.connected.to.line.below")
