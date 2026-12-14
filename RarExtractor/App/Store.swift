@@ -2,21 +2,29 @@ import Foundation
 import Observation
 import StoreKit
 
-/// In-app purchases: an optional tip jar and a one-time "Pro" unlock.
+/// In-app purchases: a one-time "Pro" unlock, a free 7-day Pro trial, and an optional tip jar.
 ///
-/// Everything in the app stays free while `paywallEnabled` is false (the default).
-/// To charge for Pro later: create the products below in App Store Connect,
-/// set `paywallEnabled = true`, and check `Store.shared.isPro` where needed.
+/// Extracting archives is always free. Pro-only actions check `Store.shared.isPro` first;
+/// it's true while the trial runs or after buying Pro.
+///
+/// The trial follows App Store Review Guideline 3.1.1: it is a free non-consumable
+/// ("7-day Trial"), and the trial screen states its length, what locks afterwards and the Pro price
+/// before it starts. Because it is a purchase tied to the Apple ID, reinstalling doesn't restart it.
 @MainActor
 @Observable
 final class Store {
     static let shared = Store()
 
     /// Master switch. Off = no feature is locked and the Pro screen is hidden.
-    static let paywallEnabled = false
+    static let paywallEnabled = true
+
+    /// How long the free trial lasts.
+    static let trialLength: TimeInterval = 7 * 24 * 60 * 60
+    static let trialDays = 7
 
     static let tipIDs = ["tip.small", "tip.medium", "tip.large"].map(prefixed)
     static let proID = prefixed("pro.unlock")
+    static let trialID = prefixed("pro.trial")
 
     private static func prefixed(_ id: String) -> String {
         (Bundle.main.bundleIdentifier ?? "com.example.RarExtractor") + "." + id
@@ -24,12 +32,37 @@ final class Store {
 
     var tips: [Product] = []
     var pro: Product?
+    var trial: Product?
     var ownsPro = false
+    /// When the free trial started (nil = never started).
+    var trialStart: Date?
     var isLoading = false
     var lastMessage: String?
 
-    /// True when Pro features should be available.
-    var isPro: Bool { !Self.paywallEnabled || ownsPro }
+    /// True when Pro features should be available: bought, or inside the trial.
+    var isPro: Bool { !Self.paywallEnabled || ownsPro || isTrialActive || Self.screenshotPro }
+
+    #if DEBUG
+    /// Automated simulator screenshots (launch argument -screenshotPro YES) show Pro features.
+    private static let screenshotPro = UserDefaults.standard.bool(forKey: "screenshotPro")
+    #else
+    private static let screenshotPro = false
+    #endif
+
+    var isTrialActive: Bool {
+        guard let trialStart else { return false }
+        return Date() < trialStart.addingTimeInterval(Self.trialLength)
+    }
+
+    /// The trial was used and has run out.
+    var trialEnded: Bool { trialStart != nil && !isTrialActive }
+
+    /// Whole days left in the trial (at least 1 while it's running).
+    var trialDaysLeft: Int {
+        guard let trialStart, isTrialActive else { return 0 }
+        let left = trialStart.addingTimeInterval(Self.trialLength).timeIntervalSinceNow
+        return max(1, Int((left / 86_400).rounded(.up)))
+    }
 
     @ObservationIgnored private var updates: Task<Void, Never>?
 
@@ -49,9 +82,10 @@ final class Store {
         isLoading = true
         defer { isLoading = false }
         do {
-            let products = try await Product.products(for: Self.tipIDs + [Self.proID])
+            let products = try await Product.products(for: Self.tipIDs + [Self.proID, Self.trialID])
             tips = products.filter { Self.tipIDs.contains($0.id) }.sorted { $0.price < $1.price }
             pro = products.first { $0.id == Self.proID }
+            trial = products.first { $0.id == Self.trialID }
         } catch {
             tips = []
         }
@@ -60,13 +94,14 @@ final class Store {
 
     func refreshEntitlements() async {
         var owns = false
+        var started: Date?
         for await result in Transaction.currentEntitlements {
-            if case .verified(let transaction) = result, transaction.productID == Self.proID,
-               transaction.revocationDate == nil {
-                owns = true
-            }
+            guard case .verified(let transaction) = result, transaction.revocationDate == nil else { continue }
+            if transaction.productID == Self.proID { owns = true }
+            if transaction.productID == Self.trialID { started = transaction.originalPurchaseDate }
         }
         ownsPro = owns
+        trialStart = started
     }
 
     func buy(_ product: Product) async {
@@ -76,9 +111,13 @@ final class Store {
                 if case .verified(let transaction) = verification {
                     await transaction.finish()
                     await refreshEntitlements()
-                    lastMessage = Self.tipIDs.contains(product.id)
-                        ? String(localized: "Thank you for your support! ❤️")
-                        : String(localized: "Pro unlocked. Thank you!")
+                    if Self.tipIDs.contains(product.id) {
+                        lastMessage = String(localized: "Thank you for your support! ❤️")
+                    } else if product.id == Self.trialID {
+                        lastMessage = String(localized: "Your 7-day Pro trial has started.")
+                    } else {
+                        lastMessage = String(localized: "Pro unlocked. Thank you!")
+                    }
                 }
             case .userCancelled, .pending:
                 break
@@ -93,6 +132,12 @@ final class Store {
     func restore() async {
         try? await AppStore.sync()
         await refreshEntitlements()
-        lastMessage = ownsPro ? String(localized: "Pro restored.") : String(localized: "No previous purchase found.")
+        if ownsPro {
+            lastMessage = String(localized: "Pro restored.")
+        } else if isTrialActive {
+            lastMessage = String(localized: "Your Pro trial is active.")
+        } else {
+            lastMessage = String(localized: "No previous purchase found.")
+        }
     }
 }

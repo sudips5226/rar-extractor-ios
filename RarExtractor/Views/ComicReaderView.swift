@@ -12,14 +12,19 @@ struct ComicReaderView: View {
     @State private var page = 0
     @State private var showControls = true
     @State private var loader = PageLoader()
-    @AppStorage("comic.rightToLeft") private var rightToLeft = false
+    @AppStorage("comic.rightToLeft") private var rightToLeftPreference = false
     @AppStorage("comic.twoPage") private var twoPagePreference = true
+    @State private var store = Store.shared
+    @State private var showPro = false
+
+    /// Manga mode and two-page spreads are Pro features.
+    private var rightToLeft: Bool { store.isPro && rightToLeftPreference }
     @FocusState private var focused: Bool
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         GeometryReader { geometry in
-            let twoUp = twoPagePreference && geometry.size.width > geometry.size.height && pages.count > 2
+            let twoUp = store.isPro && twoPagePreference && geometry.size.width > geometry.size.height && pages.count > 2
             let spreads = makeSpreads(twoUp: twoUp)
             let spreadIndex = Binding<Int>(
                 get: { spreads.firstIndex { $0.contains(page) } ?? 0 },
@@ -64,6 +69,7 @@ struct ComicReaderView: View {
         .onKeyPress(.rightArrow) { turn(rightToLeft ? -1 : 1); return .handled }
         .onKeyPress(.space) { turn(1); return .handled }
         .onKeyPress(.escape) { dismiss(); return .handled }
+        .proSheet(isPresented: $showPro)
         .onAppear {
             focused = true
             if let progressKey {
@@ -112,8 +118,12 @@ struct ComicReaderView: View {
                 Spacer()
 
                 Menu {
-                    Toggle("Right to Left (Manga)", systemImage: "arrow.left", isOn: $rightToLeft)
-                    Toggle("Two Pages in Landscape", systemImage: "book.pages", isOn: $twoPagePreference)
+                    if store.isPro {
+                        Toggle("Right to Left (Manga)", systemImage: "arrow.left", isOn: $rightToLeftPreference)
+                        Toggle("Two Pages in Landscape", systemImage: "book.pages", isOn: $twoPagePreference)
+                    } else {
+                        Button("Manga Mode & Two-Page Spreads (Pro)", systemImage: "star") { showPro = true }
+                    }
                 } label: {
                     Image(systemName: "textformat.size")
                         .font(.headline)

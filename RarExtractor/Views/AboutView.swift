@@ -88,7 +88,7 @@ struct AboutView: View {
                 } header: {
                     Text("Support the App")
                 } footer: {
-                    Text("UnboxR is free with no ads. A tip helps cover the developer account that keeps it on the App Store.")
+                    Text("Extracting archives in UnboxR is free, with no ads. A tip helps cover the developer account that keeps it on the App Store.")
                 }
 
                 if Store.paywallEnabled {

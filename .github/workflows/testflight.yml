@@ -1,0 +1,134 @@
+name: Upload to TestFlight
+
+# Builds a signed App Store version and uploads it to App Store Connect (TestFlight).
+# Run it by hand: Actions tab > "Upload to TestFlight" > Run workflow.
+#
+# No Mac needed: Xcode signs with cloud-managed certificates using an App Store Connect API key.
+#
+# One-time setup (see docs/Release.md for step-by-step instructions):
+#   1. Set the real bundle ID:  sh scripts/set-bundle-id.sh com.yourcompany.unboxr
+#   2. Register the app ID, the 5 extension IDs and the App Group at developer.apple.com
+#   3. Create an App Store Connect API key with the "Admin" role
+#      (Admin is needed for Xcode to create the distribution certificate for you)
+#   4. Add these repository secrets (Settings > Secrets and variables > Actions):
+#        APPLE_TEAM_ID         your 10-character Team ID (developer.apple.com > Membership)
+#        ASC_KEY_ID            the API key's Key ID
+#        ASC_ISSUER_ID         the Issuer ID shown above the keys list
+#        ASC_PRIVATE_KEY       the full text of the downloaded AuthKey_XXXX.p8 file
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: macos-15
+    timeout-minutes: 90
+    env:
+      TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+      # Every upload needs a new build number; this counts up with each run of this workflow.
+      BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the setup
+        run: |
+          missing=""
+          for name in TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY; do
+            eval "value=\$$name"
+            [ -n "$value" ] || missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Missing repository secrets:$missing. See the top of .github/workflows/testflight.yml."
+            exit 1
+          fi
+          if grep -q "com.example" project.yml; then
+            echo "::error::The bundle ID is still the com.example placeholder. Run: sh scripts/set-bundle-id.sh com.yourcompany.unboxr"
+            exit 1
+          fi
+
+      - name: Use the newest stable Xcode on the runner
+        run: |
+          LATEST=$(ls -d /Applications/Xcode_*.app | grep -viE "beta|rc|release_candidate" | sort -V | tail -1)
+          echo "Selecting $LATEST"
+          sudo xcode-select -s "$LATEST"
+          xcodebuild -version
+
+      - name: Generate Xcode project
+        run: brew install xcodegen && xcodegen generate
+
+      - name: Save the API key
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          printf '%s\n' "$ASC_PRIVATE_KEY" > "$RUNNER_TEMP/keys/AuthKey.p8"
+          echo "KEY_PATH=$RUNNER_TEMP/keys/AuthKey.p8" >> "$GITHUB_ENV"
+
+      - name: Archive (signed)
+        run: |
+          xcodebuild archive \
+            -project RarExtractor.xcodeproj \
+            -scheme RarExtractor \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/UnboxR.xcarchive" \
+            -skipPackagePluginValidation -skipMacroValidation \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            DEVELOPMENT_TEAM="$TEAM_ID" \
+            CODE_SIGN_STYLE=Automatic \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            > archive.log 2>&1 || {
+              echo "::group::Errors"; grep -E -B2 -A8 "error:" archive.log | head -300; echo "::endgroup::"
+              tail -80 archive.log; exit 1; }
+          echo "Archived build $BUILD_NUMBER"
+
+      - name: Upload to App Store Connect
+        run: |
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>uploadSymbols</key><true/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict>
+          </plist>
+          EOF
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/UnboxR.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            > export.log 2>&1 || {
+              echo "::group::Errors"; grep -E -B2 -A8 "error" export.log | head -200; echo "::endgroup::"
+              tail -80 export.log; exit 1; }
+          tail -20 export.log
+          echo "Uploaded build $BUILD_NUMBER. It appears in App Store Connect > TestFlight after Apple processes it (usually 10-30 minutes)."
+
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testflight-logs
+          path: |
+            archive.log
+            export.log
+          if-no-files-found: ignore
+
+      - name: Remove the API key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"

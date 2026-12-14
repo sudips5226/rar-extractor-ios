@@ -69,6 +69,10 @@ struct RootView: View {
             if sizeClass == .regular && selection == nil { selection = .extracted }
         }
         .task {
+            // Know whether Pro was bought or the trial is running before any Pro button is tapped.
+            await Store.shared.load()
+        }
+        .task {
             FileProviderBridge.registerDomain()
             SpotlightIndexer.reindexAll()
             #if DEBUG
@@ -85,6 +89,8 @@ struct RootView: View {
         switch selection {
         case .extracted:
             FolderBrowserView(folder: ExtractionStore.documents, title: "Extracted Files")
+        // Always open, even without Pro: putting things in is the Pro part,
+        // so files people already added stay reachable after the trial ends.
         case .comics:
             ComicLibraryView()
         case .vault:
@@ -136,6 +142,8 @@ struct SidebarView: View {
     /// `importer` (on dismiss) before the picker hands back its result.
     @State private var importerMode: Importer?
     @State private var showSettings = false
+    @State private var store = Store.shared
+    @State private var showPro = false
     @AppStorage(AppSettings.Key.hasSeenWelcome) private var hasSeenWelcome = false
     @State private var recent: [URL] = []
 
@@ -177,6 +185,7 @@ struct SidebarView: View {
                 .keyboardShortcut("o", modifiers: .command)
 
                 Button {
+                    guard store.isPro else { showPro = true; return }
                     importerMode = .batch
                     importer = .batch
                 } label: {
@@ -353,6 +362,7 @@ struct SidebarView: View {
             }
         }
         .sheet(isPresented: $showSettings) { SettingsView() }
+        .proSheet(isPresented: $showPro)
         .sheet(isPresented: Binding(get: { !hasSeenWelcome && !isScreenshotRun }, set: { if !$0 { hasSeenWelcome = true } })) {
             WelcomeView()
         }

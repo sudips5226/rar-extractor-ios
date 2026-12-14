@@ -25,6 +25,8 @@ struct FolderBrowserView: View {
     @State private var selection = Set<URL>()
     @State private var confirmDeleteSelection = false
     @State private var zipPassword = ""
+    @State private var store = Store.shared
+    @State private var showPro = false
     @State private var infoMessage: String?
     @State private var renameTarget: URL?
     @State private var renameText = ""
@@ -217,6 +219,7 @@ struct FolderBrowserView: View {
         } message: {
             Text(isExternal ? "They'll be deleted from the cloud too." : "This can't be undone.")
         }
+        .proSheet(isPresented: $showPro)
         .alert("Password for the ZIP",
                isPresented: Binding(get: { passwordTarget != nil }, set: { if !$0 { passwordTarget = nil } })) {
             SecureField("Password", text: $zipPassword)
@@ -419,6 +422,8 @@ struct FolderBrowserView: View {
     }
 
     private func moveToVault(_ url: URL) {
+        // Moving into the Vault is Pro; moving out never is.
+        guard store.isPro else { showPro = true; return }
         do { try VaultStore.moveIn(url) } catch { errorMessage = error.localizedDescription }
         reload()
         router.refresh()
@@ -452,6 +457,7 @@ struct FolderBrowserView: View {
 
     private func askPassword(for urls: [URL]) {
         guard !urls.isEmpty else { return }
+        guard store.isPro else { showPro = true; return }
         zipPassword = ""
         passwordTarget = urls
     }
