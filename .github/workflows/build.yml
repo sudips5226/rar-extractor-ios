@@ -6,13 +6,19 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: "Mac to build on. Apple Silicon jobs are sometimes cancelled for lack of capacity; Intel is the fallback."
+        type: choice
+        default: macos-15
+        options: [macos-15, macos-15-intel, macos-26]
 
 permissions:
   contents: write   # to publish the .ipa as a GitHub Release and save screenshots
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -108,7 +114,7 @@ jobs:
   #  - RarKit against sample RARs (multi-part, missing parts, passwords, Unicode names)
   #  - password ZIPs: our AES ZIPs open in 7-Zip, and 7-Zip / Info-ZIP encrypted ZIPs open in our reader
   tests:
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -191,7 +197,7 @@ jobs:
 
   # The App Store fallback: same app without iOS's libarchive (see scripts/without-libarchive.sh).
   build-without-libarchive:
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -215,7 +221,7 @@ jobs:
   # Runs the app in iPad and iPhone simulators and saves screenshots to the
   # "screenshots" branch, so the layout can be checked without the devices.
   screenshots:
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 60
     continue-on-error: true
     steps:
