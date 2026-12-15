@@ -1,6 +1,0 @@
-/* App name under the icon */
-"CFBundleDisplayName" = "UnboxR";
-/* Face ID permission */
-"NSFaceIDUsageDescription" = "Face ID आपका निजी वॉल्ट खोलता है।";
-/* Photos permission */
-"NSPhotoLibraryAddUsageDescription" = "निकाली गई फ़ोटो और वीडियो को अपनी फ़ोटो लाइब्रेरी में सहेजें।";
