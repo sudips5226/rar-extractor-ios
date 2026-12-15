@@ -18,6 +18,10 @@ final class Store {
     /// Master switch. Off = no feature is locked and the Pro screen is hidden.
     static let paywallEnabled = true
 
+    /// Shows the tip jar in About. Off for launch: no tip products exist in App Store Connect yet.
+    /// To turn on, create the three tip products (see docs/Release.md) and set this to true.
+    static let tipsEnabled = false
+
     /// How long the free trial lasts.
     static let trialLength: TimeInterval = 7 * 24 * 60 * 60
     static let trialDays = 7
@@ -33,6 +37,8 @@ final class Store {
     var tips: [Product] = []
     var pro: Product?
     var trial: Product?
+    /// Products only need fetching once per launch (tips may not exist, so don't use them as the check).
+    private var hasLoadedProducts = false
     var ownsPro = false
     /// When the free trial started (nil = never started).
     var trialStart: Date?
@@ -78,7 +84,7 @@ final class Store {
     }
 
     func load() async {
-        guard tips.isEmpty, !isLoading else { return }
+        guard !hasLoadedProducts, !isLoading else { return }
         isLoading = true
         defer { isLoading = false }
         do {
@@ -86,6 +92,7 @@ final class Store {
             tips = products.filter { Self.tipIDs.contains($0.id) }.sorted { $0.price < $1.price }
             pro = products.first { $0.id == Self.proID }
             trial = products.first { $0.id == Self.trialID }
+            hasLoadedProducts = !products.isEmpty
         } catch {
             tips = []
         }
@@ -102,6 +109,8 @@ final class Store {
         }
         ownsPro = owns
         trialStart = started
+        // Let the share extension know, since it can't check purchases itself.
+        SharedProStatus.save(unlocked: !Self.paywallEnabled || owns, trialStart: started)
     }
 
     func buy(_ product: Product) async {

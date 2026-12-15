@@ -77,7 +77,7 @@ enum ArchiveImporter {
             let missing = SplitJoiner.missingPieces(pieces.map(\.number))
             guard missing.isEmpty else {
                 throw ArchiveError.unsupported(
-                    "Piece .\(String(format: "%03d", missing[0])) of “\(base)” is missing. Select all the pieces (.001, .002…) together.")
+                    "Piece .\(String(format: "%03d", missing[0])) of “\(base)” is missing. Select all the pieces (.001, .002…) together, or open their folder in UnboxR and tap any one of them.")
             }
             let joined = folder.appendingPathComponent("joined-\(UUID().uuidString)")
             try SplitJoiner.join(pieces.map(\.url), into: joined)

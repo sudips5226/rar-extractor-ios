@@ -18,13 +18,26 @@ name: Upload to TestFlight
 
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: "Mac to build on. Try Intel if Apple Silicon jobs get cancelled for lack of capacity."
+        type: choice
+        default: macos-15
+        options:
+          - macos-15
+          - macos-15-intel
+          - macos-26
+      include_vault_share:
+        description: "Include the Share › UnboxR Vault extension (needs app.unboxr.VaultShare registered with the App Group)."
+        type: boolean
+        default: true
 
 permissions:
   contents: read
 
 jobs:
   upload:
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 90
     env:
       TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
@@ -60,13 +73,26 @@ jobs:
           xcodebuild -version
 
       - name: Generate Xcode project
-        run: brew install xcodegen && xcodegen generate
+        run: |
+          if [ "${{ inputs.include_vault_share }}" = "false" ]; then
+            echo "Leaving out the VaultShare extension for this build"
+            sed -i '' '/      - target: VaultShare/d' project.yml
+          fi
+          brew install xcodegen && xcodegen generate
 
       - name: Save the API key
         run: |
           mkdir -p "$RUNNER_TEMP/keys"
           printf '%s\n' "$ASC_PRIVATE_KEY" > "$RUNNER_TEMP/keys/AuthKey.p8"
           echo "KEY_PATH=$RUNNER_TEMP/keys/AuthKey.p8" >> "$GITHUB_ENV"
+
+      - name: Remove old CI development certificates
+        # Xcode needs a development certificate to archive. Each run is a new machine, so the
+        # one made last time can't be used and blocks making a new one. See the script.
+        run: |
+          python3 -m pip install --quiet --user --break-system-packages pyjwt cryptography \
+            || python3 -m pip install --quiet pyjwt cryptography
+          python3 .github/scripts/revoke_ci_dev_certs.py
 
       - name: Archive (signed)
         run: |

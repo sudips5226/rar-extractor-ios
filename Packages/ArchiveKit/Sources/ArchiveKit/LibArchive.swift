@@ -99,11 +99,13 @@ public enum LibArchive {
     }
 
     /// Compresses a file or folder (keeping the folder's name at the top).
+    /// `progress` gets the share done so far (0…1) and the file being added.
     public static func create(
         _ format: OutputFormat,
         from item: URL,
         to target: URL,
-        isCancelled: () -> Bool = { false }
+        isCancelled: () -> Bool = { false },
+        progress: (Double, String) -> Void = { _, _ in }
     ) throws {
         guard let handle = archive_write_new() else { throw LibArchiveError.writeFailed("Out of memory.") }
         defer { _ = archive_write_free(handle) }
@@ -141,6 +143,15 @@ public enum LibArchive {
             }
         }
 
+        // Total size, for the progress bar.
+        var totalBytes: Int64 = 0
+        for entryInfo in items where !entryInfo.isDirectory {
+            let size = (try? FileManager.default.attributesOfItem(atPath: entryInfo.url.path))?[.size] as? NSNumber
+            totalBytes += size?.int64Value ?? 0
+        }
+        var doneBytes: Int64 = 0
+        progress(0, "")
+
         for entryInfo in items {
             if isCancelled() {
                 try? FileManager.default.removeItem(at: target)
@@ -176,6 +187,11 @@ public enum LibArchive {
                     }
                     let written = chunk.withUnsafeBytes { archive_write_data(handle, $0.baseAddress, $0.count) }
                     guard written >= 0 else { throw LibArchiveError.writeFailed(errorString(handle)) }
+                    doneBytes += Int64(chunk.count)
+                    if totalBytes > 0 {
+                        // Held just below 100% until the archive is closed (7z finishes its work there).
+                        progress(min(Double(doneBytes) / Double(totalBytes), 0.99), entryInfo.url.lastPathComponent)
+                    }
                 }
             }
             _ = archive_write_finish_entry(handle)
@@ -184,6 +200,7 @@ public enum LibArchive {
         guard archive_write_close(handle) == ARCHIVE_OK else {
             throw LibArchiveError.writeFailed(errorString(handle))
         }
+        progress(1, "")
     }
 
     // MARK: - Helpers

@@ -21,6 +21,7 @@ Certificates, Identifiers & Profiles > Identifiers > **+**
 | App ID (App) | `app.unboxr.Preview` | none |
 | App ID (App) | `app.unboxr.Thumbnail` | none |
 | App ID (App) | `app.unboxr.Widgets` | App Groups |
+| App ID (App) | `app.unboxr.VaultShare` | App Groups (Share › UnboxR Vault) |
 
 Automatic signing can also create the App IDs on the first upload, but registering them yourself
 avoids surprises with the App Group.
@@ -47,11 +48,14 @@ App Store Connect > your app > Monetization > In-App Purchases. Product IDs star
 
 | Product ID | Type | Reference name / display name | Price |
 |---|---|---|---|
-| `app.unboxr.pro.unlock` | Non-Consumable | UnboxR Pro | ₹299 / $3.99 |
+| `app.unboxr.pro.unlock` | Non-Consumable | UnboxR Pro | ₹199 (base: India; Apple sets other countries) |
 | `app.unboxr.pro.trial` | Non-Consumable | **7-day Trial** | Free |
 | `app.unboxr.tip.small` | Consumable | Small Tip | ₹99 / $0.99 |
 | `app.unboxr.tip.medium` | Consumable | Medium Tip | ₹249 / $2.99 |
 | `app.unboxr.tip.large` | Consumable | Large Tip | ₹499 / $5.99 |
+
+**Tips are off for launch** (`Store.tipsEnabled = false`), so only create Pro and the trial for now.
+To add tips later: create the three tip products, set `tipsEnabled` to true, and ship an update.
 
 The trial must be named in the form "7-day Trial" (App Store Review Guideline 3.1.1).
 For each one add a screenshot of the Pro screen (review screenshot) and a short description.

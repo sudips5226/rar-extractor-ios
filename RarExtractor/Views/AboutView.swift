@@ -67,28 +67,30 @@ struct AboutView: View {
                     }
                 }
 
-                Section {
-                    if store.tips.isEmpty {
-                        Text(store.isLoading ? "Loading…" : "Tips will appear here once the app is on the App Store.")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                    } else {
-                        ForEach(store.tips, id: \.id) { tip in
-                            Button {
-                                Task { await store.buy(tip) }
-                            } label: {
-                                HStack {
-                                    Text(tip.displayName)
-                                    Spacer()
-                                    Text(tip.displayPrice).foregroundStyle(.secondary)
+                if Store.tipsEnabled {
+                    Section {
+                        if store.tips.isEmpty {
+                            Text(store.isLoading ? "Loading…" : "Tips will appear here once the app is on the App Store.")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        } else {
+                            ForEach(store.tips, id: \.id) { tip in
+                                Button {
+                                    Task { await store.buy(tip) }
+                                } label: {
+                                    HStack {
+                                        Text(tip.displayName)
+                                        Spacer()
+                                        Text(tip.displayPrice).foregroundStyle(.secondary)
+                                    }
                                 }
                             }
                         }
+                    } header: {
+                        Text("Support the App")
+                    } footer: {
+                        Text("Extracting archives in UnboxR is free, with no ads. A tip helps cover the developer account that keeps it on the App Store.")
                     }
-                } header: {
-                    Text("Support the App")
-                } footer: {
-                    Text("Extracting archives in UnboxR is free, with no ads. A tip helps cover the developer account that keeps it on the App Store.")
                 }
 
                 if Store.paywallEnabled {

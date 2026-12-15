@@ -10,13 +10,14 @@
 	<array/>
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array>
-		<!-- Settings and app state, read only by this app -->
+		<!-- Settings and app state; Pro status shared with the app's own extensions through the App Group -->
 		<dict>
 			<key>NSPrivacyAccessedAPIType</key>
 			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
 			<key>NSPrivacyAccessedAPITypeReasons</key>
 			<array>
 				<string>CA92.1</string>
+				<string>1C8F.1</string>
 			</array>
 		</dict>
 		<!-- File dates: sorting and showing files in our own folders and in archives/folders the user picked -->

@@ -23,6 +23,7 @@ struct RootView: View {
     @State private var columns: NavigationSplitViewVisibility = .all
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.scenePhase) private var scenePhase
+    @State private var compression = CompressionManager.shared
 
     var body: some View {
         @Bindable var router = router
@@ -36,6 +37,18 @@ struct RootView: View {
             .id(selection)
         }
         .navigationSplitViewStyle(.balanced)
+        // Compressing runs app-wide; its progress sits at the bottom of every screen.
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            CompressionBar()
+        }
+        .animation(.default, value: compression.current?.id)
+        .onChange(of: compression.finishedCount) { _, _ in router.refresh() }
+        .alert(compression.message?.isError == true ? LocalizedStringKey("Couldn't Compress") : LocalizedStringKey("Archive Saved"),
+               isPresented: Binding(get: { compression.message != nil }, set: { if !$0 { compression.message = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(compression.message?.text ?? "")
+        }
         .environment(router)
         .environment(vault)
         .sheet(item: $router.openedArchive, onDismiss: { router.refresh() }) { opened in

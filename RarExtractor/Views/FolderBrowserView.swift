@@ -27,6 +27,9 @@ struct FolderBrowserView: View {
     @State private var zipPassword = ""
     @State private var store = Store.shared
     @State private var showPro = false
+    /// Split into Parts: the file waiting for a custom part size.
+    @State private var customSplitTarget: URL?
+    @State private var customSplitMB = ""
     @State private var infoMessage: String?
     @State private var renameTarget: URL?
     @State private var renameText = ""
@@ -34,6 +37,18 @@ struct FolderBrowserView: View {
     @State private var newFolderName = ""
     @State private var download: CloudDownload.Status?
     @State private var downloadTracker: CloudDownload?
+    @State private var pendingCompress: PendingCompress?
+    @State private var passwordEstimate: String?
+    @State private var passwordSize: CompressionEstimate.Size?
+
+    /// A compression waiting for the user to confirm, after seeing the time estimate.
+    struct PendingCompress {
+        let urls: [URL]
+        let format: ZipCreator.Format
+        let title: String
+        let size: CompressionEstimate.Size
+        let seconds: Double
+    }
 
     private var isVault: Bool { VaultStore.contains(folder) }
     /// Google Drive, OneDrive, iCloud Drive… rather than the app's own folder.
@@ -225,11 +240,24 @@ struct FolderBrowserView: View {
             SecureField("Password", text: $zipPassword)
             Button("Cancel", role: .cancel) { zipPassword = "" }
             Button("Create") {
-                if let target = passwordTarget { compressWithPassword(target, password: zipPassword) }
+                if let target = passwordTarget { compressWithPassword(target, password: zipPassword, size: passwordSize) }
                 zipPassword = ""
             }
         } message: {
             Text("Creates an AES-256 encrypted ZIP. Anyone opening it will need this password.")
+                + Text(passwordEstimate.map { "\n\n" + $0 } ?? "")
+        }
+        .alert("Start Compressing?",
+               isPresented: Binding(get: { pendingCompress != nil }, set: { if !$0 { pendingCompress = nil } })) {
+            Button("Cancel", role: .cancel) {}
+            Button("Start") {
+                if let job = pendingCompress {
+                    runCompression(job.urls, format: job.format, busy: job.title, size: job.size)
+                }
+                pendingCompress = nil
+            }
+        } message: {
+            Text(pendingCompress.map { estimateMessage($0) } ?? "")
         }
         .alert("Archive Created",
                isPresented: Binding(get: { infoMessage != nil }, set: { if !$0 { infoMessage = nil } })) {
@@ -244,6 +272,20 @@ struct FolderBrowserView: View {
             Button("Rename") {
                 if let target = renameTarget { rename(target, to: renameText) }
             }
+        }
+        .alert("Part Size",
+               isPresented: Binding(get: { customSplitTarget != nil }, set: { if !$0 { customSplitTarget = nil } })) {
+            TextField("Size in MB", text: $customSplitMB)
+                .keyboardType(.numberPad)
+            Button("Split") {
+                if let url = customSplitTarget, let mb = Int64(customSplitMB.trimmingCharacters(in: .whitespaces)), mb > 0 {
+                    split(url, partSize: mb * 1_000_000)
+                }
+                customSplitTarget = nil
+            }
+            Button("Cancel", role: .cancel) { customSplitTarget = nil }
+        } message: {
+            Text("How big should each part be? For example 50 for 50 MB.")
         }
         .alert("New Folder", isPresented: $showNewFolder) {
             TextField("Name", text: $newFolderName)
@@ -309,15 +351,42 @@ struct FolderBrowserView: View {
                 Button("TAR.GZ") { compress([url], as: .tarGz) }
             }
         }
+        if !url.isDirectory, url.fileSize > FolderBrowserView.splitPresets[0].bytes {
+            Menu("Split into Parts", systemImage: "square.split.2x1") {
+                ForEach(FolderBrowserView.splitPresets.filter { $0.bytes < url.fileSize }) { preset in
+                    Button(preset.label) { split(url, partSize: preset.bytes) }
+                }
+                Button("Custom Size…") {
+                    guard store.isPro else { showPro = true; return }
+                    customSplitMB = ""
+                    customSplitTarget = url
+                }
+            }
+        }
         if isVault {
             Button("Move Out of Vault", systemImage: "lock.open") { moveOutOfVault(url) }
-        } else if !isExternal {
+        } else {
+            // Also offered in connected folders (iCloud Drive, On My iPhone, …).
             Button("Move to Vault", systemImage: "lock.shield") { moveToVault(url) }
         }
         Button("Delete", systemImage: "trash", role: .destructive) { deleteItems([url]) }
     }
 
     private func open(_ url: URL) {
+        // A part of a multi-part set (.001/.002…, .part1.rar…, .rar + .r00…): open all of them.
+        if let parts = VolumeSiblings.parts(of: url) {
+            if let piece = SplitJoiner.parse(url.lastPathComponent),
+               !ArchiveExtensions.isArchive(URL(fileURLWithPath: piece.base)) {
+                joinHere(parts, as: piece.base)   // e.g. movie.mp4.001 → movie.mp4
+            } else {
+                router.open(parts)
+            }
+            return
+        }
+        if let piece = SplitJoiner.parse(url.lastPathComponent) {
+            errorMessage = String(localized: "Only one part of “\(piece.base)” is in this folder. Put all the parts (.001, .002…) in the same folder, then tap one again.")
+            return
+        }
         if ArchiveExtensions.isArchive(url) {
             router.open([url])   // the archive screen shows its own download progress
         } else if isExternal {
@@ -424,9 +493,115 @@ struct FolderBrowserView: View {
     private func moveToVault(_ url: URL) {
         // Moving into the Vault is Pro; moving out never is.
         guard store.isPro else { showPro = true; return }
-        do { try VaultStore.moveIn(url) } catch { errorMessage = error.localizedDescription }
-        reload()
-        router.refresh()
+        guard isExternal else {
+            do { try VaultStore.moveIn(url) } catch { errorMessage = error.localizedDescription }
+            reload()
+            router.refresh()
+            return
+        }
+        // A connected folder: coordinated move (cloud-aware), copying if the original can't be removed.
+        busyMessage = String(localized: "Moving to Vault…")
+        Task {
+            let outcome = await Task.detached(priority: .userInitiated) { () -> Result<VaultStore.AddResult, Error> in
+                Result { try VaultStore.add(from: url) }
+            }.value
+            busyMessage = nil
+            switch outcome {
+            case .success(.moved):
+                break
+            case .success(.copied):
+                infoMessage = String(localized: "Added to the Vault. This location doesn't allow removing files, so the original is still here too.")
+            case .failure(let error):
+                errorMessage = error.localizedDescription
+            }
+            reload()
+            router.refresh()
+        }
+    }
+
+    /// Part sizes offered in Split into Parts (decimal MB/GB, like file sizes in the Files app).
+    struct SplitPreset: Identifiable {
+        let label: LocalizedStringKey
+        let bytes: Int64
+        var id: Int64 { bytes }
+    }
+
+    static let splitPresets: [SplitPreset] = [
+        SplitPreset(label: "20 MB (email)", bytes: 20_000_000),
+        SplitPreset(label: "100 MB", bytes: 100_000_000),
+        SplitPreset(label: "500 MB", bytes: 500_000_000),
+        SplitPreset(label: "1 GB", bytes: 1_000_000_000),
+        SplitPreset(label: "4 GB (USB drives)", bytes: 4_000_000_000),
+    ]
+
+    /// Joins numbered parts of a file that isn't an archive (a video, a document…) into one file
+    /// in this folder. Written to temporary storage first so iCloud only sees the finished file.
+    private func joinHere(_ parts: [URL], as name: String) {
+        let missing = SplitJoiner.missingPieces(parts.compactMap { SplitJoiner.parse($0.lastPathComponent)?.number })
+        guard missing.isEmpty else {
+            errorMessage = String(localized: "Part .\(String(format: "%03d", missing[0])) of “\(name)” is missing from this folder.")
+            return
+        }
+        busyMessage = String(localized: "Joining parts…")
+        let destinationFolder = folder
+        Task {
+            let result = await Task.detached(priority: .userInitiated) { () -> Result<URL, Error> in
+                Result {
+                    let temp = FileManager.default.temporaryDirectory.appendingPathComponent("join-\(UUID().uuidString)")
+                    try SplitJoiner.join(parts, into: temp)
+                    let target = ExtractionStore.uniqueURL(for: name, in: destinationFolder)
+                    do { return try CoordinatedFiles.move(temp, to: target) } catch {
+                        try? FileManager.default.removeItem(at: temp)
+                        throw error
+                    }
+                }
+            }.value
+            busyMessage = nil
+            switch result {
+            case .success(let joined):
+                infoMessage = String(localized: "Joined \(parts.count) parts into “\(joined.lastPathComponent)”.")
+            case .failure(let error):
+                errorMessage = error.localizedDescription
+            }
+            reload()
+            router.refresh()
+        }
+    }
+
+    /// Splits a file into "name.001", "name.002"… in a new "name parts" folder next to it.
+    private func split(_ url: URL, partSize: Int64) {
+        // Split into Parts is Pro.
+        guard store.isPro else { showPro = true; return }
+        let parts = FileSplitter.partCount(fileSize: url.fileSize, partSize: partSize)
+        guard parts <= FileSplitter.maxParts else {
+            errorMessage = String(localized: "That would make more than \(FileSplitter.maxParts) parts. Choose a bigger part size.")
+            return
+        }
+        busyMessage = String(localized: "Splitting…")
+        Task {
+            let result = await Task.detached(priority: .userInitiated) { () -> Result<URL, Error> in
+                let scoped = url.startAccessingSecurityScopedResource()
+                defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+                var lastShown = -1
+                return Result {
+                    try FileSplitter.split(url, partSize: partSize, progress: { fraction in
+                        let percent = Int(fraction * 100)
+                        guard percent != lastShown else { return }
+                        lastShown = percent
+                        Task { @MainActor in busyMessage = String(localized: "Splitting… \(percent)%") }
+                    })
+                }
+            }.value
+            busyMessage = nil
+            switch result {
+            case .success(let folder):
+                infoMessage = String(localized: "Split into \(parts) parts in “\(folder.lastPathComponent)”. To put them back together, open the .001 part in 7-Zip or WinRAR, or use Join Split Files in UnboxR.")
+            case .failure(let error):
+                errorMessage = error.localizedDescription
+            }
+            reload()
+            router.refresh()
+        }
     }
 
     private func moveOutOfVault(_ url: URL) {
@@ -459,7 +634,17 @@ struct FolderBrowserView: View {
         guard !urls.isEmpty else { return }
         guard store.isPro else { showPro = true; return }
         zipPassword = ""
+        passwordEstimate = nil
+        passwordSize = nil
         passwordTarget = urls
+        // Fill in the time estimate while the user types the password.
+        Task {
+            let size = await Task.detached(priority: .userInitiated) { CompressionEstimate.measure(urls) }.value
+            guard passwordTarget == urls else { return }
+            passwordSize = size
+            let seconds = CompressionEstimate.seconds(for: size, format: .encryptedZip(password: ""))
+            passwordEstimate = String(localized: "\(StorageCheck.format(size.bytes)). It should take \(CompressionEstimate.describe(seconds)).")
+        }
     }
 
     enum CompressFormat { case zip, sevenZip, tarGz }
@@ -471,45 +656,50 @@ struct FolderBrowserView: View {
         case .sevenZip: target = .sevenZip
         case .tarGz: target = .tarGz
         }
-        runCompression(urls, format: target, busy: String(localized: "Compressing…"))
+        confirmThenCompress(urls, format: target, title: String(localized: "Compressing…"))
     }
 
-    private func compressWithPassword(_ urls: [URL], password: String) {
+    /// Measures the items and shows how long compressing should take before it
+    /// starts. Quick jobs (under about 5 seconds) start straight away.
+    private func confirmThenCompress(_ urls: [URL], format: ZipCreator.Format, title: String) {
+        guard !urls.isEmpty else { return }
+        busyMessage = String(localized: "Checking size…")
+        Task {
+            let size = await Task.detached(priority: .userInitiated) { CompressionEstimate.measure(urls) }.value
+            busyMessage = nil
+            let seconds = CompressionEstimate.seconds(for: size, format: format)
+            if seconds < 5 {
+                runCompression(urls, format: format, busy: title, size: size)
+            } else {
+                pendingCompress = PendingCompress(urls: urls, format: format, title: title, size: size, seconds: seconds)
+            }
+        }
+    }
+
+    private func estimateMessage(_ job: PendingCompress) -> String {
+        var text = String(localized: "\(StorageCheck.format(job.size.bytes)) to \(CompressionEstimate.formatName(job.format)). It should take \(CompressionEstimate.describe(job.seconds)).")
+        if case .sevenZip = job.format {
+            let zipSeconds = CompressionEstimate.seconds(for: job.size, format: .zip)
+            text += "\n\n" + String(localized: "ZIP would take \(CompressionEstimate.describe(zipSeconds)), but the file would be bigger.")
+        }
+        return text
+    }
+
+    private func compressWithPassword(_ urls: [URL], password: String, size: CompressionEstimate.Size?) {
         guard !password.isEmpty else { return }
-        runCompression(urls, format: .encryptedZip(password: password), busy: String(localized: "Encrypting…"))
+        runCompression(urls, format: .encryptedZip(password: password), busy: String(localized: "Encrypting…"), size: size)
     }
 
-    private func runCompression(_ urls: [URL], format: ZipCreator.Format, busy: String) {
-        guard let url = urls.first else { return }
-        busyMessage = busy
+    /// Hands the work to the app-wide queue, so this screen stays usable
+    /// (and you can leave it) while compressing runs.
+    private func runCompression(_ urls: [URL], format: ZipCreator.Format, busy: String,
+                                size: CompressionEstimate.Size? = nil) {
+        guard !urls.isEmpty else { return }
         if isSelecting {
             isSelecting = false
             selection.removeAll()
         }
-        Task {
-            do {
-                let result = try await Task.detached(priority: .userInitiated) {
-                    try ZipCreator.compress(urls, as: format)
-                }.value
-                if result.movedElsewhere {
-                    let parent = result.archive.deletingLastPathComponent().standardizedFileURL
-                    let place: String
-                    if parent == folder.standardizedFileURL {
-                        place = String(localized: "this folder")
-                    } else if parent == ExtractionStore.documents.standardizedFileURL {
-                        place = String(localized: "Extracted Files")
-                    } else {
-                        place = parent.lastPathComponent
-                    }
-                    infoMessage = String(localized: "Saved “\(result.archive.lastPathComponent)” in \(place), because iOS doesn't let the app save next to “\(url.lastPathComponent)”.")
-                }
-            } catch {
-                errorMessage = String(localized: "Couldn't create the archive: \(error.localizedDescription)")
-            }
-            busyMessage = nil
-            reload()
-            router.refresh()
-        }
+        CompressionManager.shared.enqueue(urls, as: format, title: busy, from: folder, size: size)
     }
 
     /// Jumps to this folder in Apple's Files app (uses the shareddocuments:// scheme).

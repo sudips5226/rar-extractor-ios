@@ -59,6 +59,7 @@ targets:
       - target: ArchivePreview
       - target: ArchiveThumbnail
       - target: RarWidgets
+      - target: VaultShare
     settings:
       groups: [common]
       base:
@@ -89,6 +90,25 @@ targets:
       base:
         INFOPLIST_FILE: ExtractAction/Info.plist
         PRODUCT_BUNDLE_IDENTIFIER: app.unboxr.ExtractAction
+
+  # Share sheet › "UnboxR Vault": add files, photos and videos to the Vault
+  VaultShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: PrivacyManifests/VaultShare/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: VaultShare
+        excludes: [Info.plist, "*.entitlements"]
+      - path: RarExtractor/Shared/Services/AppGroup.swift
+      - path: RarExtractor/Shared/Services/VaultInbox.swift
+      - path: Localization
+    settings:
+      groups: [common, extension]
+      base:
+        INFOPLIST_FILE: VaultShare/Info.plist
+        CODE_SIGN_ENTITLEMENTS: VaultShare/VaultShare.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: app.unboxr.VaultShare
 
   # Files app › Browse › UnboxR (archives as folders)
   ArchiveFileProvider:

@@ -59,3 +59,150 @@ enum SplitJoiner {
         }
     }
 }
+
+/// Splits a file into numbered parts: "movie.7z" → "movie.7z.001", "movie.7z.002"…
+///
+/// This is the same layout 7-Zip's "split to volumes" makes, so 7-Zip, WinRAR, The Unarchiver
+/// and UnboxR (Join Split Files) can put the parts back together; for a .zip or .7z, 7-Zip opens
+/// the .001 part directly. (Making multi-part *RAR* archives isn't possible: only RARLAB's own
+/// software may create RAR files.)
+enum FileSplitter {
+    /// At most 999 parts, so names stay ".001"–".999".
+    static let maxParts = 999
+
+    static func partCount(fileSize: Int64, partSize: Int64) -> Int {
+        guard partSize > 0 else { return 0 }
+        return Int((fileSize + partSize - 1) / partSize)
+    }
+
+    /// Writes the parts into a new folder "<name> parts" next to the file and returns that folder.
+    static func split(_ source: URL, partSize: Int64,
+                      progress: (Double) -> Void = { _ in },
+                      isCancelled: () -> Bool = { false }) throws -> URL {
+        let fm = FileManager.default
+        let size = Int64((try? fm.attributesOfItem(atPath: source.path)[.size] as? NSNumber)?.int64Value ?? 0)
+        let parts = partCount(fileSize: size, partSize: partSize)
+        guard size > 0 else { throw ArchiveError.unreadable("“\(source.lastPathComponent)” is empty.") }
+        guard parts >= 2 else {
+            throw ArchiveError.unsupported("The file is smaller than one part. Choose a smaller part size.")
+        }
+        guard parts <= maxParts else {
+            throw ArchiveError.unsupported("That would make more than \(maxParts) parts. Choose a bigger part size.")
+        }
+
+        let name = source.lastPathComponent
+        // Write everything into a private temporary folder first, then move the finished folder
+        // into place in one coordinated step. Writing straight into iCloud Drive makes iCloud try
+        // to upload half-written parts (they show "Error" in the Files app).
+        let folder = fm.temporaryDirectory.appendingPathComponent("split-\(UUID().uuidString)", isDirectory: true)
+        try fm.createDirectory(at: folder, withIntermediateDirectories: true)
+
+        do {
+            let input = try FileHandle(forReadingFrom: source)
+            defer { try? input.close() }
+            var written: Int64 = 0
+            let chunkSize = 4 << 20
+            for index in 1...parts {
+                let partURL = folder.appendingPathComponent(String(format: "%@.%03d", name, index))
+                guard fm.createFile(atPath: partURL.path, contents: nil) else {
+                    throw ArchiveError.unreadable("Couldn't create \(partURL.lastPathComponent).")
+                }
+                let out = try FileHandle(forWritingTo: partURL)
+                defer { try? out.close() }
+                var remaining = min(partSize, size - written)
+                while remaining > 0 {
+                    if isCancelled() { throw ArchiveError.cancelled }
+                    guard let chunk = try input.read(upToCount: Int(min(Int64(chunkSize), remaining))),
+                          !chunk.isEmpty else { break }
+                    try out.write(contentsOf: chunk)
+                    remaining -= Int64(chunk.count)
+                    written += Int64(chunk.count)
+                    progress(Double(written) / Double(size))
+                }
+            }
+        } catch {
+            try? fm.removeItem(at: folder)
+            throw error
+        }
+        let destination = ExtractionStore.uniqueURL(for: "\(name) parts", in: source.deletingLastPathComponent())
+        do {
+            return try CoordinatedFiles.move(folder, to: destination)
+        } catch {
+            try? fm.removeItem(at: folder)
+            throw error
+        }
+    }
+}
+
+/// Moves finished files into folders that may belong to iCloud Drive or another provider.
+/// File coordination tells the provider about the new item once it's complete, so it syncs cleanly.
+enum CoordinatedFiles {
+    static func move(_ item: URL, to destination: URL) throws -> URL {
+        var coordinationError: NSError?
+        var moveError: Error?
+        NSFileCoordinator().coordinate(writingItemAt: destination, options: .forReplacing,
+                                       error: &coordinationError) { target in
+            do { try FileManager.default.moveItem(at: item, to: target) } catch { moveError = error }
+        }
+        if let coordinationError { throw coordinationError }
+        if let moveError { throw moveError }
+        return destination
+    }
+}
+
+/// Finds every part of a multi-part set in the same folder, so opening any one part opens them all:
+/// "name.001", "name.002"…, "name.part1.rar", "name.part2.rar"…, or "name.rar" with "name.r00", "name.r01"…
+enum VolumeSiblings {
+    /// All parts of the set that `url` belongs to, sorted, or nil if it isn't part of a set
+    /// (or no other part is in the folder).
+    static func parts(of url: URL) -> [URL]? {
+        let name = url.lastPathComponent
+        let folder = url.deletingLastPathComponent()
+        guard let names = try? FileManager.default.contentsOfDirectory(atPath: folder.path) else { return nil }
+
+        var matches: [String] = []
+        if let piece = SplitJoiner.parse(name) {
+            matches = names.filter { SplitJoiner.parse($0)?.base == piece.base }
+            matches.sort { (SplitJoiner.parse($0)?.number ?? 0) < (SplitJoiner.parse($1)?.number ?? 0) }
+        } else if let prefix = newStyleRarPrefix(name) {
+            matches = names.filter { newStyleRarPrefix($0) == prefix }
+            matches.sort { partNumber($0) < partNumber($1) }
+        } else if let stem = oldStyleRarStem(name) {
+            matches = names.filter { oldStyleRarStem($0) == stem }
+            // name.rar first, then .r00, .r01…
+            matches.sort { oldStyleOrder($0) < oldStyleOrder($1) }
+            guard matches.contains(where: { !$0.lowercased().hasSuffix(".rar") }) else { return nil }
+        } else {
+            return nil
+        }
+        guard matches.count > 1 else { return nil }
+        return matches.map { folder.appendingPathComponent($0) }
+    }
+
+    /// "Movie.part3.rar" → "movie"
+    private static func newStyleRarPrefix(_ name: String) -> String? {
+        let lower = name.lowercased()
+        guard let range = lower.range(of: #"\.part\d+\.rar$"#, options: .regularExpression) else { return nil }
+        return String(lower[..<range.lowerBound])
+    }
+
+    private static func partNumber(_ name: String) -> Int {
+        guard let range = name.lowercased().range(of: #"\d+(?=\.rar$)"#, options: .regularExpression) else { return 0 }
+        return Int(name.lowercased()[range]) ?? 0
+    }
+
+    /// "Movie.rar" or "Movie.r05" → "movie" (not new-style ".partN.rar" names).
+    private static func oldStyleRarStem(_ name: String) -> String? {
+        let lower = name.lowercased()
+        guard newStyleRarPrefix(lower) == nil,
+              let range = lower.range(of: #"\.(rar|r\d{2,3})$"#, options: .regularExpression) else { return nil }
+        return String(lower[..<range.lowerBound])
+    }
+
+    private static func oldStyleOrder(_ name: String) -> Int {
+        let lower = name.lowercased()
+        if lower.hasSuffix(".rar") { return -1 }
+        guard let range = lower.range(of: #"\d+$"#, options: .regularExpression) else { return 0 }
+        return Int(lower[range]) ?? 0
+    }
+}

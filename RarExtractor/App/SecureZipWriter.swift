@@ -19,11 +19,13 @@ enum SecureZipWriter {
     }
 
     /// Zips `item` (a file or folder) into `target`, encrypting every file.
+    /// `progress` gets the share done so far (0…1) and the file being added.
     static func create(
         from item: URL,
         to target: URL,
         password: String,
-        isCancelled: () -> Bool = { false }
+        isCancelled: () -> Bool = { false },
+        progress: (Double, String) -> Void = { _, _ in }
     ) throws {
         guard !password.isEmpty else { throw ArchiveError.passwordRequired }
         let fm = FileManager.default
@@ -59,6 +61,15 @@ enum SecureZipWriter {
             try? out.close()
             if !finished { try? fm.removeItem(at: target) }
         }
+
+        // Total size, for the progress bar.
+        var totalBytes: UInt64 = 0
+        for (_, url, isDir) in entries where !isDir {
+            let size = (try? fm.attributesOfItem(atPath: url.path))?[.size] as? NSNumber
+            totalBytes += size?.uint64Value ?? 0
+        }
+        var doneBytes: UInt64 = 0
+        progress(0, "")
 
         var records: [Record] = []
         for (path, url, isDir) in entries {
@@ -112,6 +123,10 @@ enum SecureZipWriter {
                 if isCancelled() { throw ArchiveError.cancelled }
                 let chunk = try input.read(upToCount: 1 << 20) ?? Data()
                 uncompressed += UInt64(chunk.count)
+                doneBytes += UInt64(chunk.count)
+                if !chunk.isEmpty, totalBytes > 0 {
+                    progress(min(Double(doneBytes) / Double(totalBytes), 0.99), url.lastPathComponent)
+                }
                 let isLast = chunk.isEmpty
                 try deflater.process(chunk, final: isLast) { emit($0) }
                 if let writeError { throw writeError }
@@ -176,6 +191,7 @@ enum SecureZipWriter {
         end.append16(0)
         try out.write(contentsOf: Data(end))
         finished = true
+        progress(1, "")
     }
 
     private static func localHeader(
