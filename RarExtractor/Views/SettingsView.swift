@@ -96,7 +96,7 @@ struct SettingsView: View {
                 Section {
                     Picker("Language", selection: $appLanguage) {
                         Text("Same as iPhone").tag("")
-                        ForEach(AppLanguage.choices, id: \.code) { choice in
+                        ForEach(AppLanguage.choices) { choice in
                             Text(verbatim: choice.name).tag(choice.code)
                         }
                     }

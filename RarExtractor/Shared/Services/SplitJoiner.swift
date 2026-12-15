@@ -51,7 +51,7 @@ enum SplitJoiner {
                 // One autorelease pool per 4 MB chunk, so a 4 GB join doesn't build up memory.
                 var more = true
                 while more {
-                    more = try autoreleasepool { () -> Bool in
+                    more = try autoreleasepool { () throws -> Bool in
                         guard let chunk = try input.read(upToCount: 4 << 20), !chunk.isEmpty else { return false }
                         if isCancelled() { throw ArchiveError.cancelled }
                         try out.write(contentsOf: chunk)
@@ -119,7 +119,7 @@ enum FileSplitter {
                 while remaining > 0 {
                     if isCancelled() { throw ArchiveError.cancelled }
                     // One autorelease pool per chunk keeps memory flat while splitting big files.
-                    let count = try autoreleasepool { () -> Int in
+                    let count = try autoreleasepool { () throws -> Int in
                         guard let chunk = try input.read(upToCount: Int(min(Int64(chunkSize), remaining))),
                               !chunk.isEmpty else { return 0 }
                         try out.write(contentsOf: chunk)

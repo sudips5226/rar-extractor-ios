@@ -6399,6 +6399,1910 @@
           }
         }
       }
+    },
+    "Saved “%@” in %@.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@” को %2$@ में सहेजा गया।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se guardó “%1$@” en %2$@."
+          }
+        }
+      }
+    },
+    "The folder “%@” isn't there any more.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोल्डर “%@” अब मौजूद नहीं है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La carpeta “%@” ya no existe."
+          }
+        }
+      }
+    },
+    "This %@ file unpacks to about %@, which is more than UnboxR's backup reader can hold in this iPhone's memory. It may also be damaged. Try opening it on a computer.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह %1$@ फ़ाइल खुलकर लगभग %2$@ की हो जाती है, जो इस iPhone की मेमोरी में UnboxR के बैकअप रीडर के लिए बहुत ज़्यादा है। हो सकता है फ़ाइल खराब भी हो। इसे कंप्यूटर पर खोलकर देखें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este archivo %1$@ ocupa unos %2$@ al descomprimirse, más de lo que el lector de respaldo de UnboxR puede guardar en la memoria de este iPhone. También podría estar dañado. Prueba a abrirlo en un ordenador."
+          }
+        }
+      }
+    },
+    "Password-protected 7z archives can't be opened yet. Support is coming in an update. RAR and ZIP passwords already work.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पासवर्ड वाले 7z आर्काइव अभी नहीं खुल सकते। यह सुविधा एक अपडेट में आ रही है। RAR और ZIP के पासवर्ड पहले से काम करते हैं।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía no se pueden abrir archivos 7z con contraseña. Llegará en una actualización. Las contraseñas de RAR y ZIP ya funcionan."
+          }
+        }
+      }
+    },
+    "Password-protected %@ archives aren't supported yet.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पासवर्ड वाले %@ आर्काइव अभी समर्थित नहीं हैं।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los archivos %@ con contraseña aún no son compatibles."
+          }
+        }
+      }
+    },
+    "This archive needs more memory to unpack than this iPhone allows. It was probably made with 7-Zip's highest compression settings. Try opening it on a computer.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस आर्काइव को खोलने के लिए इस iPhone की अनुमति से ज़्यादा मेमोरी चाहिए। शायद इसे 7-Zip की सबसे ऊँची कंप्रेशन सेटिंग से बनाया गया है। इसे कंप्यूटर पर खोलकर देखें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este archivo necesita más memoria para descomprimirse de la que permite este iPhone. Probablemente se creó con la compresión máxima de 7-Zip. Prueba a abrirlo en un ordenador."
+          }
+        }
+      }
+    },
+    "Open Their Folder…": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "उनका फ़ोल्डर खोलें…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir su carpeta…"
+          }
+        }
+      }
+    },
+    "The other parts aren't in that folder. Pick the folder that has all the parts, or choose the parts themselves.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बाकी हिस्से उस फ़ोल्डर में नहीं हैं। वह फ़ोल्डर चुनें जिसमें सारे हिस्से हैं, या खुद हिस्से चुनें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las demás partes no están en esa carpeta. Elige la carpeta que tiene todas las partes, o elige las partes directamente."
+          }
+        }
+      }
+    },
+    "Create ZIP, 7z and TAR.GZ archives": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP, 7z और TAR.GZ आर्काइव बनाएँ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crear archivos ZIP, 7z y TAR.GZ"
+          }
+        }
+      }
+    },
+    "How to Use UnboxR": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UnboxR कैसे इस्तेमाल करें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo usar UnboxR"
+          }
+        }
+      }
+    },
+    "Choose All the Parts…": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सारे हिस्से चुनें…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir todas las partes…"
+          }
+        }
+      }
+    },
+    "iOS only gave UnboxR the one part you opened. Pick all the parts, or the folder they're in.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS ने UnboxR को सिर्फ़ वही एक हिस्सा दिया जो आपने खोला। सारे हिस्से चुनें, या वह फ़ोल्डर जिसमें वे हैं।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS solo le dio a UnboxR la parte que abriste. Elige todas las partes, o la carpeta en la que están."
+          }
+        }
+      }
+    },
+    "Open a CBR or CBZ comic and tap Add to Comics Library, or import some here. Adding comics is part of UnboxR Pro; reading them is free.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई CBR या CBZ कॉमिक खोलें और कॉमिक्स लाइब्रेरी में जोड़ें पर टैप करें, या यहाँ इम्पोर्ट करें। कॉमिक्स जोड़ना UnboxR Pro का हिस्सा है; पढ़ना मुफ़्त है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre un cómic CBR o CBZ y toca Añadir a la biblioteca de cómics, o impórtalos aquí. Añadir cómics forma parte de UnboxR Pro; leerlos es gratis."
+          }
+        }
+      }
+    },
+    "ZIP with Password": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पासवर्ड वाली ZIP"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP con contraseña"
+          }
+        }
+      }
+    },
+    "Opens on any phone or computer.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "किसी भी फ़ोन या कंप्यूटर पर खुलती है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se abre en cualquier teléfono u ordenador."
+          }
+        }
+      }
+    },
+    "AES-256 encrypted. Anyone opening it needs the password. Pro.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AES-256 से एन्क्रिप्टेड। खोलने वाले को पासवर्ड चाहिए। Pro।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cifrado AES-256. Quien lo abra necesitará la contraseña. Pro."
+          }
+        }
+      }
+    },
+    "Smaller files, but slower to make. Needs an app like 7-Zip or UnboxR to open.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ाइल छोटी बनती है, पर बनने में ज़्यादा समय लगता है। खोलने के लिए 7-Zip या UnboxR जैसा ऐप चाहिए।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivos más pequeños, pero más lentos de crear. Se necesita una app como 7-Zip o UnboxR para abrirlos."
+          }
+        }
+      }
+    },
+    "Common on Mac and Linux.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac और Linux पर आम है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Habitual en Mac y Linux."
+          }
+        }
+      }
+    },
+    "Enter a password.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पासवर्ड डालें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe una contraseña."
+          }
+        }
+      }
+    },
+    "The passwords don't match.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पासवर्ड मेल नहीं खाते।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las contraseñas no coinciden."
+          }
+        }
+      }
+    },
+    "Add Files…": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ाइलें जोड़ें…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir archivos…"
+          }
+        }
+      }
+    },
+    "Add a Folder…": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोल्डर जोड़ें…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir una carpeta…"
+          }
+        }
+      }
+    },
+    "What to put in it": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसमें क्या रखना है"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qué incluir"
+          }
+        }
+      }
+    },
+    "Pick files from iCloud Drive, On My iPhone or any app that shows in Files. Add as many as you like.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive, मेरे iPhone पर, या Files में दिखने वाले किसी भी ऐप से फ़ाइलें चुनें। जितनी चाहें जोड़ें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige archivos de iCloud Drive, En mi iPhone o cualquier app que aparezca en Archivos. Añade todos los que quieras."
+          }
+        }
+      }
+    },
+    "%lld items · %@": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld आइटम · %2$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld elementos · %2$@"
+          }
+        }
+      }
+    },
+    "Archive name": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आर्काइव का नाम"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre del archivo"
+          }
+        }
+      }
+    },
+    "Type it again": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दोबारा टाइप करें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escríbela otra vez"
+          }
+        }
+      }
+    },
+    "There's no way to open the ZIP without this password, so keep it somewhere safe.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस पासवर्ड के बिना ZIP खोलने का कोई तरीका नहीं है, इसलिए इसे सुरक्षित जगह रखें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay forma de abrir el ZIP sin esta contraseña, así que guárdala en un lugar seguro."
+          }
+        }
+      }
+    },
+    "Create Archive": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आर्काइव बनाएँ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crear archivo"
+          }
+        }
+      }
+    },
+    "Saved in Extracted Files. You can keep using the app while it's made.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "निकाली गई फ़ाइलें में सहेजा जाएगा। बनते समय आप ऐप इस्तेमाल करते रह सकते हैं।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se guarda en Archivos extraídos. Puedes seguir usando la app mientras se crea."
+          }
+        }
+      }
+    },
+    "Saved in Extracted Files. It should take %@, and you can keep using the app meanwhile.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "निकाली गई फ़ाइलें में सहेजा जाएगा। इसमें %@ लगना चाहिए, और तब तक आप ऐप इस्तेमाल करते रह सकते हैं।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se guarda en Archivos extraídos. Debería tardar %@, y mientras tanto puedes seguir usando la app."
+          }
+        }
+      }
+    },
+    "Tap + to add files, or share them to UnboxR Vault from Photos or Files. You can also long-press a file in UnboxR and choose Move to Vault.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ाइलें जोड़ने के लिए + पर टैप करें, या उन्हें Photos या Files से UnboxR Vault में शेयर करें। आप UnboxR में किसी फ़ाइल को देर तक दबाकर वॉल्ट में ले जाएँ भी चुन सकते हैं।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca + para añadir archivos, o compártelos con UnboxR Vault desde Fotos o Archivos. También puedes mantener pulsado un archivo en UnboxR y elegir Mover a la bóveda."
+          }
+        }
+      }
+    },
+    "Join": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जोड़ें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unir"
+          }
+        }
+      }
+    },
+    "Open All Parts": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सारे हिस्से खोलें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir todas las partes"
+          }
+        }
+      }
+    },
+    "Join Parts into One File": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हिस्सों को एक फ़ाइल में जोड़ें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unir las partes en un archivo"
+          }
+        }
+      }
+    },
+    "Back to “%@”": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वापस “%@” में"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De vuelta a “%@”"
+          }
+        }
+      }
+    },
+    "To Extracted Files": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "निकाली गई फ़ाइलें में"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Archivos extraídos"
+          }
+        }
+      }
+    },
+    "UnboxR can't reach the original folder any more. Choose a folder instead.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UnboxR अब मूल फ़ोल्डर तक नहीं पहुँच सकता। इसकी जगह कोई फ़ोल्डर चुनें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UnboxR ya no puede acceder a la carpeta original. Elige otra carpeta."
+          }
+        }
+      }
+    },
+    "Moving…": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ले जा रहे हैं…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moviendo…"
+          }
+        }
+      }
+    },
+    "Moved “%@” to “%@”.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@” को “%2$@” में ले जाया गया।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se movió “%1$@” a “%2$@”."
+          }
+        }
+      }
+    },
+    "Only one part of “%@” is in this folder. Put all the parts (.001, .002…) in the same folder, then try again.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस फ़ोल्डर में “%@” का सिर्फ़ एक हिस्सा है। सारे हिस्से (.001, .002…) एक ही फ़ोल्डर में रखें, फिर दोबारा कोशिश करें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo hay una parte de “%@” en esta carpeta. Pon todas las partes (.001, .002…) en la misma carpeta y vuelve a intentarlo."
+          }
+        }
+      }
+    },
+    "Getting started": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शुरुआत"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primeros pasos"
+          }
+        }
+      }
+    },
+    "Open and extract an archive": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आर्काइव खोलें और निकालें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir y extraer un archivo"
+          }
+        }
+      }
+    },
+    "Tap **Extract Archive** on the home screen and pick the file. Or, in the Files app, tap a RAR or 7z file, or long-press any archive › **Share** › **UnboxR**, or **Extract** further down the list.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "होम स्क्रीन पर **आर्काइव निकालें** पर टैप करें और फ़ाइल चुनें। या Files ऐप में किसी RAR या 7z फ़ाइल पर टैप करें, या किसी भी आर्काइव को देर तक दबाएँ › **शेयर करें** › **UnboxR**, या नीचे सूची में **Extract**।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca **Extraer archivo** en la pantalla de inicio y elige el archivo. O, en la app Archivos, toca un archivo RAR o 7z, o mantén pulsado cualquier archivo comprimido › **Compartir** › **UnboxR**, o **Extract** más abajo en la lista."
+          }
+        }
+      }
+    },
+    "You see what's inside. Tap a file to preview it, or tap **Extract All**.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपको दिखेगा कि अंदर क्या है। प्रीव्यू के लिए किसी फ़ाइल पर टैप करें, या **सब निकालें** पर टैप करें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verás lo que contiene. Toca un archivo para previsualizarlo, o toca **Extraer todo**."
+          }
+        }
+      }
+    },
+    "Files go to **Extracted Files**, which is also in the Files app under **On My iPhone › UnboxR**. To choose another place, use **Extract to…**.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ाइलें **निकाली गई फ़ाइलें** में जाती हैं, जो Files ऐप में **मेरे iPhone पर › UnboxR** में भी है। कोई और जगह चुनने के लिए **यहाँ निकालें…** इस्तेमाल करें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los archivos van a **Archivos extraídos**, que también está en la app Archivos en **En mi iPhone › UnboxR**. Para elegir otro lugar, usa **Extraer en…**."
+          }
+        }
+      }
+    },
+    "Create an archive": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आर्काइव बनाएँ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crear un archivo"
+          }
+        }
+      }
+    },
+    "Tap **Create Archive** on the home screen.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "होम स्क्रीन पर **आर्काइव बनाएँ** पर टैप करें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca **Crear archivo** en la pantalla de inicio."
+          }
+        }
+      }
+    },
+    "Add files or a folder, give it a name and pick a format: **ZIP** opens everywhere, **7z** is smaller but slower to make.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ाइलें या फ़ोल्डर जोड़ें, नाम दें और फ़ॉर्मैट चुनें: **ZIP** हर जगह खुलती है, **7z** छोटी होती है पर बनने में ज़्यादा समय लेती है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade archivos o una carpeta, ponle nombre y elige un formato: **ZIP** se abre en todas partes, **7z** ocupa menos pero tarda más en crearse."
+          }
+        }
+      }
+    },
+    "Tap **Create Archive**. It's made in the background and saved in Extracted Files.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**आर्काइव बनाएँ** पर टैप करें। यह बैकग्राउंड में बनता है और निकाली गई फ़ाइलें में सहेजा जाता है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca **Crear archivo**. Se crea en segundo plano y se guarda en Archivos extraídos."
+          }
+        }
+      }
+    },
+    "Inside UnboxR you can also long-press any file or folder › **Compress**.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UnboxR के अंदर आप किसी भी फ़ाइल या फ़ोल्डर को देर तक दबाकर › **कंप्रेस करें** भी चुन सकते हैं।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dentro de UnboxR también puedes mantener pulsado cualquier archivo o carpeta › **Comprimir**."
+          }
+        }
+      }
+    },
+    "Passwords": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पासवर्ड"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contraseñas"
+          }
+        }
+      }
+    },
+    "Password-protected **RAR** and **ZIP** files open for free: UnboxR asks for the password.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पासवर्ड वाली **RAR** और **ZIP** फ़ाइलें मुफ़्त में खुलती हैं: UnboxR पासवर्ड पूछता है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los archivos **RAR** y **ZIP** con contraseña se abren gratis: UnboxR te pide la contraseña."
+          }
+        }
+      }
+    },
+    "**Password-protected 7z** files can't be opened yet. Support is coming in an update.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**पासवर्ड वाली 7z** फ़ाइलें अभी नहीं खुल सकतीं। यह सुविधा एक अपडेट में आ रही है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los archivos **7z con contraseña** todavía no se pueden abrir. Llegará en una actualización."
+          }
+        }
+      }
+    },
+    "To make a ZIP with a password, choose **ZIP with Password** in Create Archive (Pro).": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पासवर्ड वाली ZIP बनाने के लिए आर्काइव बनाएँ में **पासवर्ड वाली ZIP** चुनें (Pro)।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para crear un ZIP con contraseña, elige **ZIP con contraseña** en Crear archivo (Pro)."
+          }
+        }
+      }
+    },
+    "Multi-part and split files": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कई हिस्सों वाली और बँटी हुई फ़ाइलें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivos multiparte y divididos"
+          }
+        }
+      }
+    },
+    "Multi-part RAR (part1, part2…)": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कई हिस्सों वाली RAR (part1, part2…)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RAR multiparte (part1, part2…)"
+          }
+        }
+      }
+    },
+    "Keep all the parts in the **same folder**.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सारे हिस्से **एक ही फ़ोल्डर** में रखें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda todas las partes en la **misma carpeta**."
+          }
+        }
+      }
+    },
+    "Inside UnboxR, tap **any one** of the parts: UnboxR finds the rest and opens them together.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UnboxR के अंदर **किसी भी एक** हिस्से पर टैप करें: UnboxR बाकी हिस्से ढूँढकर सबको साथ खोलता है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dentro de UnboxR, toca **cualquiera** de las partes: UnboxR encuentra las demás y las abre juntas."
+          }
+        }
+      }
+    },
+    "Opening from the Files app? iOS only hands over the part you tapped. When UnboxR says parts are missing, tap **Choose All the Parts…** or **Open Their Folder…**.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files ऐप से खोल रहे हैं? iOS सिर्फ़ वही हिस्सा देता है जिस पर आपने टैप किया। जब UnboxR कहे कि हिस्से कम हैं, तो **सारे हिस्से चुनें…** या **उनका फ़ोल्डर खोलें…** पर टैप करें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Lo abres desde la app Archivos? iOS solo entrega la parte que tocaste. Cuando UnboxR diga que faltan partes, toca **Elegir todas las partes…** o **Abrir su carpeta…**."
+          }
+        }
+      }
+    },
+    "Split a big file into parts": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बड़ी फ़ाइल को हिस्सों में बाँटें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dividir un archivo grande en partes"
+          }
+        }
+      }
+    },
+    "Long-press a file › **Split into Parts** and pick a size, like 20 MB for email or 4 GB for USB drives (Pro).": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "किसी फ़ाइल को देर तक दबाएँ › **हिस्सों में बाँटें** और साइज़ चुनें, जैसे ईमेल के लिए 20 MB या USB ड्राइव के लिए 4 GB (Pro)।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén pulsado un archivo › **Dividir en partes** y elige un tamaño, como 20 MB para correo o 4 GB para memorias USB (Pro)."
+          }
+        }
+      }
+    },
+    "The parts go in a new folder, named like **movie.mp4.001**, **movie.mp4.002**…": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हिस्से एक नए फ़ोल्डर में जाते हैं, जिनके नाम **movie.mp4.001**, **movie.mp4.002**… जैसे होते हैं।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las partes van a una carpeta nueva, con nombres como **movie.mp4.001**, **movie.mp4.002**…"
+          }
+        }
+      }
+    },
+    "Keep all the parts together. Anyone can put them back with 7-Zip or WinRAR by opening the .001 part.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सारे हिस्से साथ रखें। कोई भी .001 वाला हिस्सा 7-Zip या WinRAR में खोलकर उन्हें वापस जोड़ सकता है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda todas las partes juntas. Cualquiera puede unirlas con 7-Zip o WinRAR abriendo la parte .001."
+          }
+        }
+      }
+    },
+    "Join split parts": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बँटे हुए हिस्से जोड़ें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unir partes divididas"
+          }
+        }
+      }
+    },
+    "Put all the parts (.001, .002…) in one folder.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सारे हिस्से (.001, .002…) एक फ़ोल्डर में रखें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pon todas las partes (.001, .002…) en una carpeta."
+          }
+        }
+      }
+    },
+    "Long-press any part › **Join Parts into One File**, or tap **Select**, select the parts and tap **Join**.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "किसी भी हिस्से को देर तक दबाएँ › **हिस्सों को एक फ़ाइल में जोड़ें**, या **चुनें** पर टैप करें, हिस्से चुनें और **जोड़ें** पर टैप करें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén pulsada cualquier parte › **Unir las partes en un archivo**, o toca **Seleccionar**, selecciona las partes y toca **Unir**."
+          }
+        }
+      }
+    },
+    "For split archives, tapping a part opens the whole archive straight away.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बँटे हुए आर्काइव में किसी हिस्से पर टैप करते ही पूरा आर्काइव खुल जाता है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En los archivos comprimidos divididos, al tocar una parte se abre el archivo completo."
+          }
+        }
+      }
+    },
+    "Vault, Files app and more": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वॉल्ट, Files ऐप और भी"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bóveda, app Archivos y más"
+          }
+        }
+      }
+    },
+    "Move files into the Vault": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ाइलें वॉल्ट में ले जाएँ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover archivos a la bóveda"
+          }
+        }
+      }
+    },
+    "**+** in the Vault: pick files anywhere and they move in.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वॉल्ट में **+**: कहीं से भी फ़ाइलें चुनें और वे अंदर चली जाती हैं।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**+** en la bóveda: elige archivos de cualquier lugar y se mueven dentro."
+          }
+        }
+      }
+    },
+    "**Share › UnboxR Vault** from Photos, Files or any app. Shared files are copies, so the originals stay where they were.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos, Files या किसी भी ऐप से **शेयर करें › UnboxR Vault**। शेयर की गई फ़ाइलें कॉपी होती हैं, इसलिए मूल फ़ाइलें अपनी जगह रहती हैं।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Compartir › UnboxR Vault** desde Fotos, Archivos o cualquier app. Lo compartido son copias, así que los originales siguen donde estaban."
+          }
+        }
+      }
+    },
+    "**Long-press › Move to Vault** on files inside UnboxR, including folders you added to the sidebar.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UnboxR के अंदर की फ़ाइलों पर **देर तक दबाएँ › वॉल्ट में ले जाएँ**, साइडबार में जोड़े गए फ़ोल्डरों में भी।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Mantén pulsado › Mover a la bóveda** en archivos dentro de UnboxR, incluidas las carpetas que añadiste a la barra lateral."
+          }
+        }
+      }
+    },
+    "To take something out, long-press it in the Vault › **Move Out of Vault** › back to where it came from, Extracted Files, or a folder you choose.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कुछ बाहर निकालने के लिए उसे वॉल्ट में देर तक दबाएँ › **वॉल्ट से बाहर ले जाएँ** › जहाँ से आया था वहीं, निकाली गई फ़ाइलें में, या आपके चुने फ़ोल्डर में।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para sacar algo, mantenlo pulsado en la bóveda › **Sacar de la bóveda** › a donde estaba, a Archivos extraídos o a una carpeta que elijas."
+          }
+        }
+      }
+    },
+    "Open an archive and tap **Show in Files App** (Pro).": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई आर्काइव खोलें और **Files ऐप में दिखाएँ** पर टैप करें (Pro)।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre un archivo y toca **Mostrar en la app Archivos** (Pro)."
+          }
+        }
+      }
+    },
+    "In the Files app, go to **Browse › UnboxR**. The archive appears as a folder you can look through without extracting.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files ऐप में **ब्राउज़ करें › UnboxR** पर जाएँ। आर्काइव एक फ़ोल्डर की तरह दिखता है, जिसे बिना निकाले देख सकते हैं।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En la app Archivos, ve a **Explorar › UnboxR**. El archivo aparece como una carpeta que puedes recorrer sin extraer."
+          }
+        }
+      }
+    },
+    "In the Files app, long-press an archive › **Quick Look** to see what's inside.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files ऐप में किसी आर्काइव को देर तक दबाएँ › **Quick Look**, ताकि दिखे कि अंदर क्या है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En la app Archivos, mantén pulsado un archivo › **Vista rápida** para ver lo que contiene."
+          }
+        }
+      }
+    },
+    "Open a CBR or CBZ file and tap **Read as Comic**.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई CBR या CBZ फ़ाइल खोलें और **कॉमिक की तरह पढ़ें** पर टैप करें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre un archivo CBR o CBZ y toca **Leer como cómic**."
+          }
+        }
+      }
+    },
+    "**Add to Comics Library** keeps it on your shelf (Pro). Manga mode and two-page spreads are in the reader's menu (Pro).": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**कॉमिक्स लाइब्रेरी में जोड़ें** से यह आपकी शेल्फ़ पर रहता है (Pro)। मांगा मोड और दो-पेज व्यू रीडर के मेनू में हैं (Pro)।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Añadir a la biblioteca de cómics** lo guarda en tu estantería (Pro). El modo manga y las páginas dobles están en el menú del lector (Pro)."
+          }
+        }
+      }
+    },
+    "Tap **Batch Extract…** on the home screen and select several archives (Pro).": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "होम स्क्रीन पर **एक साथ कई निकालें…** पर टैप करें और कई आर्काइव चुनें (Pro)।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca **Extracción por lotes…** en la pantalla de inicio y selecciona varios archivos (Pro)."
+          }
+        }
+      }
+    },
+    "Each one is extracted into its own folder, one after another.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हर एक अपने फ़ोल्डर में, एक के बाद एक निकाला जाता है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada uno se extrae en su propia carpeta, uno tras otro."
+          }
+        }
+      }
+    },
+    "UnboxR Pro and the free trial": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UnboxR Pro और मुफ़्त ट्रायल"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UnboxR Pro y la prueba gratuita"
+          }
+        }
+      }
+    },
+    "Tap **Upgrade to Pro** at the top of the home screen. The free trial lasts 7 days, costs nothing and doesn't renew.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "होम स्क्रीन के ऊपर **Pro पर अपग्रेड करें** पर टैप करें। मुफ़्त ट्रायल 7 दिन का है, कुछ नहीं लगता और अपने आप रिन्यू नहीं होता।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca **Mejorar a Pro** en la parte superior de la pantalla de inicio. La prueba gratuita dura 7 días, no cuesta nada y no se renueva."
+          }
+        }
+      }
+    },
+    "Pro is a one-time payment. To get it back on a new iPhone, open the Pro screen and tap **Restore Purchase**.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro एक बार का भुगतान है। नए iPhone पर वापस पाने के लिए Pro स्क्रीन खोलें और **खरीद वापस पाएँ** पर टैप करें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro es un pago único. Para recuperarlo en un iPhone nuevo, abre la pantalla Pro y toca **Restaurar compra**."
+          }
+        }
+      }
+    },
+    "When the trial ends, anything you added stays available. Only adding new files to Pro features is locked.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ट्रायल खत्म होने पर भी जो आपने जोड़ा वह उपलब्ध रहता है। सिर्फ़ Pro सुविधाओं में नई फ़ाइलें जोड़ना लॉक होता है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuando acaba la prueba, todo lo que añadiste sigue disponible. Solo se bloquea añadir archivos nuevos a las funciones Pro."
+          }
+        }
+      }
+    },
+    "Something not working?": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कुछ काम नहीं कर रहा?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Algo no funciona?"
+          }
+        }
+      }
+    },
+    "“Some parts are missing”": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“कुछ हिस्से नहीं मिल रहे”"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Faltan algunas partes”"
+          }
+        }
+      }
+    },
+    "All the parts must be in one folder, with their original names.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सारे हिस्से एक फ़ोल्डर में, अपने मूल नामों के साथ होने चाहिए।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas las partes deben estar en una carpeta, con sus nombres originales."
+          }
+        }
+      }
+    },
+    "Tap **Choose All the Parts…** or **Open Their Folder…**, or open the folder inside UnboxR and tap any part.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**सारे हिस्से चुनें…** या **उनका फ़ोल्डर खोलें…** पर टैप करें, या UnboxR के अंदर फ़ोल्डर खोलकर किसी भी हिस्से पर टैप करें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca **Elegir todas las partes…** o **Abrir su carpeta…**, o abre la carpeta dentro de UnboxR y toca cualquier parte."
+          }
+        }
+      }
+    },
+    "iCloud files show an error or a cloud icon": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud फ़ाइलों पर एरर या क्लाउड आइकन दिखता है"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los archivos de iCloud muestran un error o un icono de nube"
+          }
+        }
+      }
+    },
+    "A cloud icon means the file is still in iCloud. UnboxR downloads it when you open it; this needs an internet connection.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्लाउड आइकन का मतलब है कि फ़ाइल अभी iCloud में है। खोलने पर UnboxR उसे डाउनलोड करता है; इसके लिए इंटरनेट चाहिए।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El icono de nube significa que el archivo sigue en iCloud. UnboxR lo descarga al abrirlo; hace falta conexión a internet."
+          }
+        }
+      }
+    },
+    "**↑ Error** in the Files app means iCloud couldn't upload a file. Check your iCloud storage, or keep big files in On My iPhone.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files ऐप में **↑ Error** का मतलब है कि iCloud फ़ाइल अपलोड नहीं कर पाया। अपनी iCloud स्टोरेज जाँचें, या बड़ी फ़ाइलें मेरे iPhone पर में रखें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**↑ Error** en la app Archivos significa que iCloud no pudo subir un archivo. Revisa tu almacenamiento de iCloud, o guarda los archivos grandes en En mi iPhone."
+          }
+        }
+      }
+    },
+    "Not enough space": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पर्याप्त जगह नहीं है"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay espacio suficiente"
+          }
+        }
+      }
+    },
+    "Extracting needs room for everything inside the archive. Delete things you don't need, or extract to another place with **Extract to…**.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "निकालने के लिए आर्काइव के अंदर की हर चीज़ जितनी जगह चाहिए। जो ज़रूरी नहीं उसे हटाएँ, या **यहाँ निकालें…** से कहीं और निकालें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para extraer hace falta espacio para todo lo que contiene el archivo. Borra lo que no necesites, o extrae en otro lugar con **Extraer en…**."
+          }
+        }
+      }
+    },
+    "UnboxR Vault isn't in the Share sheet": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शेयर शीट में UnboxR Vault नहीं है"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UnboxR Vault no aparece al compartir"
+          }
+        }
+      }
+    },
+    "In the Share sheet, scroll the row of apps to the end and tap **More**.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शेयर शीट में ऐप्स की पंक्ति को आखिर तक स्क्रॉल करें और **अधिक** पर टैप करें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En la hoja de compartir, desplaza la fila de apps hasta el final y toca **Más**."
+          }
+        }
+      }
+    },
+    "Tap **Edit**, then add **UnboxR Vault**. **Extract** is in the list of actions below the apps.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**संपादित करें** पर टैप करें, फिर **UnboxR Vault** जोड़ें। **Extract** ऐप्स के नीचे की कार्रवाइयों की सूची में है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca **Editar** y añade **UnboxR Vault**. **Extract** está en la lista de acciones debajo de las apps."
+          }
+        }
+      }
+    },
+    "What UnboxR can't do": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UnboxR क्या नहीं कर सकता"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que UnboxR no puede hacer"
+          }
+        }
+      }
+    },
+    "Create RAR archives: only WinRAR's makers are allowed to. UnboxR makes ZIP, 7z and TAR.GZ instead.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RAR आर्काइव बनाना: इसकी अनुमति सिर्फ़ WinRAR बनाने वालों को है। UnboxR इसकी जगह ZIP, 7z और TAR.GZ बनाता है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crear archivos RAR: solo los creadores de WinRAR pueden hacerlo. UnboxR crea ZIP, 7z y TAR.GZ en su lugar."
+          }
+        }
+      }
+    },
+    "Open password-protected 7z, for now.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पासवर्ड वाली 7z खोलना, फ़िलहाल।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir 7z con contraseña, por ahora."
+          }
+        }
+      }
+    },
+    "Contact Support": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सहायता से संपर्क करें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contactar con soporte"
+          }
+        }
+      }
+    },
+    "Upgrade to Pro": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro पर अपग्रेड करें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mejorar a Pro"
+          }
+        }
+      }
+    },
+    "Pro · %lld days left": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro · %lld दिन बाकी"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro · quedan %lld días"
+          }
+        }
+      }
+    },
+    "Pro trial, %lld days left": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro ट्रायल, %lld दिन बाकी"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prueba de Pro, quedan %lld días"
+          }
+        }
+      }
+    },
+    "UnboxR Pro is unlocked": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UnboxR Pro अनलॉक है"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UnboxR Pro está desbloqueado"
+          }
+        }
+      }
+    },
+    "Pro · free 7-day trial": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro · 7 दिन का मुफ़्त ट्रायल"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro · prueba gratis de 7 días"
+          }
+        }
+      }
+    },
+    "Pro feature": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro सुविधा"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Función Pro"
+          }
+        }
+      }
+    },
+    "Extract or Create an Archive": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आर्काइव निकालें या बनाएँ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extraer o crear un archivo"
+          }
+        }
+      }
+    },
+    "Choose Extract Archive or Create Archive, or drop a file on the sidebar.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आर्काइव निकालें या आर्काइव बनाएँ चुनें, या साइडबार पर कोई फ़ाइल छोड़ें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige Extraer archivo o Crear archivo, o suelta un archivo en la barra lateral."
+          }
+        }
+      }
+    },
+    "Open RAR, ZIP, 7z, TAR, GZ · comics": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RAR, ZIP, 7z, TAR, GZ · कॉमिक्स खोलें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre RAR, ZIP, 7z, TAR, GZ · cómics"
+          }
+        }
+      }
+    },
+    "Pack files and folders into ZIP or 7z": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ाइलें और फ़ोल्डर ZIP या 7z में पैक करें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empaqueta archivos y carpetas en ZIP o 7z"
+          }
+        }
+      }
+    },
+    "Language": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "भाषा"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idioma"
+          }
+        }
+      }
+    },
+    "Same as iPhone": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone जैसी"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La del iPhone"
+          }
+        }
+      }
+    },
+    "Takes effect the next time UnboxR opens. The share sheet and widgets follow your iPhone's language.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अगली बार UnboxR खुलने पर लागू होगी। शेयर शीट और विजेट आपके iPhone की भाषा में रहते हैं।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se aplica la próxima vez que se abra UnboxR. La hoja de compartir y los widgets usan el idioma del iPhone."
+          }
+        }
+      }
+    },
+    "Preview as Free User": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मुफ़्त यूज़र की तरह देखें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver como usuario gratuito"
+          }
+        }
+      }
+    },
+    "Testing (TestFlight only)": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टेस्टिंग (सिर्फ़ TestFlight)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pruebas (solo TestFlight)"
+          }
+        }
+      }
+    },
+    "Locks the Pro features again so you can check what free users see, even after a test purchase. Never shown in the App Store version.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro सुविधाओं को फिर से लॉक करता है ताकि आप देख सकें कि मुफ़्त यूज़र को क्या दिखता है, टेस्ट खरीद के बाद भी। App Store वाले वर्शन में कभी नहीं दिखता।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelve a bloquear las funciones Pro para que veas lo que ven los usuarios gratuitos, incluso tras una compra de prueba. Nunca aparece en la versión del App Store."
+          }
+        }
+      }
+    },
+    "Language Changed": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "भाषा बदल गई"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idioma cambiado"
+          }
+        }
+      }
+    },
+    "Close UnboxR and open it again to see the new language. To close it, swipe up from the bottom of the screen, pause, then swipe UnboxR away.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नई भाषा देखने के लिए UnboxR बंद करके फिर खोलें। बंद करने के लिए स्क्रीन के नीचे से ऊपर स्वाइप करें, थोड़ा रुकें, फिर UnboxR को ऊपर स्वाइप करके हटा दें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cierra UnboxR y vuelve a abrirlo para ver el nuevo idioma. Para cerrarlo, desliza hacia arriba desde la parte inferior de la pantalla, haz una pausa y desliza UnboxR hacia arriba."
+          }
+        }
+      }
     }
   }
 }

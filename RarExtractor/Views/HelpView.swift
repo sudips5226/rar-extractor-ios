@@ -99,8 +99,8 @@ struct HelpView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    private func topic(_ title: LocalizedStringKey, _ symbol: String,
-                       @ViewBuilder steps: @escaping () -> some View) -> some View {
+    private func topic<Steps: View>(_ title: LocalizedStringKey, _ symbol: String,
+                                    @ViewBuilder steps: @escaping () -> Steps) -> some View {
         NavigationLink {
             List {
                 Section {

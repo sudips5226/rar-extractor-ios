@@ -123,8 +123,17 @@ enum StorageCheck {
 /// (the AppleLanguages default) and takes effect the next time UnboxR opens. The share, preview
 /// and widget extensions follow the iPhone's language.
 enum AppLanguage {
-    /// "" = same as the iPhone.
-    static let choices: [(code: String, name: String)] = [("en", "English"), ("hi", "हिन्दी"), ("es", "Español")]
+    struct Choice: Identifiable {
+        let code: String
+        /// Each language's own name, never translated.
+        let name: String
+        var id: String { code }
+    }
+
+    /// The languages UnboxR is translated into. ("" in settings = same as the iPhone.)
+    static let choices = [Choice(code: "en", name: "English"),
+                          Choice(code: "hi", name: "हिन्दी"),
+                          Choice(code: "es", name: "Español")]
 
     static var current: String {
         UserDefaults.standard.string(forKey: AppSettings.Key.appLanguage) ?? ""

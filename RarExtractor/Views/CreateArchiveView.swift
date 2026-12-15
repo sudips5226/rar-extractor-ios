@@ -9,7 +9,8 @@ struct CreateArchiveView: View {
     @State private var store = Store.shared
     @State private var items: [URL] = []
     @State private var name = ""
-    @State private var nameEdited = false
+    /// The name UnboxR suggested last; replaced as items change, unless the user typed their own.
+    @State private var suggestedName = ""
     @State private var format: Choice = .zip
     @State private var password = ""
     @State private var confirm = ""
@@ -81,7 +82,6 @@ struct CreateArchiveView: View {
 
                 Section("Name") {
                     TextField("Archive name", text: $name)
-                        .onChange(of: name) { _, _ in nameEdited = true }
                         .autocorrectionDisabled()
                 }
 
@@ -179,13 +179,13 @@ struct CreateArchiveView: View {
     }
 
     private func itemsChanged() {
-        if !nameEdited || name.isEmpty {
+        if name.isEmpty || name == suggestedName {
             if items.count == 1, let first = items.first {
-                name = first.hasDirectoryPath ? first.lastPathComponent : first.deletingPathExtension().lastPathComponent
+                suggestedName = first.hasDirectoryPath ? first.lastPathComponent : first.deletingPathExtension().lastPathComponent
             } else {
-                name = String(localized: "Archive")
+                suggestedName = String(localized: "Archive")
             }
-            nameEdited = false
+            name = suggestedName
         }
         let current = items
         size = nil
