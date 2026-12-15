@@ -58,6 +58,29 @@ try! SplitJoiner.join(pieces, into: joined)
 let joinedData = try! Data(contentsOf: joined)
 check(joinedData.count == 3000 && joinedData[0] == 1 && joinedData[2999] == 3, "joins pieces in order")
 
+print("Split, find the parts, join back (byte for byte)")
+let bigFolder = work.appendingPathComponent("split-roundtrip")
+try! FileManager.default.createDirectory(at: bigFolder, withIntermediateDirectories: true)
+let original = bigFolder.appendingPathComponent("expTracker.rar")
+var bytes = [UInt8](repeating: 0, count: 2_500_123)
+for i in bytes.indices { bytes[i] = UInt8(truncatingIfNeeded: i &* 31 &+ i >> 7) }
+try! Data(bytes).write(to: original)
+let partsFolder = try! FileSplitter.split(original, partSize: 1_000_000)
+let partNames = try! FileManager.default.contentsOfDirectory(atPath: partsFolder.path).sorted()
+check(partNames == ["expTracker.rar.001", "expTracker.rar.002", "expTracker.rar.003"], "split names parts like 7-Zip: \(partNames)")
+let found = VolumeSiblings.parts(of: partsFolder.appendingPathComponent("expTracker.rar.002"))
+check(found?.map(\.lastPathComponent) == partNames, "any one part finds the whole set")
+let rejoined = bigFolder.appendingPathComponent("rejoined.rar")
+try! SplitJoiner.join(found ?? [], into: rejoined)
+check((try? Data(contentsOf: rejoined)) == Data(bytes), "joined file matches the original byte for byte")
+check(VolumeSiblings.parts(of: partsFolder.appendingPathComponent("lonely.rar.001")) == nil, "a part with no siblings isn't a set")
+// Leave a copy for the workflow to open with real 7-Zip (does a PC open UnboxR's parts?).
+let handoff = URL(fileURLWithPath: FileManager.default.currentDirectoryPath).appendingPathComponent("split-check")
+try? FileManager.default.removeItem(at: handoff)
+try! FileManager.default.createDirectory(at: handoff, withIntermediateDirectories: true)
+try! FileManager.default.copyItem(at: partsFolder, to: handoff.appendingPathComponent("parts"))
+try! FileManager.default.copyItem(at: original, to: handoff.appendingPathComponent("original.bin"))
+
 print("ExtractionWriter conflicts")
 func writeFile(_ policy: ConflictPolicy, into folder: URL) throws {
     let writer = try ExtractionWriter(destination: folder, totalBytes: 3, progress: { _, _ in },

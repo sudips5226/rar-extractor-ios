@@ -180,6 +180,15 @@ jobs:
             Tests/LogicTool/main.swift
           ./logictool
 
+      - name: UnboxR's split parts open in 7-Zip
+        run: |
+          set -e
+          command -v 7zz >/dev/null || command -v 7z >/dev/null || brew install sevenzip
+          SEVEN=$(command -v 7zz || command -v 7z)
+          "$SEVEN" x -y -tsplit -osplit-out split-check/parts/expTracker.rar.001 > /dev/null
+          cmp split-out/expTracker.rar split-check/original.bin
+          echo "7-Zip joined UnboxR's parts back into the original file"
+
   # The App Store fallback: same app without iOS's libarchive (see scripts/without-libarchive.sh).
   build-without-libarchive:
     runs-on: macos-15
