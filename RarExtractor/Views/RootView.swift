@@ -116,9 +116,9 @@ struct RootView: View {
             ConnectedFolderView(id: id)
         case nil:
             ContentUnavailableView {
-                Label("Open an Archive", systemImage: "archivebox")
+                Label("Extract or Create an Archive", systemImage: "archivebox")
             } description: {
-                Text("Choose Open Archive, or drop a file on the sidebar.")
+                Text("Choose Extract Archive or Create Archive, or drop a file on the sidebar.")
             }
         }
     }
@@ -157,6 +157,7 @@ struct SidebarView: View {
     @State private var showSettings = false
     @State private var store = Store.shared
     @State private var showPro = false
+    @State private var showCreate = false
     @AppStorage(AppSettings.Key.hasSeenWelcome) private var hasSeenWelcome = false
     @State private var recent: [URL] = []
 
@@ -178,31 +179,33 @@ struct SidebarView: View {
                     importerMode = .open
                     importer = .open
                 } label: {
-                    HStack(spacing: 14) {
-                        Image(systemName: "archivebox.fill")
-                            .font(.title2)
-                            .foregroundStyle(.white)
-                            .frame(width: 44, height: 44)
-                            .background(Color.accentColor.gradient, in: RoundedRectangle(cornerRadius: 11))
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Open Archive").font(.headline)
-                            Text("RAR, ZIP, 7z, TAR, GZ · comics")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-                    .padding(.vertical, 4)
-                    .accessibilityElement(children: .combine)
+                    HomeActionLabel(title: "Extract Archive",
+                                    subtitle: "Open RAR, ZIP, 7z, TAR, GZ · comics",
+                                    symbol: "archivebox.fill", tint: .accentColor)
                 }
                 .tint(.primary)
                 .keyboardShortcut("o", modifiers: .command)
+
+                Button {
+                    showCreate = true
+                } label: {
+                    HomeActionLabel(title: "Create Archive",
+                                    subtitle: "Pack files and folders into ZIP or 7z",
+                                    symbol: "doc.zipper", tint: .orange)
+                }
+                .tint(.primary)
+                .keyboardShortcut("n", modifiers: [.command, .shift])
 
                 Button {
                     guard store.isPro else { showPro = true; return }
                     importerMode = .batch
                     importer = .batch
                 } label: {
-                    Label("Batch Extract…", systemImage: "square.stack.3d.down.right")
+                    HStack {
+                        Label("Batch Extract…", systemImage: "square.stack.3d.down.right")
+                        Spacer()
+                        if !store.isPro { ProTag() }
+                    }
                 }
                 .keyboardShortcut("b", modifiers: [.command, .shift])
 
@@ -304,7 +307,11 @@ struct SidebarView: View {
         }
         .navigationTitle("UnboxR")
         .toolbar {
-            ToolbarItem(placement: .primaryAction) {
+            // Pro sits just left of Settings, so it's always easy to find.
+            ToolbarItem(placement: .topBarTrailing) {
+                ProBadgeButton()
+            }
+            ToolbarItem(placement: .topBarTrailing) {
                 Button("Settings", systemImage: "gearshape") { showSettings = true }
                     .keyboardShortcut(",", modifiers: .command)
             }
@@ -375,6 +382,7 @@ struct SidebarView: View {
             }
         }
         .sheet(isPresented: $showSettings) { SettingsView() }
+        .sheet(isPresented: $showCreate) { CreateArchiveView() }
         .proSheet(isPresented: $showPro)
         .sheet(isPresented: Binding(get: { !hasSeenWelcome && !isScreenshotRun }, set: { if !$0 { hasSeenWelcome = true } })) {
             WelcomeView()
@@ -437,6 +445,32 @@ struct SidebarView: View {
             .filter { $0.isDirectory && $0.lastPathComponent != "Comics" }
             .sorted { ($0.modificationDate ?? .distantPast) > ($1.modificationDate ?? .distantPast) }
         recent = Array(items.prefix(6))
+    }
+}
+
+/// The two big buttons at the top of the home screen.
+private struct HomeActionLabel: View {
+    let title: LocalizedStringKey
+    let subtitle: LocalizedStringKey
+    let symbol: String
+    let tint: Color
+
+    var body: some View {
+        HStack(spacing: 14) {
+            Image(systemName: symbol)
+                .font(.title2)
+                .foregroundStyle(.white)
+                .frame(width: 44, height: 44)
+                .background(tint.gradient, in: RoundedRectangle(cornerRadius: 11))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.headline)
+                Text(subtitle)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 4)
+        .accessibilityElement(children: .combine)
     }
 }
 

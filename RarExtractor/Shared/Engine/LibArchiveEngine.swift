@@ -16,7 +16,9 @@ enum LibArchiveEngine {
             throw map(error)
         }
         if entries.contains(where: \.isEncrypted) {
-            throw ArchiveError.unsupported("Password-protected \(source.format.displayName) archives aren't supported yet.")
+            throw ArchiveError.unsupported(source.format == .sevenZip
+                ? passwordSevenZipMessage
+                : String(localized: "Password-protected \(source.format.displayName) archives aren't supported yet."))
         }
 
         var seen = Set<String>()
@@ -79,12 +81,23 @@ enum LibArchiveEngine {
         }
     }
 
+    static let passwordSevenZipMessage = String(localized: "Password-protected 7z archives can't be opened yet. Support is coming in an update. RAR and ZIP passwords already work.")
+
     private static func map(_ error: LibArchiveError) -> ArchiveError {
         switch error {
         case .cannotOpen(let message), .damaged(let message), .writeFailed(let message):
+            let lower = message.lowercased()
+            // 7z with "Encrypt file names": libarchive can't even read the file list.
+            if lower.contains("encrypt") || lower.contains("passphrase") {
+                return .unsupported(passwordSevenZipMessage)
+            }
+            // A 7z made with 7-Zip's most extreme settings can need more memory than iOS allows.
+            if lower.contains("allocate") || lower.contains("out of memory") {
+                return .unsupported(String(localized: "This archive needs more memory to unpack than this iPhone allows. It was probably made with 7-Zip's highest compression settings. Try opening it on a computer."))
+            }
             return .unreadable(message)
         case .encrypted:
-            return .unsupported("Password-protected 7z archives aren't supported yet.")
+            return .unsupported(passwordSevenZipMessage)
         case .cancelled:
             return .cancelled
         }

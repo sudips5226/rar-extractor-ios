@@ -48,9 +48,15 @@ enum SplitJoiner {
                 defer { if scoped { piece.stopAccessingSecurityScopedResource() } }
                 let input = try FileHandle(forReadingFrom: piece)
                 defer { try? input.close() }
-                while let chunk = try input.read(upToCount: 4 << 20), !chunk.isEmpty {
-                    if isCancelled() { throw ArchiveError.cancelled }
-                    try out.write(contentsOf: chunk)
+                // One autorelease pool per 4 MB chunk, so a 4 GB join doesn't build up memory.
+                var more = true
+                while more {
+                    more = try autoreleasepool { () -> Bool in
+                        guard let chunk = try input.read(upToCount: 4 << 20), !chunk.isEmpty else { return false }
+                        if isCancelled() { throw ArchiveError.cancelled }
+                        try out.write(contentsOf: chunk)
+                        return true
+                    }
                 }
             }
         } catch {
@@ -112,11 +118,16 @@ enum FileSplitter {
                 var remaining = min(partSize, size - written)
                 while remaining > 0 {
                     if isCancelled() { throw ArchiveError.cancelled }
-                    guard let chunk = try input.read(upToCount: Int(min(Int64(chunkSize), remaining))),
-                          !chunk.isEmpty else { break }
-                    try out.write(contentsOf: chunk)
-                    remaining -= Int64(chunk.count)
-                    written += Int64(chunk.count)
+                    // One autorelease pool per chunk keeps memory flat while splitting big files.
+                    let count = try autoreleasepool { () -> Int in
+                        guard let chunk = try input.read(upToCount: Int(min(Int64(chunkSize), remaining))),
+                              !chunk.isEmpty else { return 0 }
+                        try out.write(contentsOf: chunk)
+                        return chunk.count
+                    }
+                    if count == 0 { break }
+                    remaining -= Int64(count)
+                    written += Int64(count)
                     progress(Double(written) / Double(size))
                 }
             }

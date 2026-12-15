@@ -22,6 +22,9 @@ final class CompressionManager {
         let sourceFolder: URL
         /// Total size, measured before starting (for the time estimate).
         let size: CompressionEstimate.Size?
+        /// Create Archive: the archive's name and the folder it goes in.
+        /// nil = the usual "next to the original".
+        var destination: (name: String, folder: URL)? = nil
     }
 
     /// A note for the user once a job ends (saved elsewhere, or failed).
@@ -53,6 +56,17 @@ final class CompressionManager {
         guard let first = urls.first else { return }
         let name = urls.count == 1 ? first.lastPathComponent : String(localized: "\(urls.count) items")
         waiting.append(Job(urls: urls, format: format, title: title, name: name, sourceFolder: folder, size: size))
+        startNext()
+    }
+
+    /// Create Archive (home screen): items picked anywhere, saved as `name` in `folder`.
+    func enqueueCreate(_ urls: [URL], as format: ZipCreator.Format, named name: String, in folder: URL,
+                       size: CompressionEstimate.Size? = nil) {
+        guard !urls.isEmpty else { return }
+        var title = String(localized: "Compressing…")
+        if case .encryptedZip = format { title = String(localized: "Encrypting…") }
+        waiting.append(Job(urls: urls, format: format, title: title, name: name, sourceFolder: folder,
+                           size: size, destination: (name, folder)))
         startNext()
     }
 
@@ -93,12 +107,17 @@ final class CompressionManager {
 
         let urls = job.urls
         let format = job.format
+        let destination = job.destination
         Task {
             var succeeded = false
             do {
                 // .utility leaves the main thread and the rest of the app plenty of room.
                 let result = try await Task.detached(priority: .utility) {
-                    try ZipCreator.compress(urls, as: format, control: control, progress: report)
+                    if let destination {
+                        return try ZipCreator.create(urls, as: format, named: destination.name, in: destination.folder,
+                                                     control: control, progress: report)
+                    }
+                    return try ZipCreator.compress(urls, as: format, control: control, progress: report)
                 }.value
                 succeeded = true
                 // Learn this device's real speed (only from runs that weren't paused).
@@ -106,7 +125,12 @@ final class CompressionManager {
                     CompressionEstimate.record(format: format, bytes: size.bytes,
                                                seconds: Date().timeIntervalSince(startedAt))
                 }
-                if result.movedElsewhere {
+                if job.destination != nil {
+                    let place = job.sourceFolder.standardizedFileURL == ExtractionStore.documents.standardizedFileURL
+                        ? String(localized: "Extracted Files") : job.sourceFolder.lastPathComponent
+                    message = Message(text: String(localized: "Saved “\(result.archive.lastPathComponent)” in \(place)."),
+                                      isError: false)
+                } else if result.movedElsewhere {
                     message = Message(text: savedElsewhereText(result.archive, job: job), isError: false)
                 }
             } catch {

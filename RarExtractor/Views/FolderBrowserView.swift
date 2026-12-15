@@ -40,6 +40,8 @@ struct FolderBrowserView: View {
     @State private var pendingCompress: PendingCompress?
     @State private var passwordEstimate: String?
     @State private var passwordSize: CompressionEstimate.Size?
+    /// Vault › Move to Folder…: the item waiting for a folder to be picked.
+    @State private var moveOutTarget: URL?
 
     /// A compression waiting for the user to confirm, after seeing the time estimate.
     struct PendingCompress {
@@ -118,6 +120,11 @@ struct FolderBrowserView: View {
             }
         }
         .onDrop(of: [.item], isTargeted: $dropTargeted) { providers in
+            // Adding to the Vault is Pro, including by drag and drop.
+            if isVault && !store.isPro {
+                showPro = true
+                return false
+            }
             DropHelper.loadFiles(from: providers, into: folder) { _ in reload() }
             return true
         }
@@ -130,7 +137,7 @@ struct FolderBrowserView: View {
                     Label(isVault ? "Vault Is Empty" : "Empty Folder", systemImage: isVault ? "lock.shield" : "folder")
                 } description: {
                     Text(isVault
-                         ? "Long-press files or folders elsewhere and choose Move to Vault."
+                         ? "Tap + to add files, or share them to UnboxR Vault from Photos or Files. You can also long-press a file in UnboxR and choose Move to Vault."
                          : "Drop files here to add them.")
                 }
             } else if filtered.isEmpty {
@@ -186,6 +193,9 @@ struct FolderBrowserView: View {
                         Label("Compress", systemImage: "doc.zipper")
                     }
                     .disabled(selection.isEmpty)
+                    if selectionIsOneSplitSet {
+                        Button("Join", systemImage: "rectangle.stack.badge.plus") { joinSelection() }
+                    }
                     ShareLink(items: selectedItems) {
                         Label("Share", systemImage: "square.and.arrow.up")
                     }
@@ -259,7 +269,7 @@ struct FolderBrowserView: View {
         } message: {
             Text(pendingCompress.map { estimateMessage($0) } ?? "")
         }
-        .alert("Archive Created",
+        .alert("Done",
                isPresented: Binding(get: { infoMessage != nil }, set: { if !$0 { infoMessage = nil } })) {
             Button("OK", role: .cancel) {}
         } message: {
@@ -286,6 +296,14 @@ struct FolderBrowserView: View {
             Button("Cancel", role: .cancel) { customSplitTarget = nil }
         } message: {
             Text("How big should each part be? For example 50 for 50 MB.")
+        }
+        .fileImporter(
+            isPresented: Binding(get: { moveOutTarget != nil }, set: { if !$0 { moveOutTarget = nil } }),
+            allowedContentTypes: [.folder]
+        ) { result in
+            let item = moveOutTarget
+            moveOutTarget = nil
+            if case .success(let picked) = result, let item { moveOutOfVault(item, to: picked) }
         }
         .alert("New Folder", isPresented: $showNewFolder) {
             TextField("Name", text: $newFolderName)
@@ -330,7 +348,15 @@ struct FolderBrowserView: View {
         if !url.isDirectory {
             Button("Preview", systemImage: "eye") { previewURL = url }
         }
-        if ArchiveExtensions.isArchive(url) {
+        if let part = MultiPartName(url.lastPathComponent) {
+            // One part of a split file or multi-part archive: act on the whole set.
+            if part.isArchiveSet {
+                Button("Open All Parts", systemImage: "archivebox") { open(url) }
+            }
+            if part.isNumberedPiece {
+                Button("Join Parts into One File", systemImage: "rectangle.stack.badge.plus") { joinParts(of: url) }
+            }
+        } else if ArchiveExtensions.isArchive(url) {
             Button("Open Archive", systemImage: "archivebox") { router.open([url]) }
             if supportsMultipleWindows {
                 Button("Open in New Window", systemImage: "macwindow.badge.plus") {
@@ -345,14 +371,14 @@ struct FolderBrowserView: View {
         }
         Menu("Compress", systemImage: "doc.zipper") {
             Button("ZIP") { compress([url]) }
-            Button("ZIP with Password…") { askPassword(for: [url]) }
+            ProMenuButton(title: "ZIP with Password…", systemImage: "lock.doc") { askPassword(for: [url]) }
             if ZipCreator.canCreate7zAndTar {
                 Button("7z (smaller)") { compress([url], as: .sevenZip) }
                 Button("TAR.GZ") { compress([url], as: .tarGz) }
             }
         }
         if !url.isDirectory, url.fileSize > FolderBrowserView.splitPresets[0].bytes {
-            Menu("Split into Parts", systemImage: "square.split.2x1") {
+            Menu {
                 ForEach(FolderBrowserView.splitPresets.filter { $0.bytes < url.fileSize }) { preset in
                     Button(preset.label) { split(url, partSize: preset.bytes) }
                 }
@@ -361,13 +387,23 @@ struct FolderBrowserView: View {
                     customSplitMB = ""
                     customSplitTarget = url
                 }
+            } label: {
+                Text("Split into Parts")
+                if !store.isPro { Text(ProMenuButton.caption) }
+                Image(systemName: "square.split.2x1")
             }
         }
         if isVault {
-            Button("Move Out of Vault", systemImage: "lock.open") { moveOutOfVault(url) }
+            Menu("Move Out of Vault", systemImage: "lock.open") {
+                if let origin = VaultOrigins.origin(of: url.lastPathComponent), VaultOrigins.folder(for: origin) != nil {
+                    Button("Back to “\(origin.folderName)”", systemImage: "arrow.uturn.backward") { moveBack(url) }
+                }
+                Button("To Extracted Files", systemImage: "folder") { moveOutOfVault(url, to: ExtractionStore.documents) }
+                Button("Choose Folder…", systemImage: "folder.badge.questionmark") { moveOutTarget = url }
+            }
         } else {
             // Also offered in connected folders (iCloud Drive, On My iPhone, …).
-            Button("Move to Vault", systemImage: "lock.shield") { moveToVault(url) }
+            ProMenuButton(title: "Move to Vault", systemImage: "lock.shield") { moveToVault(url) }
         }
         Button("Delete", systemImage: "trash", role: .destructive) { deleteItems([url]) }
     }
@@ -493,8 +529,14 @@ struct FolderBrowserView: View {
     private func moveToVault(_ url: URL) {
         // Moving into the Vault is Pro; moving out never is.
         guard store.isPro else { showPro = true; return }
+        let origin = VaultOrigins.origin(forParent: url.deletingLastPathComponent())
         guard isExternal else {
-            do { try VaultStore.moveIn(url) } catch { errorMessage = error.localizedDescription }
+            do {
+                let moved = try VaultStore.moveIn(url)
+                VaultOrigins.record(moved.lastPathComponent, origin)
+            } catch {
+                errorMessage = error.localizedDescription
+            }
             reload()
             router.refresh()
             return
@@ -502,14 +544,14 @@ struct FolderBrowserView: View {
         // A connected folder: coordinated move (cloud-aware), copying if the original can't be removed.
         busyMessage = String(localized: "Moving to Vault…")
         Task {
-            let outcome = await Task.detached(priority: .userInitiated) { () -> Result<VaultStore.AddResult, Error> in
+            let outcome = await Task.detached(priority: .userInitiated) { () -> Result<VaultStore.Added, Error> in
                 Result { try VaultStore.add(from: url) }
             }.value
             busyMessage = nil
             switch outcome {
-            case .success(.moved):
-                break
-            case .success(.copied):
+            case .success(let added) where added.result == .moved:
+                VaultOrigins.record(added.item.lastPathComponent, origin)
+            case .success:
                 infoMessage = String(localized: "Added to the Vault. This location doesn't allow removing files, so the original is still here too.")
             case .failure(let error):
                 errorMessage = error.localizedDescription
@@ -604,10 +646,58 @@ struct FolderBrowserView: View {
         }
     }
 
-    private func moveOutOfVault(_ url: URL) {
-        do { try VaultStore.moveOut(url) } catch { errorMessage = error.localizedDescription }
-        reload()
-        router.refresh()
+    private func moveBack(_ url: URL) {
+        guard let origin = VaultOrigins.origin(of: url.lastPathComponent),
+              let folder = VaultOrigins.folder(for: origin) else {
+            errorMessage = String(localized: "UnboxR can't reach the original folder any more. Choose a folder instead.")
+            return
+        }
+        moveOutOfVault(url, to: folder)
+    }
+
+    private func moveOutOfVault(_ url: URL, to destination: URL) {
+        busyMessage = String(localized: "Moving…")
+        Task {
+            let outcome = await Task.detached(priority: .userInitiated) { () -> Result<URL, Error> in
+                Result { try VaultStore.moveOut(url, to: destination) }
+            }.value
+            busyMessage = nil
+            switch outcome {
+            case .success(let moved):
+                infoMessage = String(localized: "Moved “\(moved.lastPathComponent)” to “\(moved.deletingLastPathComponent().lastPathComponent)”.")
+            case .failure(let error):
+                errorMessage = error.localizedDescription
+            }
+            reload()
+            router.refresh()
+        }
+    }
+
+    // MARK: - Split parts
+
+    /// The selection is two or more numbered pieces (.001, .002…) of one file.
+    private var selectionIsOneSplitSet: Bool {
+        let groups = SplitJoiner.group(selectedItems.map { ($0, $0.lastPathComponent) })
+        return groups.count == 1 && (groups.first?.value.count ?? 0) >= 2
+            && selectedItems.allSatisfy { SplitJoiner.isSplitPiece($0.lastPathComponent) }
+    }
+
+    private func joinSelection() {
+        let groups = SplitJoiner.group(selectedItems.map { ($0, $0.lastPathComponent) })
+        guard let group = groups.first else { return }
+        isSelecting = false
+        selection.removeAll()
+        joinHere(group.value.map(\.url), as: group.key)
+    }
+
+    /// Long-press › Join Parts into One File: finds the other parts in this folder and joins them here.
+    private func joinParts(of url: URL) {
+        guard let piece = SplitJoiner.parse(url.lastPathComponent) else { return }
+        guard let parts = VolumeSiblings.parts(of: url) else {
+            errorMessage = String(localized: "Only one part of “\(piece.base)” is in this folder. Put all the parts (.001, .002…) in the same folder, then try again.")
+            return
+        }
+        joinHere(parts, as: piece.base)
     }
 
     private func saveToPhotos(_ url: URL) {

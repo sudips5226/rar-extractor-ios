@@ -1,0 +1,6 @@
+/* App name under the icon */
+"CFBundleDisplayName" = "UnboxR";
+/* Face ID permission */
+"NSFaceIDUsageDescription" = "Face ID desbloquea tu Bóveda privada.";
+/* Photos permission */
+"NSPhotoLibraryAddUsageDescription" = "Guarda en Fotos las fotos y los vídeos extraídos.";

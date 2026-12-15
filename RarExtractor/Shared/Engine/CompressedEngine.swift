@@ -1,8 +1,11 @@
 import Foundation
 import SWCompression
+import os
 
 /// 7z, TAR (plain, .gz, .bz2, .xz) and single .gz / .bz2 / .xz files, via SWCompression.
-/// These formats are decompressed in memory, so very large files are refused.
+/// This is the backup reader for files libarchive can't read. It decompresses in memory, so before
+/// it starts it checks the unpacked size against the memory iOS will actually let this process use,
+/// and refuses with a clear message instead of being shut down by iOS halfway through.
 enum CompressedEngine {
 
     private struct LoadedEntry {
@@ -12,7 +15,7 @@ enum CompressedEngine {
         let modified: Date?
     }
 
-    /// Compressed files bigger than this aren't opened (they'd run the phone out of memory).
+    /// A hard ceiling on the compressed size, whatever the memory check says.
     static let sizeLimit: Int64 = 1_500_000_000
 
     // Keeps the last decompressed archive around so paging through a .cb7
@@ -37,6 +40,7 @@ enum CompressedEngine {
             case .tar:
                 items = try TarContainer.info(container: mapped(source)).compactMap { item(from: $0) }
             case .tarGz, .tarBz2, .tarXz:
+                try checkMemory(source, unpacked: estimatedUnpackedSize(source), copies: 1)
                 items = try TarContainer.info(container: tarData(source)).compactMap { item(from: $0) }
             case .gzip, .bzip2, .xz:
                 items = [ArchiveItem(id: source.displayName, path: PathSanitizer.folderName(from: source.displayName),
@@ -108,6 +112,9 @@ enum CompressedEngine {
         cacheLock.unlock()
 
         try checkSize(source)
+        // The whole archive ends up in memory (for a .tar.gz twice: the .tar, then its files).
+        let copies = [.tarGz, .tarBz2, .tarXz].contains(source.format) ? 2 : 1
+        try checkMemory(source, unpacked: try unpackedSize(source), copies: copies)
         let entries: [LoadedEntry]
         do {
             switch source.format {
@@ -183,6 +190,49 @@ enum CompressedEngine {
         }
     }
 
+    /// The size of everything inside, read from the file list where the format has one.
+    private static func unpackedSize(_ source: ArchiveSource) throws -> Int64 {
+        switch source.format {
+        case .sevenZip:
+            let info = (try? SevenZipContainer.info(container: mapped(source))) ?? []
+            return info.reduce(Int64(0)) { $0 + Int64($1.size ?? 0) }
+        case .tar:
+            let info = (try? TarContainer.info(container: mapped(source))) ?? []
+            return info.reduce(Int64(0)) { $0 + Int64($1.size ?? 0) }
+        default:
+            return estimatedUnpackedSize(source)
+        }
+    }
+
+    /// For .gz the unpacked size is in the last 4 bytes (if under 4 GB); otherwise assume
+    /// it unpacks to about 5 times its size, which is typical for text-heavy archives.
+    private static func estimatedUnpackedSize(_ source: ArchiveSource) -> Int64 {
+        let compressed = source.mainURL.fileSize
+        if source.format == .gzip || source.format == .tarGz,
+           let handle = try? FileHandle(forReadingFrom: source.mainURL) {
+            defer { try? handle.close() }
+            if compressed >= 4, (try? handle.seek(toOffset: UInt64(compressed - 4))) != nil,
+               let tail = try? handle.read(upToCount: 4), tail.count == 4 {
+                let size = Int64(tail[0]) | Int64(tail[1]) << 8 | Int64(tail[2]) << 16 | Int64(tail[3]) << 24
+                // The field wraps at 4 GB, so it can't be smaller than the compressed file.
+                if size >= compressed { return size }
+            }
+        }
+        return compressed * 5
+    }
+
+    /// Refuses (with a clear message) when unpacking would need more memory than iOS allows this process.
+    private static func checkMemory(_ source: ArchiveSource, unpacked: Int64, copies: Int) throws {
+        let available = Int64(os_proc_available_memory())
+        // 0 means iOS didn't say (simulator, Mac): fall back to the fixed limit only.
+        guard available > 0 else { return }
+        let needed = unpacked * Int64(copies)
+        if needed > available * 7 / 10 {
+            throw ArchiveError.unsupported(String(localized:
+                "This \(source.format.displayName) file unpacks to about \(ByteCountFormatter.string(fromByteCount: unpacked, countStyle: .file)), which is more than UnboxR's backup reader can hold in this iPhone's memory. It may also be damaged. Try opening it on a computer."))
+        }
+    }
+
     private static func checkSize(_ source: ArchiveSource) throws {
         if source.mainURL.fileSize > sizeLimit {
             throw ArchiveError.unsupported(
@@ -194,7 +244,7 @@ enum CompressedEngine {
         if let error = error as? SevenZipError {
             switch error {
             case .encryptionNotSupported:
-                return .unsupported("Password-protected 7z archives aren't supported yet.")
+                return .unsupported(String(localized: "Password-protected 7z archives can't be opened yet. Support is coming in an update. RAR and ZIP passwords already work."))
             case .compressionNotSupported:
                 return .unsupported("This 7z file uses a compression method that isn't supported.")
             case .multiStreamNotSupported, .additionalStreamsNotSupported, .externalNotSupported:

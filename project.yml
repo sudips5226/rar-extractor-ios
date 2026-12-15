@@ -49,6 +49,7 @@ targets:
           - "*.entitlements"
       - path: WidgetShared
       - path: Localization
+      - path: AppLocalization   # translated permission prompts (InfoPlist.strings), app only
     dependencies:
       - package: RarKit
       - package: ZIPFoundation

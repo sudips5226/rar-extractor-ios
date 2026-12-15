@@ -71,14 +71,20 @@ struct VaultView: View {
     /// Moves files picked in the Files picker into the Vault.
     private func add(_ urls: [URL]) {
         busy = true
+        // Remember where each file came from when UnboxR can get back there (its own folders,
+        // sidebar folders), so Move Out of Vault can offer "Back to …".
+        let origins = urls.map { VaultOrigins.origin(forParent: $0.deletingLastPathComponent()) }
         Task {
             let outcome = await Task.detached(priority: .userInitiated) { () -> (moved: Int, copied: Int, failed: [String]) in
                 var moved = 0, copied = 0
                 var failed: [String] = []
-                for url in urls {
+                for (url, origin) in zip(urls, origins) {
                     do {
-                        switch try VaultStore.add(from: url) {
-                        case .moved: moved += 1
+                        let added = try VaultStore.add(from: url)
+                        switch added.result {
+                        case .moved:
+                            moved += 1
+                            VaultOrigins.record(added.item.lastPathComponent, origin)
                         case .copied: copied += 1
                         }
                     } catch {

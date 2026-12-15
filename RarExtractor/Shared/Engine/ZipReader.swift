@@ -196,27 +196,30 @@ enum ZipReader {
         var stopped = false
 
         while remaining > 0, !stopped {
-            let chunkSize = Int(min(remaining, 1 << 20))
-            guard var chunk = try handle.read(upToCount: chunkSize), !chunk.isEmpty else {
-                throw ArchiveError.unreadable("\(entry.name) is cut short.")
-            }
-            remaining -= UInt64(chunk.count)
-            if aes != nil { aes?.decrypt(&chunk) }
-            if zipCrypto != nil { zipCrypto?.decrypt(&chunk) }
-
-            if let inflater {
-                do {
-                    try inflater.process(chunk) { out in
-                        guard !stopped else { return }
-                        crc = CRC32.update(crc, out)
-                        if !output(out) { stopped = true }
-                    }
-                } catch {
-                    throw entry.isEncrypted ? ArchiveError.wrongPassword : ArchiveError.unreadable("\(entry.name) is damaged.")
+            // One autorelease pool per 1 MB chunk keeps memory flat through very large entries.
+            try autoreleasepool {
+                let chunkSize = Int(min(remaining, 1 << 20))
+                guard var chunk = try handle.read(upToCount: chunkSize), !chunk.isEmpty else {
+                    throw ArchiveError.unreadable("\(entry.name) is cut short.")
                 }
-            } else {
-                crc = CRC32.update(crc, chunk)
-                if !output(chunk) { stopped = true }
+                remaining -= UInt64(chunk.count)
+                if aes != nil { aes?.decrypt(&chunk) }
+                if zipCrypto != nil { zipCrypto?.decrypt(&chunk) }
+
+                if let inflater {
+                    do {
+                        try inflater.process(chunk) { out in
+                            guard !stopped else { return }
+                            crc = CRC32.update(crc, out)
+                            if !output(out) { stopped = true }
+                        }
+                    } catch {
+                        throw entry.isEncrypted ? ArchiveError.wrongPassword : ArchiveError.unreadable("\(entry.name) is damaged.")
+                    }
+                } else {
+                    crc = CRC32.update(crc, chunk)
+                    if !output(chunk) { stopped = true }
+                }
             }
         }
         if stopped { throw ArchiveError.cancelled }

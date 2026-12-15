@@ -1,0 +1,6 @@
+/* App name under the icon */
+"CFBundleDisplayName" = "UnboxR";
+/* Face ID permission */
+"NSFaceIDUsageDescription" = "Face ID unlocks your private Vault.";
+/* Photos permission */
+"NSPhotoLibraryAddUsageDescription" = "Save extracted photos and videos to your Photos library.";
