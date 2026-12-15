@@ -91,7 +91,8 @@ the device. In-app purchases go through Apple's StoreKit; the app doesn't send p
 
 ## App Review notes
 
-> UnboxR is a file utility. To test: open any ZIP/RAR file from the Files app (or Share › Extract).
+> UnboxR is a file utility. To test: tap "Extract Archive" on the home screen and pick any ZIP/RAR file,
+> or open one from the Files app (Share › Extract). "Create Archive" makes ZIP / 7z / TAR.GZ archives.
 > Sample archives: https://github.com/sudips5226/rar-extractor-ios/tree/main/Packages/RarKit/Tests/RarKitTests/fixture
 > (encrypted.rar and encrypted-header.rar use the password "password").
 > The Vault uses Face ID / passcode only to unlock a private folder. "Download from Link" downloads only
@@ -99,8 +100,8 @@ the device. In-app purchases go through Apple's StoreKit; the app doesn't send p
 >
 > In-app purchases: opening and extracting archives is free. Pro (one-time, non-consumable) unlocks the
 > Vault, Batch Extract, "Show in Files App", "ZIP with Password…", adding to the Comics library, and the
-> comic reader's two-page / manga options. To find the Pro screen: tap "Batch Extract…" on the home
-> screen, or About (ⓘ) › UnboxR Pro. The "7-day Trial" is a free non-consumable that unlocks Pro for
+> comic reader's two-page / manga options, and Split into Parts. To find the Pro screen: tap "Upgrade to
+> Pro" at the top right of the home screen (next to Settings). The "7-day Trial" is a free non-consumable that unlocks Pro for
 > 7 days from its purchase date; the Pro screen states the trial length, what locks afterwards and the
 > Pro price before the trial starts (Guideline 3.1.1). "Restore Purchase" is on the same screen.
 
