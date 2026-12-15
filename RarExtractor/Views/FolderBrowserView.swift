@@ -373,6 +373,20 @@ struct FolderBrowserView: View {
     }
 
     private func open(_ url: URL) {
+        // A part of a multi-part set (.001/.002…, .part1.rar…, .rar + .r00…): open all of them.
+        if let parts = VolumeSiblings.parts(of: url) {
+            if let piece = SplitJoiner.parse(url.lastPathComponent),
+               !ArchiveExtensions.isArchive(URL(fileURLWithPath: piece.base)) {
+                joinHere(parts, as: piece.base)   // e.g. movie.mp4.001 → movie.mp4
+            } else {
+                router.open(parts)
+            }
+            return
+        }
+        if let piece = SplitJoiner.parse(url.lastPathComponent) {
+            errorMessage = String(localized: "Only one part of “\(piece.base)” is in this folder. Put all the parts (.001, .002…) in the same folder, then tap one again.")
+            return
+        }
         if ArchiveExtensions.isArchive(url) {
             router.open([url])   // the archive screen shows its own download progress
         } else if isExternal {
@@ -519,6 +533,40 @@ struct FolderBrowserView: View {
         SplitPreset(label: "1 GB", bytes: 1_000_000_000),
         SplitPreset(label: "4 GB (USB drives)", bytes: 4_000_000_000),
     ]
+
+    /// Joins numbered parts of a file that isn't an archive (a video, a document…) into one file
+    /// in this folder. Written to temporary storage first so iCloud only sees the finished file.
+    private func joinHere(_ parts: [URL], as name: String) {
+        let missing = SplitJoiner.missingPieces(parts.compactMap { SplitJoiner.parse($0.lastPathComponent)?.number })
+        guard missing.isEmpty else {
+            errorMessage = String(localized: "Part .\(String(format: "%03d", missing[0])) of “\(name)” is missing from this folder.")
+            return
+        }
+        busyMessage = String(localized: "Joining parts…")
+        let destinationFolder = folder
+        Task {
+            let result = await Task.detached(priority: .userInitiated) { () -> Result<URL, Error> in
+                Result {
+                    let temp = FileManager.default.temporaryDirectory.appendingPathComponent("join-\(UUID().uuidString)")
+                    try SplitJoiner.join(parts, into: temp)
+                    let target = ExtractionStore.uniqueURL(for: name, in: destinationFolder)
+                    do { return try CoordinatedFiles.move(temp, to: target) } catch {
+                        try? FileManager.default.removeItem(at: temp)
+                        throw error
+                    }
+                }
+            }.value
+            busyMessage = nil
+            switch result {
+            case .success(let joined):
+                infoMessage = String(localized: "Joined \(parts.count) parts into “\(joined.lastPathComponent)”.")
+            case .failure(let error):
+                errorMessage = error.localizedDescription
+            }
+            reload()
+            router.refresh()
+        }
+    }
 
     /// Splits a file into "name.001", "name.002"… in a new "name parts" folder next to it.
     private func split(_ url: URL, partSize: Int64) {

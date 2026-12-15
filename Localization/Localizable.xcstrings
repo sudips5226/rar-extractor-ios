@@ -6335,6 +6335,70 @@
           }
         }
       }
+    },
+    "Only one part of “%@” is in this folder. Put all the parts (.001, .002…) in the same folder, then tap one again.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस फ़ोल्डर में “%@” का सिर्फ़ एक हिस्सा है। सभी हिस्से (.001, .002…) एक ही फ़ोल्डर में रखें, फिर किसी एक पर दोबारा टैप करें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo hay una parte de “%@” en esta carpeta. Pon todas las partes (.001, .002…) en la misma carpeta y vuelve a tocar una."
+          }
+        }
+      }
+    },
+    "Part .%@ of “%@” is missing from this folder.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%2$@” का हिस्सा .%1$@ इस फ़ोल्डर में नहीं है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta la parte .%1$@ de “%2$@” en esta carpeta."
+          }
+        }
+      }
+    },
+    "Joining parts…": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हिस्से जोड़े जा रहे हैं…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uniendo partes…"
+          }
+        }
+      }
+    },
+    "Joined %lld parts into “%@”.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld हिस्सों को “%2$@” में जोड़ा गया।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se unieron %1$lld partes en “%2$@”."
+          }
+        }
+      }
     }
   }
 }
