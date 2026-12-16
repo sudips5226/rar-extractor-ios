@@ -8303,6 +8303,854 @@
           }
         }
       }
+    },
+    "UnboxR Archives": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UnboxR Archives"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UnboxR Archives"
+          }
+        }
+      }
+    },
+    "“%@” is now in Files › Browse › UnboxR Archives.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” अब Files › ब्राउज़ करें › UnboxR Archives में है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” ya está en Archivos › Explorar › UnboxR Archives."
+          }
+        }
+      }
+    },
+    "Open an archive and tap “Show in Files App”. It then appears under Files › Browse › UnboxR Archives, where any app can open the files inside without extracting.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई आर्काइव खोलें और “Files ऐप में दिखाएँ” पर टैप करें। फिर यह Files › ब्राउज़ करें › UnboxR Archives में दिखता है, जहाँ कोई भी ऐप बिना निकाले अंदर की फ़ाइलें खोल सकता है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre un archivo y toca “Mostrar en la app Archivos”. Aparecerá en Archivos › Explorar › UnboxR Archives, donde cualquier app puede abrir lo que contiene sin extraerlo."
+          }
+        }
+      }
+    },
+    "Shown in Files › Browse › UnboxR Archives. Swipe to remove one.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files › ब्राउज़ करें › UnboxR Archives में दिखते हैं। हटाने के लिए स्वाइप करें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se muestran en Archivos › Explorar › UnboxR Archives. Desliza para quitar uno."
+          }
+        }
+      }
+    },
+    "Keep all the parts in the **same folder**: Extracted Files, or a folder you've added with **Add Folder…** (like Downloads).": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सारे हिस्से **एक ही फ़ोल्डर** में रखें: निकाली गई फ़ाइलें, या **फ़ोल्डर जोड़ें…** से जोड़ा गया कोई फ़ोल्डर (जैसे Downloads)।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda todas las partes en la **misma carpeta**: Archivos extraídos, o una carpeta que hayas añadido con **Añadir carpeta…** (como Descargas)."
+          }
+        }
+      }
+    },
+    "Open that folder in UnboxR and tap **any one** of the parts, or long-press it › **Open All Parts**. UnboxR finds the rest and opens them together.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UnboxR में वह फ़ोल्डर खोलें और **किसी भी एक** हिस्से पर टैप करें, या उसे देर तक दबाएँ › **सारे हिस्से खोलें**। UnboxR बाकी हिस्से ढूँढकर सबको साथ खोलता है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre esa carpeta en UnboxR y toca **cualquiera** de las partes, o mantenla pulsada › **Abrir todas las partes**. UnboxR encuentra las demás y las abre juntas."
+          }
+        }
+      }
+    },
+    "WinRAR parts (part1.rar, part2.rar…) are one archive spread over several files: they're opened together, not joined.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WinRAR के हिस्से (part1.rar, part2.rar…) कई फ़ाइलों में फैला एक ही आर्काइव हैं: इन्हें साथ खोला जाता है, जोड़ा नहीं जाता।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las partes de WinRAR (part1.rar, part2.rar…) son un solo archivo repartido en varios: se abren juntas, no se unen."
+          }
+        }
+      }
+    },
+    "Put all the parts (.001, .002…) in one folder: Extracted Files, or a folder you've added with **Add Folder…**.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सारे हिस्से (.001, .002…) एक फ़ोल्डर में रखें: निकाली गई फ़ाइलें, या **फ़ोल्डर जोड़ें…** से जोड़ा गया कोई फ़ोल्डर।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pon todas las partes (.001, .002…) en una carpeta: Archivos extraídos, o una carpeta que hayas añadido con **Añadir carpeta…**."
+          }
+        }
+      }
+    },
+    "Or tap **Join Split Files** on the home screen and choose the folder. UnboxR lists every set it finds there, with **Open** and **Join**.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "या होम स्क्रीन पर **टुकड़ों वाली फ़ाइलें जोड़ें** पर टैप करें और फ़ोल्डर चुनें। UnboxR वहाँ मिले हर सेट को **खोलें** और **जोड़ें** के साथ दिखाता है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O toca **Unir archivos divididos** en la pantalla de inicio y elige la carpeta. UnboxR muestra cada conjunto que encuentra, con **Abrir** y **Unir**."
+          }
+        }
+      }
+    },
+    "Parts in a folder UnboxR doesn't know yet? Add the folder first: **Add Folder…** in Join Split Files or on the home screen.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हिस्से किसी ऐसे फ़ोल्डर में हैं जो UnboxR में नहीं है? पहले फ़ोल्डर जोड़ें: टुकड़ों वाली फ़ाइलें जोड़ें में या होम स्क्रीन पर **फ़ोल्डर जोड़ें…**।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Las partes están en una carpeta que UnboxR aún no conoce? Añade primero la carpeta: **Añadir carpeta…** en Unir archivos divididos o en la pantalla de inicio."
+          }
+        }
+      }
+    },
+    "Add your Downloads folder": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपना Downloads फ़ोल्डर जोड़ें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade tu carpeta Descargas"
+          }
+        }
+      }
+    },
+    "Safari and most apps save downloads to **Downloads**, so that's where most archives arrive.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari और ज़्यादातर ऐप डाउनलोड **Downloads** में सहेजते हैं, इसलिए ज़्यादातर आर्काइव वहीं आते हैं।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari y la mayoría de las apps guardan las descargas en **Descargas**, así que ahí llegan casi todos los archivos."
+          }
+        }
+      }
+    },
+    "On the home screen, tap **Add Your Downloads Folder** (or **Add Folder…**) and choose **iCloud Drive › Downloads**, or **On My iPhone › Downloads**. Then tap **Open**.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "होम स्क्रीन पर **अपना Downloads फ़ोल्डर जोड़ें** (या **फ़ोल्डर जोड़ें…**) पर टैप करें और **iCloud Drive › Downloads**, या **मेरे iPhone पर › Downloads** चुनें। फिर **खोलें** पर टैप करें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En la pantalla de inicio, toca **Añadir tu carpeta Descargas** (o **Añadir carpeta…**) y elige **iCloud Drive › Descargas**, o **En mi iPhone › Descargas**. Después toca **Abrir**."
+          }
+        }
+      }
+    },
+    "Downloads now shows in UnboxR's sidebar. New downloads appear there, ready to tap, open or join.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अब Downloads UnboxR के साइडबार में दिखता है। नए डाउनलोड वहीं दिखते हैं, टैप करने, खोलने या जोड़ने के लिए तैयार।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargas aparece ahora en la barra lateral de UnboxR. Las nuevas descargas aparecen ahí, listas para tocar, abrir o unir."
+          }
+        }
+      }
+    },
+    "Not sure where Safari saves? On your iPhone, go to **Settings › Apps › Safari › Downloads**.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पता नहीं Safari कहाँ सहेजता है? अपने iPhone पर **सेटिंग्स › ऐप्स › Safari › डाउनलोड** पर जाएँ।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿No sabes dónde guarda Safari? En tu iPhone, ve a **Ajustes › Apps › Safari › Descargas**."
+          }
+        }
+      }
+    },
+    "The two UnboxR places in the Files app": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files ऐप में UnboxR की दो जगहें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los dos lugares de UnboxR en la app Archivos"
+          }
+        }
+      }
+    },
+    "**On My iPhone › UnboxR** is where your files really are: everything in Extracted Files. You can copy, move and paste there.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**मेरे iPhone पर › UnboxR** में आपकी असली फ़ाइलें हैं: निकाली गई फ़ाइलें की हर चीज़। वहाँ आप कॉपी, मूव और पेस्ट कर सकते हैं।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**En mi iPhone › UnboxR** es donde están tus archivos de verdad: todo lo de Archivos extraídos. Ahí puedes copiar, mover y pegar."
+          }
+        }
+      }
+    },
+    "**Browse › UnboxR Archives** only shows archives you sent there with **Show in Files App**, so you can look inside them without extracting. It's read-only, so you can't paste into it.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**ब्राउज़ करें › UnboxR Archives** में सिर्फ़ वे आर्काइव दिखते हैं जिन्हें आपने **Files ऐप में दिखाएँ** से भेजा, ताकि आप बिना निकाले अंदर देख सकें। यह सिर्फ़ पढ़ने के लिए है, इसलिए इसमें पेस्ट नहीं कर सकते।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Explorar › UnboxR Archives** solo muestra los archivos que enviaste con **Mostrar en la app Archivos**, para ver su contenido sin extraer. Es de solo lectura, así que no se puede pegar en él."
+          }
+        }
+      }
+    },
+    "Recent folders": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हाल के फ़ोल्डर"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carpetas recientes"
+          }
+        }
+      }
+    },
+    "Recent on the home screen shows the folders you used last.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "होम स्क्रीन पर हाल के में वे फ़ोल्डर दिखते हैं जिन्हें आपने आखिर में इस्तेमाल किया।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recientes, en la pantalla de inicio, muestra las últimas carpetas que usaste."
+          }
+        }
+      }
+    },
+    "Swipe one, or long-press › **Remove from Recent**, to take it off the list. The folder isn't deleted, and comes back if you use it again.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सूची से हटाने के लिए किसी को स्वाइप करें, या देर तक दबाएँ › **हाल के से हटाएँ**। फ़ोल्डर डिलीट नहीं होता, और दोबारा इस्तेमाल करने पर फिर दिखता है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desliza una, o mantenla pulsada › **Quitar de recientes**, para sacarla de la lista. La carpeta no se borra, y vuelve si la usas otra vez."
+          }
+        }
+      }
+    },
+    "**Clear** empties the list. To delete a folder for good, long-press it › **Delete Folder…**.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**साफ़ करें** से सूची खाली होती है। किसी फ़ोल्डर को हमेशा के लिए डिलीट करने के लिए उसे देर तक दबाएँ › **फ़ोल्डर डिलीट करें…**।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Borrar** vacía la lista. Para eliminar una carpeta definitivamente, mantenla pulsada › **Eliminar carpeta…**."
+          }
+        }
+      }
+    },
+    "In the Files app, go to **Browse › UnboxR Archives**. The archive appears as a folder you can look through without extracting.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files ऐप में **ब्राउज़ करें › UnboxR Archives** पर जाएँ। आर्काइव एक फ़ोल्डर की तरह दिखता है, जिसे बिना निकाले देख सकते हैं।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En la app Archivos, ve a **Explorar › UnboxR Archives**. El archivo aparece como una carpeta que puedes recorrer sin extraer."
+          }
+        }
+      }
+    },
+    "Multi-part RAR? Keep the parts in one folder and tap any one of them.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कई हिस्सों वाली RAR? हिस्से एक फ़ोल्डर में रखें और किसी भी एक पर टैप करें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿RAR multiparte? Guarda las partes en una carpeta y toca cualquiera de ellas."
+          }
+        }
+      }
+    },
+    "Add Your Downloads Folder": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपना Downloads फ़ोल्डर जोड़ें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir tu carpeta Descargas"
+          }
+        }
+      }
+    },
+    "Safari saves files there, so new downloads show up here ready to open.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari फ़ाइलें वहीं सहेजता है, इसलिए नए डाउनलोड यहाँ खोलने के लिए तैयार दिखेंगे।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari guarda ahí los archivos, así que las descargas nuevas aparecerán aquí listas para abrir."
+          }
+        }
+      }
+    },
+    "Remove from Recent": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हाल के से हटाएँ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar de recientes"
+          }
+        }
+      }
+    },
+    "Delete Folder…": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोल्डर डिलीट करें…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar carpeta…"
+          }
+        }
+      }
+    },
+    "Choose Folder": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोल्डर चुनें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir carpeta"
+          }
+        }
+      }
+    },
+    "Not Now": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी नहीं"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora no"
+          }
+        }
+      }
+    },
+    "On the next screen, choose iCloud Drive › Downloads (or On My iPhone › Downloads, if that's where Safari saves your files), then tap Open. UnboxR keeps access, so new downloads appear here.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अगली स्क्रीन पर iCloud Drive › Downloads चुनें (या मेरे iPhone पर › Downloads, अगर Safari वहाँ फ़ाइलें सहेजता है), फिर खोलें पर टैप करें। UnboxR को अनुमति बनी रहती है, इसलिए नए डाउनलोड यहाँ दिखेंगे।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En la siguiente pantalla, elige iCloud Drive › Descargas (o En mi iPhone › Descargas, si Safari guarda ahí tus archivos) y toca Abrir. UnboxR conserva el acceso, así que las descargas nuevas aparecerán aquí."
+          }
+        }
+      }
+    },
+    "Delete “%@”?": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” डिलीट करें?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar “%@”?"
+          }
+        }
+      }
+    },
+    "Delete Folder": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोल्डर डिलीट करें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar carpeta"
+          }
+        }
+      }
+    },
+    "The folder and everything in it are deleted from Extracted Files. This can't be undone.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोल्डर और उसकी हर चीज़ निकाली गई फ़ाइलें से डिलीट हो जाएगी। इसे वापस नहीं किया जा सकता।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La carpeta y todo su contenido se eliminarán de Archivos extraídos. No se puede deshacer."
+          }
+        }
+      }
+    },
+    "For part1.rar, part2.rar… or .001, .002…, keep the parts in one folder and tap any one of them. UnboxR finds the rest.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "part1.rar, part2.rar… या .001, .002… के लिए हिस्से एक फ़ोल्डर में रखें और किसी भी एक पर टैप करें। UnboxR बाकी ढूँढ लेता है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para part1.rar, part2.rar… o .001, .002…, guarda las partes en una carpeta y toca cualquiera. UnboxR encuentra las demás."
+          }
+        }
+      }
+    },
+    "iOS didn't allow access to that folder. You can add it later with Add Folder.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS ने उस फ़ोल्डर की अनुमति नहीं दी। आप इसे बाद में फ़ोल्डर जोड़ें से जोड़ सकते हैं।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS no permitió el acceso a esa carpeta. Puedes añadirla más tarde con Añadir carpeta."
+          }
+        }
+      }
+    },
+    "Downloads folder added": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads फ़ोल्डर जुड़ गया"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carpeta Descargas añadida"
+          }
+        }
+      }
+    },
+    "Safari saves files there. Choose iCloud Drive › Downloads (or On My iPhone › Downloads), then tap Open.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari फ़ाइलें वहीं सहेजता है। iCloud Drive › Downloads चुनें (या मेरे iPhone पर › Downloads), फिर खोलें पर टैप करें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari guarda ahí los archivos. Elige iCloud Drive › Descargas (o En mi iPhone › Descargas) y toca Abrir."
+          }
+        }
+      }
+    },
+    "You can change these any time in Settings and the sidebar.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आप इन्हें कभी भी सेटिंग्स और साइडबार में बदल सकते हैं।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puedes cambiarlo cuando quieras en Ajustes y en la barra lateral."
+          }
+        }
+      }
+    },
+    "Works with parts in Extracted Files or in a folder you've added to UnboxR. Parts somewhere else? Add their folder first.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह निकाली गई फ़ाइलें में या UnboxR में जोड़े गए फ़ोल्डर के हिस्सों के साथ काम करता है। हिस्से कहीं और हैं? पहले उनका फ़ोल्डर जोड़ें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Funciona con partes que estén en Archivos extraídos o en una carpeta que hayas añadido a UnboxR. ¿Están en otro sitio? Añade primero su carpeta."
+          }
+        }
+      }
+    },
+    "Where are the parts?": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हिस्से कहाँ हैं?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Dónde están las partes?"
+          }
+        }
+      }
+    },
+    "Join Split Files": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टुकड़ों वाली फ़ाइलें जोड़ें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unir archivos divididos"
+          }
+        }
+      }
+    },
+    "Split and multi-part files": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बँटी हुई और कई हिस्सों वाली फ़ाइलें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivos divididos y multiparte"
+          }
+        }
+      }
+    },
+    "No Split Files Here": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यहाँ कोई बँटी हुई फ़ाइल नहीं"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay archivos divididos aquí"
+          }
+        }
+      }
+    },
+    "Parts look like movie.mp4.001, movie.mp4.002… or archive.part1.rar, archive.part2.rar…": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हिस्सों के नाम movie.mp4.001, movie.mp4.002… या archive.part1.rar, archive.part2.rar… जैसे होते हैं"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las partes se llaman como movie.mp4.001, movie.mp4.002… o archive.part1.rar, archive.part2.rar…"
+          }
+        }
+      }
+    },
+    "Parts Joined": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हिस्से जुड़ गए"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partes unidas"
+          }
+        }
+      }
+    },
+    "Saved “%@” in this folder.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” इसी फ़ोल्डर में सहेजा गया।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se guardó “%@” en esta carpeta."
+          }
+        }
+      }
+    },
+    "%lld parts · open them together": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld हिस्से · इन्हें साथ खोलें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld partes · se abren juntas"
+          }
+        }
+      }
+    },
+    "%lld parts": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld हिस्से"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld partes"
+          }
+        }
+      }
+    },
+    "Missing: %@%@": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नहीं मिले: %1$@%2$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faltan: %1$@%2$@"
+          }
+        }
+      }
+    },
+    "Join into One File": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक फ़ाइल में जोड़ें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unir en un archivo"
+          }
+        }
+      }
+    },
+    "Hide": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "छिपाएँ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar"
+          }
+        }
+      }
+    },
+    "Open": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खोलें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir"
+          }
+        }
+      }
     }
   }
 }

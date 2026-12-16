@@ -158,6 +158,10 @@ struct SidebarView: View {
     @State private var store = Store.shared
     @State private var showPro = false
     @State private var showCreate = false
+    @State private var showJoin = false
+    @State private var showDownloadsHint = false
+    @AppStorage("hideDownloadsPrompt") private var hideDownloadsPrompt = false
+    @State private var deleteRecentTarget: URL?
     @AppStorage(AppSettings.Key.hasSeenWelcome) private var hasSeenWelcome = false
     @State private var recent: [URL] = []
 
@@ -217,27 +221,28 @@ struct SidebarView: View {
                 .keyboardShortcut("l", modifiers: [.command, .shift])
 
                 Button {
-                    importerMode = .join
-                    importer = .join
+                    showJoin = true
                 } label: {
                     Label("Join Split Files (.001, .002…)", systemImage: "rectangle.stack.badge.plus")
                 }
             } footer: {
-                Text("Multi-part RAR? Select all the parts together.")
+                Text("Multi-part RAR? Keep the parts in one folder and tap any one of them.")
             }
 
             Section("Library") {
                 NavigationLink(value: SidebarItem.extracted) {
                     Label("Extracted Files", systemImage: "folder")
                 }
+                // These open for everyone (so what's already inside stays reachable);
+                // adding to them is Pro, so free users see the tag before they tap.
                 NavigationLink(value: SidebarItem.comics) {
-                    Label("Comics", systemImage: "books.vertical")
+                    ProLabel(title: "Comics", systemImage: "books.vertical")
                 }
                 NavigationLink(value: SidebarItem.vault) {
-                    Label("Vault", systemImage: "lock.shield")
+                    ProLabel(title: "Vault", systemImage: "lock.shield")
                 }
                 NavigationLink(value: SidebarItem.browsable) {
-                    Label("In the Files App", systemImage: "externaldrive.connected.to.line.below")
+                    ProLabel(title: "In the Files App", systemImage: "externaldrive.connected.to.line.below")
                 }
             }
 
@@ -261,6 +266,22 @@ struct SidebarView: View {
                     }
                 }
                 .onMove { folders.move(from: $0, to: $1) }
+
+                if !hasDownloadsFolder && !hideDownloadsPrompt {
+                    Button {
+                        showDownloadsHint = true
+                    } label: {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Label("Add Your Downloads Folder", systemImage: "arrow.down.circle")
+                            Text("Safari saves files there, so new downloads show up here ready to open.")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .swipeActions {
+                        Button("Hide") { hideDownloadsPrompt = true }
+                    }
+                }
 
                 Button {
                     importerMode = .addFolder
@@ -295,12 +316,34 @@ struct SidebarView: View {
             }
 
             if !recent.isEmpty {
-                Section("Recent") {
+                Section {
                     ForEach(recent, id: \.self) { url in
                         NavigationLink(value: SidebarItem.folder(url)) {
                             Label(url.lastPathComponent, systemImage: "folder.fill")
                                 .lineLimit(1)
                         }
+                        .swipeActions {
+                            Button("Remove") { RecentFolders.hide([url]); loadRecent() }
+                        }
+                        .contextMenu {
+                            Button("Remove from Recent", systemImage: "eye.slash") {
+                                RecentFolders.hide([url])
+                                loadRecent()
+                            }
+                            Button("Delete Folder…", systemImage: "trash", role: .destructive) {
+                                deleteRecentTarget = url
+                            }
+                        }
+                    }
+                } header: {
+                    HStack {
+                        Text("Recent")
+                        Spacer()
+                        Button("Clear") {
+                            RecentFolders.hide(recent)
+                            loadRecent()
+                        }
+                        .font(.caption)
                     }
                 }
             }
@@ -326,7 +369,6 @@ struct SidebarView: View {
             guard case .success(let urls) = result, !urls.isEmpty else { return }
             switch mode {
             case .batch: router.startBatch(urls)
-            case .join: join(urls)
             case .addFolder:
                 for url in urls where !folders.add(url) {
                     message = String(localized: "iOS didn't allow access to “\(url.lastPathComponent)”. Try a different folder.")
@@ -383,6 +425,32 @@ struct SidebarView: View {
         }
         .sheet(isPresented: $showSettings) { SettingsView() }
         .sheet(isPresented: $showCreate) { CreateArchiveView() }
+        .sheet(isPresented: $showJoin) {
+            JoinPartsView { urls in router.open(urls) }
+        }
+        .alert("Add Your Downloads Folder", isPresented: $showDownloadsHint) {
+            Button("Choose Folder") {
+                importerMode = .addFolder
+                importer = .addFolder
+            }
+            Button("Not Now", role: .cancel) {}
+        } message: {
+            Text("On the next screen, choose iCloud Drive › Downloads (or On My iPhone › Downloads, if that's where Safari saves your files), then tap Open. UnboxR keeps access, so new downloads appear here.")
+        }
+        .confirmationDialog("Delete “\(deleteRecentTarget?.lastPathComponent ?? "")”?",
+                            isPresented: Binding(get: { deleteRecentTarget != nil }, set: { if !$0 { deleteRecentTarget = nil } }),
+                            titleVisibility: .visible) {
+            Button("Delete Folder", role: .destructive) {
+                if let url = deleteRecentTarget {
+                    do { try ExtractionStore.deleteOriginals([url]) } catch { message = error.localizedDescription }
+                    router.refresh()
+                    loadRecent()
+                }
+                deleteRecentTarget = nil
+            }
+        } message: {
+            Text("The folder and everything in it are deleted from Extracted Files. This can't be undone.")
+        }
         .proSheet(isPresented: $showPro)
         .sheet(isPresented: Binding(get: { !hasSeenWelcome && !isScreenshotRun }, set: { if !$0 { hasSeenWelcome = true } })) {
             WelcomeView()
@@ -403,48 +471,60 @@ struct SidebarView: View {
         folders.remove(id)
     }
 
-    /// Joins .001/.002… pieces into one file in the app's folder, then opens it if it's an archive.
-    private func join(_ urls: [URL]) {
-        let groups = SplitJoiner.group(urls.map { ($0, $0.lastPathComponent) })
-        guard let first = groups.first else {
-            message = String(localized: "Pick files named like “movie.mkv.001”, “movie.mkv.002”…")
-            return
-        }
-        let base = first.key
-        let pieces = first.value
-        let missing = SplitJoiner.missingPieces(pieces.map(\.number))
-        guard missing.isEmpty else {
-            message = "Piece .\(String(format: "%03d", missing[0])) is missing. Select all the pieces together."
-            return
-        }
-        let target = ExtractionStore.uniqueURL(for: base, in: ExtractionStore.documents)
-        Task {
-            do {
-                try await Task.detached(priority: .userInitiated) {
-                    try SplitJoiner.join(pieces.map(\.url), into: target)
-                }.value
-                router.refresh()
-                if ArchiveExtensions.isArchive(target) {
-                    router.open([target])
-                } else {
-                    message = String(localized: "Joined into “\(target.lastPathComponent)” in Extracted Files.")
-                }
-            } catch {
-                message = String(localized: "Couldn't join the files: \(error.localizedDescription)")
-            }
-        }
-    }
-
     /// Automated screenshots skip the welcome tour.
     private var isScreenshotRun: Bool {
         UserDefaults.standard.string(forKey: "screenshotOpen") != nil || ProcessInfo.processInfo.environment["SIMULATOR_SHOTS"] != nil
     }
 
+    /// A sidebar folder called Downloads (from iCloud Drive or On My iPhone).
+    private var hasDownloadsFolder: Bool {
+        folders.folders.contains { $0.name.localizedCaseInsensitiveContains("Download") }
+    }
+
     private func loadRecent() {
         let items = ExtractionStore.contents(of: ExtractionStore.documents)
             .filter { $0.isDirectory && $0.lastPathComponent != "Comics" }
+            .filter { !RecentFolders.isHidden($0) }
             .sorted { ($0.modificationDate ?? .distantPast) > ($1.modificationDate ?? .distantPast) }
         recent = Array(items.prefix(6))
+    }
+}
+
+/// Recent on the home screen is just history: people can take folders off it
+/// (they come back if the folder is used again) without deleting anything.
+enum RecentFolders {
+    private static let key = "recentHidden"
+
+    private static var hidden: [String: Date] {
+        get { (UserDefaults.standard.dictionary(forKey: key) as? [String: Date]) ?? [:] }
+        set { UserDefaults.standard.set(newValue, forKey: key) }
+    }
+
+    static func hide(_ urls: [URL]) {
+        var map = hidden
+        for url in urls { map[url.lastPathComponent] = Date() }
+        hidden = map
+    }
+
+    /// Hidden until the folder changes again.
+    static func isHidden(_ url: URL) -> Bool {
+        guard let when = hidden[url.lastPathComponent] else { return false }
+        return (url.modificationDate ?? .distantPast) <= when
+    }
+}
+
+/// A sidebar row for something that opens for everyone but needs Pro to add to.
+private struct ProLabel: View {
+    let title: LocalizedStringKey
+    let systemImage: String
+    @State private var store = Store.shared
+
+    var body: some View {
+        HStack {
+            Label(title, systemImage: systemImage)
+            Spacer()
+            if !store.isPro { ProTag() }
+        }
     }
 }
 
