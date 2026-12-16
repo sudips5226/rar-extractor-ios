@@ -99,7 +99,9 @@ final class ExtractionWriter {
         if isCancelled() || writeError != nil { return false }
         if !skippingCurrent, let handle {
             do {
-                try handle.write(contentsOf: data)
+                // Each write can leave a temporary object behind until the pool drains; draining per
+                // chunk keeps memory flat over a multi-gigabyte extraction.
+                try autoreleasepool { try handle.write(contentsOf: data) }
             } catch {
                 writeError = error
                 return false

@@ -46,7 +46,28 @@ final class Store {
     var lastMessage: String?
 
     /// True when Pro features should be available: bought, or inside the trial.
-    var isPro: Bool { !Self.paywallEnabled || ownsPro || isTrialActive || Self.screenshotPro }
+    var isPro: Bool {
+        if isTestBuild && previewAsFreeUser { return false }
+        return !Self.paywallEnabled || ownsPro || isTrialActive || Self.screenshotPro
+    }
+
+    /// TestFlight or Xcode build (StoreKit sandbox). Never true for App Store downloads.
+    var isTestBuild = false
+
+    /// TestFlight only: act as if Pro wasn't bought, to check the Pro locks after a sandbox
+    /// purchase (which can't be undone). Ignored in App Store builds.
+    var previewAsFreeUser = UserDefaults.standard.bool(forKey: "previewAsFreeUser") {
+        didSet { UserDefaults.standard.set(previewAsFreeUser, forKey: "previewAsFreeUser") }
+    }
+
+    /// What the toolbar badge shows.
+    enum Badge { case upgrade, trial(daysLeft: Int), pro }
+
+    var badge: Badge {
+        if !isPro { return .upgrade }
+        if ownsPro || !Self.paywallEnabled || Self.screenshotPro { return .pro }
+        return .trial(daysLeft: trialDaysLeft)
+    }
 
     #if DEBUG
     /// Automated simulator screenshots (launch argument -screenshotPro YES) show Pro features.
@@ -84,6 +105,7 @@ final class Store {
     }
 
     func load() async {
+        await checkEnvironment()
         guard !hasLoadedProducts, !isLoading else { return }
         isLoading = true
         defer { isLoading = false }
@@ -97,6 +119,20 @@ final class Store {
             tips = []
         }
         await refreshEntitlements()
+    }
+
+    /// Works out once whether this is a TestFlight / Xcode build.
+    @ObservationIgnored private var checkedEnvironment = false
+    private func checkEnvironment() async {
+        guard !checkedEnvironment else { return }
+        checkedEnvironment = true
+        #if DEBUG
+        isTestBuild = true
+        #else
+        if case .verified(let transaction)? = try? await AppTransaction.shared {
+            isTestBuild = transaction.environment != .production
+        }
+        #endif
     }
 
     func refreshEntitlements() async {

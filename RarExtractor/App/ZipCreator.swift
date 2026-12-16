@@ -48,6 +48,55 @@ enum ZipCreator {
         return try compress(stage, as: format, savingNextTo: first, control: control, progress: progress)
     }
 
+    /// Create Archive (home screen): copies the picked items (from anywhere the Files picker
+    /// can reach) into scratch space, builds `<name>.<ext>` from them and saves it in `folder`.
+    /// One item keeps its own name inside the archive; several go into a folder called `name`.
+    static func create(
+        _ items: [URL],
+        as format: Format,
+        named name: String,
+        in folder: URL,
+        control: CompressionControl? = nil,
+        progress: @escaping @Sendable (Double, String) -> Void = { _, _ in }
+    ) throws -> Result {
+        guard !items.isEmpty else { throw CocoaError(.fileNoSuchFile) }
+        let cleanName = PathSanitizer.folderName(from: name.trimmingCharacters(in: .whitespacesAndNewlines))
+        let archiveName = cleanName.isEmpty ? String(localized: "Archive") : cleanName
+
+        let stageRoot = FileManager.default.temporaryDirectory
+            .appendingPathComponent("create-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: stageRoot) }
+        try FileManager.default.createDirectory(at: stageRoot, withIntermediateDirectories: true)
+
+        let source: URL
+        if items.count == 1 {
+            source = stageRoot.appendingPathComponent(items[0].lastPathComponent)
+            try ExtractionStore.copyCoordinated(from: items[0], to: source)
+        } else {
+            source = stageRoot.appendingPathComponent(archiveName, isDirectory: true)
+            try FileManager.default.createDirectory(at: source, withIntermediateDirectories: true)
+            for item in items {
+                if control?.checkpoint() == true { throw ArchiveError.cancelled }
+                let target = ExtractionStore.uniqueURL(for: item.lastPathComponent, in: source)
+                try ExtractionStore.copyCoordinated(from: item, to: target)
+            }
+        }
+        if control?.checkpoint() == true { throw ArchiveError.cancelled }
+
+        let scratch = stageRoot.appendingPathComponent("out", isDirectory: true)
+        try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
+        let fileName = archiveName + "." + fileExtension(format)
+        let built = scratch.appendingPathComponent(fileName)
+        try build(source, into: built, format: format, control: control, progress: progress)
+        if control?.checkpoint() == true { throw ArchiveError.cancelled }
+
+        let scoped = folder.startAccessingSecurityScopedResource()
+        defer { if scoped { folder.stopAccessingSecurityScopedResource() } }
+        let target = ExtractionStore.uniqueURL(for: fileName, in: folder)
+        try save(built, to: target)
+        return Result(archive: target, movedElsewhere: false)
+    }
+
     static func compress(_ item: URL, as format: Format) throws -> Result {
         try compress(item, as: format, savingNextTo: item, control: nil, progress: { _, _ in })
     }
