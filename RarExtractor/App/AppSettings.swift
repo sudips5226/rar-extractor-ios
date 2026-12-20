@@ -62,8 +62,8 @@ enum ReviewPrompter {
 
 /// "Send Feedback": email if an address is set, otherwise a pre-filled GitHub issue.
 enum Feedback {
-    /// Put your support email here to receive feedback by email instead of GitHub.
-    static let email = ""
+    /// Support address. Leave empty to fall back to a pre-filled GitHub issue.
+    static let email = "unboxr.support@gmail.com"
     static let repository = "https://github.com/sudips5226/rar-extractor-ios"
 
     @MainActor
