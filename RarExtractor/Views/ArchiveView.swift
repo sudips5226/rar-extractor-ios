@@ -33,7 +33,7 @@ struct ArchiveView: View {
         var id: String { rawValue }
     }
 
-    enum ImporterMode { case folder, parts }
+    enum ImporterMode { case folder, parts, partsFolder }
 
     var body: some View {
         NavigationStack {
@@ -60,7 +60,7 @@ struct ArchiveView: View {
                 }
                 .fileImporter(
                     isPresented: Binding(get: { importer != nil }, set: { if !$0 { importer = nil } }),
-                    allowedContentTypes: importerMode == .folder ? [.folder] : [.data],
+                    allowedContentTypes: importerMode == .folder || importerMode == .partsFolder ? [.folder] : [.data],
                     allowsMultipleSelection: importerMode == .parts
                 ) { result in
                     let mode = importerMode
@@ -68,7 +68,10 @@ struct ArchiveView: View {
                     guard case .success(let picked) = result, !picked.isEmpty else { return }
                     switch mode {
                     case .folder: model.extract(idsForFolderPicker, into: picked[0])
-                    case .parts: model.addParts(picked)
+                    case .parts:
+                        // Nothing could be opened yet (a piece was missing): start again with all of them.
+                        if model.source == nil { model.reopen(with: picked) } else { model.addParts(picked) }
+                    case .partsFolder: model.openParts(inFolder: picked[0])
                     case nil: break
                     }
                     idsForFolderPicker = nil
@@ -204,9 +207,14 @@ struct ArchiveView: View {
                     Button("Try Again") { model.retryLoad() }
                         .buttonStyle(.borderedProminent)
                 }
-                if model.summary?.missingParts == true || model.summary?.isMultiVolume == true {
-                    Button("Add Missing Parts…") { importerMode = .parts; importer = .parts }
+                if model.summary?.missingParts == true || model.summary?.isMultiVolume == true || model.openedLooksLikePart {
+                    Button("Choose All the Parts…") { importerMode = .parts; importer = .parts }
                         .buttonStyle(.borderedProminent)
+                    Button("Open Their Folder…") { importerMode = .partsFolder; importer = .partsFolder }
+                        .buttonStyle(.bordered)
+                    Text("iOS only gave UnboxR the one part you opened. Pick all the parts, or the folder they're in.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                 }
                 if model.summary != nil {
                     Button("Back to Files") { model.backToList() }
@@ -263,8 +271,12 @@ struct ArchiveView: View {
                         Text("Add the other parts (e.g. part1, part2…) to extract everything.")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
-                        Button("Add Parts…", systemImage: "plus.circle.fill") { importerMode = .parts; importer = .parts }
-                            .buttonStyle(.bordered)
+                        HStack {
+                            Button("Add Parts…", systemImage: "plus.circle.fill") { importerMode = .parts; importer = .parts }
+                                .buttonStyle(.bordered)
+                            Button("Open Their Folder…", systemImage: "folder") { importerMode = .partsFolder; importer = .partsFolder }
+                                .buttonStyle(.bordered)
+                        }
                     }
                     .padding(.vertical, 4)
                 }
@@ -278,7 +290,11 @@ struct ArchiveView: View {
                         guard store.isPro else { showPro = true; return }
                         model.addToComics()
                     } label: {
-                        Label("Add to Comics Library", systemImage: "books.vertical")
+                        HStack {
+                            Label("Add to Comics Library", systemImage: "books.vertical")
+                            Spacer()
+                            if !store.isPro { ProTag() }
+                        }
                     }
                 }
                 if FileProviderBridge.isAvailable && !summary.needsPassword && !summary.missingParts {
@@ -286,7 +302,11 @@ struct ArchiveView: View {
                         guard store.isPro else { showPro = true; return }
                         model.showInFilesApp()
                     } label: {
-                        Label("Show in Files App (browse without extracting)", systemImage: "externaldrive.connected.to.line.below")
+                        HStack {
+                            Label("Show in Files App (browse without extracting)", systemImage: "externaldrive.connected.to.line.below")
+                            Spacer()
+                            if !store.isPro { ProTag() }
+                        }
                     }
                 }
                 if let comment = summary.comment, !comment.isEmpty {
@@ -325,7 +345,10 @@ struct ArchiveView: View {
                                     model.extractToLastFolder([item.id])
                                 }
                             }
-                            Button("Extract to Vault", systemImage: "lock.shield") { model.extractToVault([item.id]) }
+                            ProMenuButton(title: "Extract to Vault", systemImage: "lock.shield") {
+                                guard store.isPro else { showPro = true; return }
+                                model.extractToVault([item.id])
+                            }
                         }
                 }
             } header: {
@@ -446,6 +469,7 @@ struct ArchiveView: View {
                         }
 
                         Button {
+                            guard store.isPro else { showPro = true; return }
                             model.extractToVault(ids)
                             resetSelection()
                         } label: {

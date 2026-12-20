@@ -17,6 +17,7 @@ enum AppSettings {
         static let unpackNested = "unpackNested"
         static let hasSeenWelcome = "hasSeenWelcome"
         static let compressInBackground = "settings.compressInBackground"
+        static let appLanguage = "settings.appLanguage"
     }
 
     private static var defaults: UserDefaults { .standard }
@@ -61,8 +62,8 @@ enum ReviewPrompter {
 
 /// "Send Feedback": email if an address is set, otherwise a pre-filled GitHub issue.
 enum Feedback {
-    /// Put your support email here to receive feedback by email instead of GitHub.
-    static let email = ""
+    /// Support address. Leave empty to fall back to a pre-filled GitHub issue.
+    static let email = "unboxr.support@gmail.com"
     static let repository = "https://github.com/sudips5226/rar-extractor-ios"
 
     @MainActor
@@ -111,5 +112,40 @@ enum StorageCheck {
 
     static func format(_ bytes: Int64) -> String {
         ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
+    }
+}
+
+
+/// Settings › Language: UnboxR's own language, separate from the iPhone's.
+///
+/// iOS only offers a per-app language in its Settings when more than one language is set up on the
+/// iPhone, so the choice lives in the app too. It works the way Apple's own per-app setting does
+/// (the AppleLanguages default) and takes effect the next time UnboxR opens. The share, preview
+/// and widget extensions follow the iPhone's language.
+enum AppLanguage {
+    struct Choice: Identifiable {
+        let code: String
+        /// Each language's own name, never translated.
+        let name: String
+        var id: String { code }
+    }
+
+    /// The languages UnboxR is translated into. ("" in settings = same as the iPhone.)
+    static let choices = [Choice(code: "en", name: "English"),
+                          Choice(code: "hi", name: "हिन्दी"),
+                          Choice(code: "es", name: "Español")]
+
+    static var current: String {
+        UserDefaults.standard.string(forKey: AppSettings.Key.appLanguage) ?? ""
+    }
+
+    static func apply(_ code: String) {
+        let defaults = UserDefaults.standard
+        defaults.set(code, forKey: AppSettings.Key.appLanguage)
+        if code.isEmpty {
+            defaults.removeObject(forKey: "AppleLanguages")
+        } else {
+            defaults.set([code], forKey: "AppleLanguages")
+        }
     }
 }

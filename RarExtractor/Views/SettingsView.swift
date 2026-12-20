@@ -9,6 +9,10 @@ struct SettingsView: View {
     @AppStorage(AppSettings.Key.openWhenDone) private var openWhenDone = false
     @AppStorage(AppSettings.Key.hasSeenWelcome) private var hasSeenWelcome = true
     @AppStorage(AppSettings.Key.compressInBackground) private var compressInBackground = true
+    @AppStorage(AppSettings.Key.appLanguage) private var appLanguage = ""
+    @State private var languageChanged = false
+    @State private var showHelp = false
+    @State private var store = Store.shared
     @State private var rememberedFolder = FolderBookmark.load()
     @State private var connected = ConnectedFolders.shared
     @Environment(\.dismiss) private var dismiss
@@ -89,12 +93,45 @@ struct SettingsView: View {
                          : "Swipe to remove. Removing only takes it off the sidebar; nothing is deleted.")
                 }
 
+                Section {
+                    Picker("Language", selection: $appLanguage) {
+                        Text("Same as iPhone").tag("")
+                        ForEach(AppLanguage.choices) { choice in
+                            Text(verbatim: choice.name).tag(choice.code)
+                        }
+                    }
+                    .onChange(of: appLanguage) { _, code in
+                        AppLanguage.apply(code)
+                        languageChanged = true
+                    }
+                } header: {
+                    Text("Language")
+                } footer: {
+                    Text("Takes effect the next time UnboxR opens. The share sheet and widgets follow your iPhone's language.")
+                }
+
+                if store.isTestBuild {
+                    Section {
+                        Toggle("Preview as Free User", isOn: Binding(get: { store.previewAsFreeUser },
+                                                                    set: { store.previewAsFreeUser = $0 }))
+                    } header: {
+                        Text("Testing (TestFlight only)")
+                    } footer: {
+                        Text("Locks the Pro features again so you can check what free users see, even after a test purchase. Never shown in the App Store version.")
+                    }
+                }
+
                 Section("Help") {
+                    NavigationLink {
+                        HelpView()
+                    } label: {
+                        Label("How to Use UnboxR", systemImage: "questionmark.circle")
+                    }
                     Button("Show Welcome Tour", systemImage: "sparkles") {
                         hasSeenWelcome = false
                         dismiss()
                     }
-                    Button("Send Feedback", systemImage: "envelope") {
+                    Button("Contact Support", systemImage: "envelope") {
                         if let url = Feedback.url { openURL(url) }
                     }
                     NavigationLink {
@@ -106,6 +143,11 @@ struct SettingsView: View {
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
+            .alert("Language Changed", isPresented: $languageChanged) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Close UnboxR and open it again to see the new language. To close it, swipe up from the bottom of the screen, pause, then swipe UnboxR away.")
+            }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }

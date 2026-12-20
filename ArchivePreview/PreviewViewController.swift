@@ -22,6 +22,7 @@ final class PreviewViewController: UIViewController, QLPreviewingController {
                 let summary = try ArchiveEngine.open(opened, password: nil)
                 content.summary = summary
                 if summary.looksLikeComic, let first = summary.imagePages.first,
+                   (first.size ?? 0) <= ImageDownsampler.maxCoverEntryBytes,
                    let data = try? ArchiveEngine.data(opened, password: nil, id: first.id) {
                     content.cover = ImageDownsampler.image(from: data, maxPixels: 900)
                 }

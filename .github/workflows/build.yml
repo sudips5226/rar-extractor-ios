@@ -6,13 +6,19 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: "Mac to build on. Apple Silicon jobs are sometimes cancelled for lack of capacity; Intel is the fallback."
+        type: choice
+        default: macos-15
+        options: [macos-15, macos-15-intel, macos-26]
 
 permissions:
   contents: write   # to publish the .ipa as a GitHub Release and save screenshots
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -108,7 +114,7 @@ jobs:
   #  - RarKit against sample RARs (multi-part, missing parts, passwords, Unicode names)
   #  - password ZIPs: our AES ZIPs open in 7-Zip, and 7-Zip / Info-ZIP encrypted ZIPs open in our reader
   tests:
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -180,9 +186,18 @@ jobs:
             Tests/LogicTool/main.swift
           ./logictool
 
+      - name: UnboxR's split parts open in 7-Zip
+        run: |
+          set -e
+          command -v 7zz >/dev/null || command -v 7z >/dev/null || brew install sevenzip
+          SEVEN=$(command -v 7zz || command -v 7z)
+          "$SEVEN" x -y -tsplit -osplit-out split-check/parts/expTracker.rar.001 > /dev/null
+          cmp split-out/expTracker.rar split-check/original.bin
+          echo "7-Zip joined UnboxR's parts back into the original file"
+
   # The App Store fallback: same app without iOS's libarchive (see scripts/without-libarchive.sh).
   build-without-libarchive:
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -206,7 +221,7 @@ jobs:
   # Runs the app in iPad and iPhone simulators and saves screenshots to the
   # "screenshots" branch, so the layout can be checked without the devices.
   screenshots:
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 60
     continue-on-error: true
     steps:

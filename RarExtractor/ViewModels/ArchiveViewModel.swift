@@ -104,6 +104,39 @@ final class ArchiveViewModel {
 
     var canRetryLoad: Bool { source == nil && !openedURLs.isEmpty }
 
+    /// What was opened looks like one part of a multi-part set (.001, .part2.rar, .r00…).
+    var openedLooksLikePart: Bool {
+        openedURLs.contains { MultiPartName($0.lastPathComponent) != nil }
+    }
+
+    /// The name of the part that was opened, to find its siblings in a folder.
+    var openedPartName: String? { openedURLs.first?.lastPathComponent }
+
+    /// A folder picked with "Open Their Folder…": access stays open while this archive is.
+    @ObservationIgnored private var scopedFolder: URL?
+
+    /// Starts over with a different set of files (for example every part, picked after one was missing).
+    func reopen(with urls: [URL], keepingAccessTo folder: URL? = nil) {
+        scopedFolder?.stopAccessingSecurityScopedResource()
+        scopedFolder = folder
+        source = nil
+        summary = nil
+        hasLoaded = false
+        load(urls)
+    }
+
+    /// "Open Their Folder…": finds every part of the set in the picked folder and opens them together.
+    func openParts(inFolder folder: URL) {
+        let scoped = folder.startAccessingSecurityScopedResource()
+        guard let name = openedPartName,
+              let parts = VolumeSiblings.parts(of: folder.appendingPathComponent(name)) else {
+            if scoped { folder.stopAccessingSecurityScopedResource() }
+            errorMessage = String(localized: "The other parts aren't in that folder. Pick the folder that has all the parts, or choose the parts themselves.")
+            return
+        }
+        reopen(with: parts, keepingAccessTo: scoped ? folder : nil)
+    }
+
     func load(_ urls: [URL]) {
         guard !hasLoaded, !urls.isEmpty else { return }
         hasLoaded = true
@@ -562,7 +595,7 @@ final class ArchiveViewModel {
         Task {
             do {
                 let name = try await Task.detached(priority: .userInitiated) { try FileProviderBridge.add(source) }.value
-                infoMessage = String(localized: "“\(name)” is now in Files › Browse › UnboxR.")
+                infoMessage = String(localized: "“\(name)” is now in Files › Browse › UnboxR Archives.")
             } catch {
                 errorMessage = error.localizedDescription
             }

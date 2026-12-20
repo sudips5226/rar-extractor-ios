@@ -56,12 +56,17 @@ struct AboutView: View {
                     Label("Extract straight into the Files app or any folder", systemImage: "folder")
                     Label("Preview files without extracting", systemImage: "eye")
                     Label("Read CBR / CBZ comics", systemImage: "book")
-                    Label("Compress files and folders to ZIP", systemImage: "doc.zipper")
+                    Label("Create ZIP, 7z and TAR.GZ archives", systemImage: "doc.zipper")
                     Label("Share sheet: Extract", systemImage: "square.and.arrow.up")
                     Label("Shortcuts: Extract Archive", systemImage: "square.2.layers.3d")
                 }
 
                 Section {
+                    NavigationLink {
+                        HelpView()
+                    } label: {
+                        Label("How to Use UnboxR", systemImage: "questionmark.circle")
+                    }
                     Link(destination: URL(string: "https://github.com/sudips5226/rar-extractor-ios")!) {
                         Label("Source code on GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
                     }

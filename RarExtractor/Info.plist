@@ -10,33 +10,52 @@
 	</array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>hi</string>
+		<string>es</string>
+	</array>
 	<key>CFBundleDisplayName</key>
 	<string>UnboxR</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
+		<!-- Owner: when several archive apps are installed, the Files app opens these in UnboxR. -->
 		<dict>
 			<key>CFBundleTypeName</key>
 			<string>Archive</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>LSHandlerRank</key>
-			<string>Alternate</string>
+			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.rarlab.rar-archive</string>
-				<string>public.zip-archive</string>
 				<string>org.7-zip.7-zip-archive</string>
+				<string>com.rarextractor.cbr</string>
+				<string>com.rarextractor.cbz</string>
+				<string>com.rarextractor.cb7</string>
 				<string>public.tar-archive</string>
 				<string>org.gnu.gnu-zip-archive</string>
 				<string>public.bzip2-archive</string>
 				<string>org.tukaani.xz-archive</string>
-				<string>com.rarextractor.cbr</string>
-				<string>com.rarextractor.cbz</string>
-				<string>public.archive</string>
-				<string>com.rarextractor.cb7</string>
-				<string>public.iso-image</string>
 				<string>com.microsoft.cab</string>
 				<string>com.rarextractor.lzh</string>
+			</array>
+		</dict>
+		<!-- ZIP and generic archives: the Files app can already expand these itself, so stay an alternative. -->
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Other Archive</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.zip-archive</string>
+				<string>public.archive</string>
+				<string>public.iso-image</string>
 				<string>public.cpio-archive</string>
 			</array>
 		</dict>

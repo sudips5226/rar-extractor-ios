@@ -4,9 +4,13 @@ import FileProvider
 /// Puts archives into Files › UnboxR so they can be browsed like folders,
 /// without extracting. The File Provider extension reads them from the shared App Group.
 enum FileProviderBridge {
+    /// Shown in Files › Browse. Not just "UnboxR", which people mixed up with On My iPhone › UnboxR
+    /// (where their actual files are).
+    static let displayName = "UnboxR Archives"
+
     static let domain = NSFileProviderDomain(
         identifier: NSFileProviderDomainIdentifier(rawValue: "archives"),
-        displayName: "Archives"
+        displayName: displayName
     )
 
     /// False when this install has no App Group (e.g. some sideloaded builds).
@@ -14,7 +18,18 @@ enum FileProviderBridge {
 
     static func registerDomain() {
         guard isAvailable else { return }
-        NSFileProviderManager.add(domain) { _ in }
+        // A domain keeps the name it was added with, so re-add it once when the name changes.
+        // The archives themselves live in the App Group and are listed again straight away.
+        let key = "fileProviderDomainName"
+        if UserDefaults.standard.string(forKey: key) != displayName {
+            NSFileProviderManager.remove(domain) { _ in
+                NSFileProviderManager.add(domain) { error in
+                    if error == nil { UserDefaults.standard.set(displayName, forKey: key) }
+                }
+            }
+        } else {
+            NSFileProviderManager.add(domain) { _ in }
+        }
     }
 
     static func archiveNames() -> [String] {

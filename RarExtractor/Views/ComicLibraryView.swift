@@ -8,6 +8,8 @@ struct ComicLibraryView: View {
     @State private var reader: ReaderSession?
     @State private var errorMessage: String?
     @State private var showImporter = false
+    @State private var store = Store.shared
+    @State private var showPro = false
 
     struct ReaderSession: Identifiable {
         let id = UUID()
@@ -25,9 +27,9 @@ struct ComicLibraryView: View {
                 ContentUnavailableView {
                     Label("No Comics Yet", systemImage: "books.vertical")
                 } description: {
-                    Text("Open a CBR/CBZ comic and tap Add to Comics, or import some here.")
+                    Text("Open a CBR or CBZ comic and tap Add to Comics Library, or import some here. Adding comics is part of UnboxR Pro; reading them is free.")
                 } actions: {
-                    Button("Import Comics…") { showImporter = true }
+                    Button("Import Comics…") { importTapped() }
                         .buttonStyle(.borderedProminent)
                 }
                 .padding(.top, 60)
@@ -56,9 +58,10 @@ struct ComicLibraryView: View {
         .navigationTitle("Comics")
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
-                Button("Import", systemImage: "plus") { showImporter = true }
+                Button("Import", systemImage: "plus") { importTapped() }
             }
         }
+        .proSheet(isPresented: $showPro)
         .fileImporter(isPresented: $showImporter, allowedContentTypes: [.data], allowsMultipleSelection: true) { result in
             guard case .success(let urls) = result else { return }
             for url in urls {
@@ -80,6 +83,12 @@ struct ComicLibraryView: View {
         }
         .onAppear(perform: reload)
         .onChange(of: router.refreshToken) { _, _ in reload() }
+    }
+
+    /// Adding comics to the library is Pro (reading them never is).
+    private func importTapped() {
+        guard store.isPro else { showPro = true; return }
+        showImporter = true
     }
 
     private func reload() {
