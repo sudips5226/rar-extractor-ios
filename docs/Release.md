@@ -100,7 +100,16 @@ Availability (Pricing and Availability) for the first release and add it later o
 is done. Because these answers depend on where you sell, `ITSAppUsesNonExemptEncryption` is
 deliberately **not** set in Info.plist, so App Store Connect asks each time.
 
-## 8. Submit for review
+## 8. Support and privacy pages
+
+Both pages live in `docs/` and are served by GitHub Pages. Turn it on once: repo Settings > Pages >
+Deploy from a branch > `main`, `/docs` > Save. Apple rejects a listing whose links don't open, and the
+app's own Privacy Policy link opens the same page, so check both addresses before submitting:
+
+- https://sudips5226.github.io/rar-extractor-ios/
+- https://sudips5226.github.io/rar-extractor-ios/privacy.html
+
+## 9. Submit for review
 
 Fill in the listing from `docs/AppStore.md`, add the screenshots, attach the build, add the
 in-app purchases to the version, and submit.

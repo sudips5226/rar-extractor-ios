@@ -67,6 +67,9 @@ struct AboutView: View {
                     } label: {
                         Label("How to Use UnboxR", systemImage: "questionmark.circle")
                     }
+                    Link(destination: AppLinks.privacyPolicy) {
+                        Label("Privacy Policy", systemImage: "hand.raised")
+                    }
                     Link(destination: URL(string: "https://github.com/sudips5226/rar-extractor-ios")!) {
                         Label("Source code on GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
                     }

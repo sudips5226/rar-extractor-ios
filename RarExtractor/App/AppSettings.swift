@@ -60,6 +60,12 @@ enum ReviewPrompter {
     }
 }
 
+/// Web pages the app links to.
+enum AppLinks {
+    /// App Store Review Guideline 5.1.1(i): the privacy policy must also be easy to reach inside the app.
+    static let privacyPolicy = URL(string: "https://sudips5226.github.io/rar-extractor-ios/privacy.html")!
+}
+
 /// "Send Feedback": email if an address is set, otherwise a pre-filled GitHub issue.
 enum Feedback {
     /// Support address. Leave empty to fall back to a pre-filled GitHub issue.

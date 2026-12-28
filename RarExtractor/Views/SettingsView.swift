@@ -134,6 +134,9 @@ struct SettingsView: View {
                     Button("Contact Support", systemImage: "envelope") {
                         if let url = Feedback.url { openURL(url) }
                     }
+                    Link(destination: AppLinks.privacyPolicy) {
+                        Label("Privacy Policy", systemImage: "hand.raised")
+                    }
                     NavigationLink {
                         AboutView(embedded: true)
                     } label: {

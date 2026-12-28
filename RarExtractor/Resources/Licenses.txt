@@ -1,4 +1,4 @@
-RAR Extractor uses the following open-source software. Thank you!
+UnboxR uses the following open-source software. Thank you!
 
 ======================================================================
 unRAR source code (RAR decompression)
