@@ -34,7 +34,7 @@ Before you start: both links in section 8 of [`Release.md`](Release.md) must ope
 ## On the iPhone first, with build 10
 
 1. Settings › Privacy Policy opens the page.
-2. Tap Upgrade to Pro (turn on Settings › Preview as Free User if needed): the price loads and Restore Purchase works.
+2. Tap the PRO badge at the top right: the Pro screen opens and Restore Purchase works.
 3. Extract a multi-part RAR and a password RAR.
 4. Extract something over 3 GB, and split a 4 GB file and join it back.
 5. Share a photo to UnboxR Vault, then open the Vault.
