@@ -455,17 +455,7 @@ struct SidebarView: View {
         .sheet(isPresented: Binding(get: { !hasSeenWelcome && !isScreenshotRun }, set: { if !$0 { hasSeenWelcome = true } })) {
             WelcomeView()
         }
-        .onAppear(perform: loadRecent)
-        #if DEBUG
-        .task {
-            // Automated simulator screenshots: -screenshotScreen create | pro
-            switch UserDefaults.standard.string(forKey: "screenshotScreen") {
-            case "create": showCreate = true
-            case "pro": showPro = true
-            default: break
-            }
-        }
-        #endif
+        .onAppear(perform: appeared)
         .onChange(of: router.refreshToken) { _, _ in loadRecent() }
         .onDrop(of: [.item], isTargeted: nil) { providers in
             DropHelper.loadFiles(from: providers, into: ExtractionStore.incoming) { urls in
@@ -474,6 +464,18 @@ struct SidebarView: View {
             }
             return true
         }
+    }
+
+    private func appeared() {
+        loadRecent()
+        #if DEBUG
+        // Automated simulator screenshots: -screenshotScreen create | pro
+        switch UserDefaults.standard.string(forKey: "screenshotScreen") {
+        case "create": showCreate = true
+        case "pro": showPro = true
+        default: break
+        }
+        #endif
     }
 
     private func removeFolder(_ id: UUID) {
