@@ -12,12 +12,17 @@ on:
         type: choice
         default: macos-15
         options: [macos-15, macos-15-intel, macos-26]
+      screenshots_only:
+        description: "Only take the simulator screenshots."
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # to publish the .ipa as a GitHub Release and save screenshots
 
 jobs:
   build:
+    if: ${{ !inputs.screenshots_only }}
     runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 60
     steps:
@@ -114,6 +119,7 @@ jobs:
   #  - RarKit against sample RARs (multi-part, missing parts, passwords, Unicode names)
   #  - password ZIPs: our AES ZIPs open in 7-Zip, and 7-Zip / Info-ZIP encrypted ZIPs open in our reader
   tests:
+    if: ${{ !inputs.screenshots_only }}
     runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 30
     steps:
@@ -197,6 +203,7 @@ jobs:
 
   # The App Store fallback: same app without iOS's libarchive (see scripts/without-libarchive.sh).
   build-without-libarchive:
+    if: ${{ !inputs.screenshots_only }}
     runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 60
     steps:

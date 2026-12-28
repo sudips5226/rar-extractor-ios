@@ -15,7 +15,7 @@ Before you start: both links in section 8 of [`Release.md`](Release.md) must ope
    - Data collection: **No, we do not collect data from this app**, then Publish
 3. **In-App Purchases** (Monetization): open UnboxR Pro, then 7-day Trial
    - Description, as listed in `AppStore.md`
-   - Review screenshot: `iphonemax-6-pro.png`, the same one for both
+   - Review screenshot: `purchase-review-pro.png`, the same one for both
    - Save. The status should read **Ready to Submit**.
 4. **1.0 Prepare for Submission**
    - iPhone 6.9" screenshots: the five `iphonemax-appstore` pictures, in number order

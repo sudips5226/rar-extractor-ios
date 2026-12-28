@@ -127,7 +127,7 @@ The GitHub build makes them in the `screenshots` branch, with headlines, ready t
 
 - **iPhone 6.9"** (1320 x 2868): `iphonemax-appstore-1.png` to `-5.png`
 - **iPad 13"** (2064 x 2752): `ipad-appstore-1.png` to `-5.png`
-- **Both in-app purchases' review screenshot:** `shots/iphonemax-6-pro.png` (the Pro screen; not shown to customers)
+- **Both in-app purchases' review screenshot:** `shots/appstore/purchase-review-pro.png` (the Pro screen; not shown to customers)
 
 Order: an open archive, a password RAR, the home screen, Create Archive, the comic reader.
 Later, real screenshots from an iPhone could add the Files app and the share sheet.

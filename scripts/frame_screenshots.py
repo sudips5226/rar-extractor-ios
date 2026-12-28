@@ -87,6 +87,10 @@ def main():
         frame(os.path.join(src_dir, name), out, HEADLINES[rest])
         print("Framed", out)
         done += 1
+    # The Pro screen for the in-app purchases' review information: App Store Connect refuses transparency.
+    pro = os.path.join(src_dir, "iphonemax-6-pro.png")
+    if os.path.exists(pro):
+        Image.open(pro).convert("RGB").save(os.path.join(out_dir, "purchase-review-pro.png"))
     if not done:
         sys.exit("No screenshots to frame")
 

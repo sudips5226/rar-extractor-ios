@@ -1,5 +1,7 @@
 """Boots iPad and iPhone simulators, installs the app with sample files, and takes screenshots."""
-import json, os, subprocess, sys, time, shutil, urllib.parse
+import json, os, platform, subprocess, sys, time, shutil, urllib.parse
+
+from PIL import Image, ImageChops, ImageStat
 
 APP = sys.argv[1]           # path to RarExtractor.app (simulator build)
 SAMPLES = sys.argv[2]       # folder with sample files
@@ -62,8 +64,23 @@ for tag, choice in devices:
     shutil.copy2(os.path.join(SAMPLES, "Space Cats Issue 1.cbz"), comics)
 
     def shot(name, wait=6):
-        time.sleep(wait)
-        run("xcrun", "simctl", "io", udid, "screenshot", os.path.join(OUT, f"{tag}-{name}.png"))
+        """Waits for the screen to finish loading: not blank, and unchanged for a few seconds."""
+        # Intel runners emulate slowly, so sheets and alerts can take half a minute to appear.
+        time.sleep(wait * 5 if platform.machine() == "x86_64" else wait)
+        path = os.path.join(OUT, f"{tag}-{name}.png")
+        last, same = None, 0
+        for _ in range(25):
+            run("xcrun", "simctl", "io", udid, "screenshot", path)
+            image = Image.open(path).convert("L")
+            w, h = image.size
+            body = image.crop((0, h // 12, w, h))   # without the status bar
+            blank = ImageStat.Stat(body).stddev[0] < 3
+            same = same + 1 if last and not blank and not ImageChops.difference(body, last).getbbox() else 0
+            if same >= 2:
+                return
+            last = body
+            time.sleep(3)
+        print("Warning: screen never settled for", tag, name, flush=True)
 
     run("xcrun", "simctl", "launch", udid, BUNDLE, "-screenshotPro", "YES")
     shot("0-welcome", 10)
