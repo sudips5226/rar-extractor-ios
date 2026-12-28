@@ -151,6 +151,14 @@ struct CreateArchiveView: View {
             }
             .proSheet(isPresented: $showPro)
             .onAppear {
+                #if DEBUG
+                // Automated simulator screenshots: show some files instead of the file picker.
+                if UserDefaults.standard.string(forKey: "screenshotScreen") == "create", items.isEmpty {
+                    items = ["Holiday Photos", "Project Files.zip"].map { ExtractionStore.documents.appendingPathComponent($0) }
+                    itemsChanged()
+                    name = "For Grandma"
+                }
+                #endif
                 if items.isEmpty { open(.files) }
             }
         }

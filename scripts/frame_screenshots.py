@@ -15,7 +15,9 @@ from PIL import Image, ImageDraw, ImageFont
 # Screenshot name (after the device tag) -> headline, in App Store order.
 HEADLINES = {
     "2-archive": "Open RAR, ZIP\n& 7z files",
+    "4-password": "Unlock password\nRARs",
     "1-home": "No ads.\nNo subscription.",
+    "5-create": "Make ZIP & 7z\narchives",
     "3-comic-reader": "Comic reader for\nCBR & CBZ",
 }
 ORDER = list(HEADLINES)

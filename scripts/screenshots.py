@@ -43,8 +43,9 @@ for tag, choice in devices:
     udid = run("xcrun", "simctl", "create", f"Shots-{tag}", ident, runtime["identifier"]).strip()
     run("xcrun", "simctl", "boot", udid)
     run("xcrun", "simctl", "bootstatus", udid, "-b")
-    run("xcrun", "simctl", "status_bar", udid, "override", "--time", "9:41", "--batteryState", "charged",
-        "--batteryLevel", "100", "--wifiBars", "3", check=False)
+    run("xcrun", "simctl", "status_bar", udid, "override", "--time", "9:41", "--batteryState", "discharging",
+        "--batteryLevel", "100", "--wifiBars", "3", "--dataNetwork", "wifi", "--cellularMode", "active",
+        "--cellularBars", "4", check=False)
     run("xcrun", "simctl", "install", udid, APP)
     container = run("xcrun", "simctl", "get_app_container", udid, BUNDLE, "data").strip()
     docs = os.path.join(container, "Documents")
@@ -76,6 +77,19 @@ for tag, choice in devices:
     run("xcrun", "simctl", "launch", udid, BUNDLE, "-screenshotPro", "YES", "-screenshotOpen", "Space Cats Issue 1.cbz",
         "-screenshotReadComic", "YES")
     shot("3-comic-reader", 10)
+    def relaunch(*args):
+        run("xcrun", "simctl", "terminate", udid, BUNDLE, check=False)
+        run("xcrun", "simctl", "launch", udid, BUNDLE, *args)
+
+    # A real RAR with an encrypted file list, so UnboxR asks for the password.
+    relaunch("-screenshotPro", "YES", "-screenshotOpen", "Family Videos.rar")
+    shot("4-password", 8)
+    relaunch("-screenshotPro", "YES", "-hasSeenWelcome", "YES", "-screenshotScreen", "create")
+    shot("5-create", 8)
+    if tag == "iphonemax":
+        # The Pro screen before buying, for the in-app purchases' review information (not for the store page).
+        relaunch("-hasSeenWelcome", "YES", "-screenshotScreen", "pro", "-screenshotPrice", "₹199")
+        shot("6-pro", 8)
     if tag == "iphone":
         # Hindi, to check the translations.
         hindi = ["-AppleLanguages", "(hi)", "-AppleLocale", "hi_IN"]

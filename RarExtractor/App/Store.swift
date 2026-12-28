@@ -76,6 +76,19 @@ final class Store {
     private static let screenshotPro = false
     #endif
 
+    #if DEBUG
+    /// The simulator can't reach the App Store, so the Pro screen picture for App Review gets the
+    /// price as a launch argument (-screenshotPrice ₹199). Not in release builds.
+    private static let screenshotPrice = UserDefaults.standard.string(forKey: "screenshotPrice")
+    #else
+    private static let screenshotPrice: String? = nil
+    #endif
+
+    /// Pro's price as the App Store shows it, or nil while it isn't loaded.
+    var proPrice: String? { pro?.displayPrice ?? Self.screenshotPrice }
+    /// The free trial can be started from the Pro screen.
+    var canOfferTrial: Bool { trial != nil || Self.screenshotPrice != nil }
+
     var isTrialActive: Bool {
         guard let trialStart else { return false }
         return Date() < trialStart.addingTimeInterval(Self.trialLength)

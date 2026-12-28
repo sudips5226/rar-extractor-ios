@@ -76,9 +76,9 @@ struct ProView: View {
         } else {
             if store.isTrialActive {
                 Label("Pro trial: \(store.trialDaysLeft) days left", systemImage: "clock")
-            } else if store.trialStart == nil, let trial = store.trial {
+            } else if store.trialStart == nil, store.canOfferTrial {
                 Button {
-                    Task { await store.buy(trial) }
+                    if let trial = store.trial { Task { await store.buy(trial) } }
                 } label: {
                     Text("Start \(Store.trialDays)-Day Free Trial")
                         .frame(maxWidth: .infinity)
@@ -89,17 +89,21 @@ struct ProView: View {
                     .foregroundStyle(.secondary)
             }
 
-            if let pro = store.pro {
+            if let price = store.proPrice {
                 Button {
-                    Task { await store.buy(pro) }
+                    if let pro = store.pro { Task { await store.buy(pro) } }
                 } label: {
-                    Text("Unlock Pro for \(pro.displayPrice)")
+                    Text("Unlock Pro for \(price)")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
-            } else {
-                Text("Pro will be available once the app is on the App Store.")
+            } else if store.isLoading {
+                Text("Loading…")
                     .foregroundStyle(.secondary)
+            } else {
+                Text("Couldn't load the price from the App Store. Check your internet connection and try again.")
+                    .foregroundStyle(.secondary)
+                Button("Try Again") { Task { await store.load() } }
             }
         }
     }
@@ -107,9 +111,9 @@ struct ProView: View {
     /// The trial terms Apple requires before the trial starts.
     @ViewBuilder
     private var trialTerms: some View {
-        if !store.ownsPro && store.trialStart == nil && store.trial != nil {
-            if let pro = store.pro {
-                Text("The free trial gives you every Pro feature for \(Store.trialDays) days. It costs nothing and doesn't renew. When it ends, you can't add new files to the Pro features above unless you unlock Pro with a one-time payment of \(pro.displayPrice). Files you already added stay available, and extracting archives stays free.")
+        if !store.ownsPro && store.trialStart == nil && store.canOfferTrial {
+            if let price = store.proPrice {
+                Text("The free trial gives you every Pro feature for \(Store.trialDays) days. It costs nothing and doesn't renew. When it ends, you can't add new files to the Pro features above unless you unlock Pro with a one-time payment of \(price). Files you already added stay available, and extracting archives stays free.")
             } else {
                 Text("The free trial gives you every Pro feature for \(Store.trialDays) days. It costs nothing and doesn't renew. When it ends, you can't add new files to the Pro features above unless you unlock Pro with a one-time payment. Files you already added stay available, and extracting archives stays free.")
             }

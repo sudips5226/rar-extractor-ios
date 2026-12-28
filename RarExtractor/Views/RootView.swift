@@ -293,7 +293,7 @@ struct SidebarView: View {
                 Text("Folders")
             } footer: {
                 if folders.folders.isEmpty {
-                    Text("Add a folder from iCloud Drive, On My iPhone, a USB drive or a cloud app that allows it, to browse it here and extract into it in one tap. Google Drive doesn't let apps pick its folders: open Drive files with Open Archive.")
+                    Text("Add a folder from iCloud Drive, On My iPhone, a USB drive or a cloud app that allows it, to browse it here and extract into it in one tap. Google Drive doesn't let apps pick its folders: open Drive files with Extract Archive.")
                 }
             }
 
@@ -456,6 +456,16 @@ struct SidebarView: View {
             WelcomeView()
         }
         .onAppear(perform: loadRecent)
+        #if DEBUG
+        .task {
+            // Automated simulator screenshots: -screenshotScreen create | pro
+            switch UserDefaults.standard.string(forKey: "screenshotScreen") {
+            case "create": showCreate = true
+            case "pro": showPro = true
+            default: break
+            }
+        }
+        #endif
         .onChange(of: router.refreshToken) { _, _ in loadRecent() }
         .onDrop(of: [.item], isTargeted: nil) { providers in
             DropHelper.loadFiles(from: providers, into: ExtractionStore.incoming) { urls in
